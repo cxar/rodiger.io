@@ -100,7 +100,7 @@ select{padding:.2rem .3rem}
 <nav><a href="/">&larr; back</a></nav>
 <h1>study tree</h1>
 <div class="sub">getting sharp again &middot; checks save on this device</div>
-<p class="rules"><b>Rules:</b> timer on. No AI, no autocomplete. Talk out loud. Miss it today, redo it from a blank file tomorrow. <b>Rhythm:</b> three weekday sessions of about an hour (two problems or one build) and one longer weekend block (a design, then a build).</p>
+<p class="rules"><b>Rules:</b> timer on. No AI, no autocomplete. Talk out loud. Miss it, read the solution, then redo it from a blank file two days later; it only counts once you solve it cold. <b>Rhythm:</b> three weekday sessions of about an hour (two problems or one build) and one longer weekend block (a design, then a build).</p>
 <div class="controls tools">
   <button class="btn" id="ui-expand" type="button">expand all</button>
   <button class="btn" id="ui-stretch" type="button">hide stretch</button>
@@ -143,12 +143,12 @@ select{padding:.2rem .3rem}
       },
       {
        "id": "diag-build",
-       "t": "Build a duplicate-file finder in 60 min: walk a directory, group by size, then by content hash, and handle files too big to read into memory",
+       "t": "Duplicate-file finder, 60 min. Given a folder, print every group of files whose contents are byte-for-byte identical. Walk every file under it, bucket by size (different sizes can never match), hash only the buckets with two or more files, and read each file in fixed chunks (say 1 MB) so a huge one never sits in memory. Time left: skip unreadable files and symlinks, and hash the first 4 KB before committing to a full hash",
        "m": 60
       },
       {
        "id": "diag-notes",
-       "t": "Write down where the time went: recalling syntax, spotting the pattern, debugging, or narrating",
+       "t": "Write down where the time went: reading the problem, spotting the pattern, recalling syntax, debugging, or narrating",
        "m": 15
       }
      ],
@@ -157,7 +157,7 @@ select{padding:.2rem .3rem}
       {
        "id": "setup",
        "title": "language and setup",
-       "cue": "Pick one language for every round and stop switching. Python is the least typing on algorithm problems. Go is fine if that is where your hands are, but its heap takes five methods of boilerplate and there is no set type, so drill those until they are automatic.",
+       "cue": "Pick one language for every round and stop switching. Python is the least typing on algorithm problems. Go is fine if that is where your hands are, but its heap takes five methods of boilerplate and there is no set type, so drill those until they are automatic. If you pick Python, choose Python3 on LeetCode: the plain \"Python\" option and its class Solution(object) template are Python 2.",
        "tasks": [
         {
          "id": "setup-lang",
@@ -193,7 +193,7 @@ select{padding:.2rem .3rem}
   {
    "id": "patterns",
    "title": "patterns",
-   "blurb": "Enough to clear an algorithm screen. Per problem: five minutes to name the pattern, 25 to code a medium, out loud. Stuck at 30: read the solution, then redo it from a blank file tomorrow.",
+   "blurb": "Enough to clear an algorithm screen. A medium gets 25 minutes, out loud. First five, before any code: trace every given example by hand, invent one input that would break your idea, and name the pattern. Last five: run the smallest example through your code line by line. No working approach at 20 minutes: read the solution, then redo it cold two days later.",
    "links": [
     {
      "t": "NeetCode roadmap, the long version of this branch",
@@ -379,7 +379,7 @@ select{padding:.2rem .3rem}
       {
        "id": "stack",
        "title": "stack",
-       "cue": "Nesting, matching, or \"next greater element\": keep the unresolved items on a stack and pop when the current one settles them.",
+       "cue": "Nesting, matching, or \"next greater element\": keep the unresolved items on a stack and pop when the current one settles them. Recursion is the same stack in disguise: if you recurse into a bracket, keep looping after the inner call returns, or siblings like 3[a]2[bc] get lost.",
        "tasks": [
         {
          "id": "lc-valid-parentheses",
@@ -406,6 +406,13 @@ select{padding:.2rem .3rem}
          "id": "lc-daily-temperatures",
          "t": "Daily Temperatures",
          "u": "https://leetcode.com/problems/daily-temperatures/",
+         "d": "medium",
+         "m": 30
+        },
+        {
+         "id": "lc-decode-string",
+         "t": "Decode String (diagnostic redo)",
+         "u": "https://leetcode.com/problems/decode-string/",
          "d": "medium",
          "m": 30
         }
@@ -536,12 +543,19 @@ select{padding:.2rem .3rem}
         {
          "id": "graphs",
          "title": "graphs",
-         "cue": "Grids and dependency lists are graphs. Breadth-first for the shortest path without weights, depth-first for connectivity, topological order for prerequisites. Mark a node visited when you enqueue it, not when you pop it.",
+         "cue": "Grids and dependency lists are graphs. Breadth-first for the shortest path without weights, depth-first for connectivity, topological order for prerequisites. Mark a node visited when you enqueue it, not when you pop it. Before coding, say what a node is and what an edge is. In a grid the neighbors are up, down, left and right; in an adjacency matrix they are the 1s in that node's row.",
          "tasks": [
           {
            "id": "lc-number-of-islands",
            "t": "Number of Islands",
            "u": "https://leetcode.com/problems/number-of-islands/",
+           "d": "medium",
+           "m": 30
+          },
+          {
+           "id": "lc-number-of-provinces",
+           "t": "Number of Provinces (diagnostic redo; do it right after Islands)",
+           "u": "https://leetcode.com/problems/number-of-provinces/",
            "d": "medium",
            "m": 30
           },
@@ -740,6 +754,43 @@ select{padding:.2rem .3rem}
         }
        ]
       }
+     ]
+    },
+    {
+     "id": "screen-check",
+     "title": "screen check",
+     "cue": "The gate before real screens. Pick two mediums you have never seen, at random, and do them back to back: each under 25 minutes, talking the whole way, correct the first time you test. Pass on three separate days. If you draw a hard in a real screen, a working brute force and a clear account of how you would speed it up is the bar.",
+     "tasks": [
+      {
+       "id": "sc-day1",
+       "t": "Day one: two unseen mediums, each inside 25 min and right on the first test",
+       "m": 50
+      },
+      {
+       "id": "sc-day2",
+       "t": "Day two, on a different day: the same",
+       "m": 50
+      },
+      {
+       "id": "sc-day3",
+       "t": "Day three, on a different day: the same",
+       "m": 50
+      }
+     ],
+     "after": "A miss on either problem means the day does not count. Redo the miss cold two days later, then try another day.",
+     "needs": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "binary-search",
+      "linked-lists",
+      "stack",
+      "trees",
+      "heaps",
+      "intervals",
+      "graphs",
+      "backtracking",
+      "dp"
      ]
     }
    ]
@@ -1471,7 +1522,8 @@ select{padding:.2rem .3rem}
      "needs": [
       "mock-coding",
       "mock-design",
-      "mock-experience"
+      "mock-experience",
+      "screen-check"
      ]
     }
    ]
