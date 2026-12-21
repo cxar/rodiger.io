@@ -64,6 +64,14 @@ audio{display:block;width:100%;height:42px} .mic{border-color:var(--pink);color:
 .guided .check{font-size:19px;color:var(--lime)}.guided button.bare{font-size:14px}
 @media(max-width:650px){.guiding .top .wrap{min-height:56px}.guiding .top{margin-bottom:20px}.guiding .logo svg{width:40px}.guiding .logo{font-size:27px}.guiding nav{display:flex}.guided .actions .start{width:100%}.guiding .eyebrow{font-size:11px}.guided .micro{font-size:11px}.guided .actions{gap:6px}.guideRow{gap:3px}.scoreBox{gap:12px}.guided .ask{line-height:1.39}.guided.live{gap:14px}.guided .fourCount{gap:5px}.guided .fourCount b{width:25px;height:25px}.guided .guideRow b{font-size:clamp(12px,3.9vw,17px)}.guided .guideRow b.cut{font-size:11px}.guided .timeleft{font-size:14px}}
 @media(max-width:360px){.guided .scoreBox{padding:10px}.guided .guideRow b.cut{font-size:10px}.guided .guideRow{gap:2px}.guided .eyebrow{font-size:10px;letter-spacing:.06em}.guided .ask{font-size:16px}.guided .chordsNow{grid-template-columns:repeat(2,minmax(0,1fr))}.chordsNow small{font-size:11px}}
+#yourJob{display:block;color:var(--lime);font-size:clamp(18px,3.7vw,24px);line-height:1.2;letter-spacing:-.02em;margin-top:3px}
+#yourJob[data-part=listen],#yourJob[data-part=rest]{color:var(--sky)}.miniLabel{font:600 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--sun);text-transform:uppercase}
+.guided #gsign{font:13px var(--mono);letter-spacing:0;color:var(--sub)}.partgrid{display:grid;gap:9px}.partgrid:empty{display:none}
+.chordsNow.harmony{grid-template-columns:repeat(auto-fit,minmax(min(62px,100%),1fr))}.chordsNow.harmony>div{font-size:16px}
+.chordsNow>div span{display:block;font:11px var(--mono)}.scoreTop>div{flex:1;min-width:140px}
+@media(max-width:450px){.guided .scoreBox{gap:9px}.guided .partgrid{gap:5px}.guided .scoreTop>div{min-width:150px}.chordsNow.harmony{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}.chordsNow.harmony>div{font-size:14px}}
+.chordsNow.soloTargets,.chordsNow.harmony:has(+.miniLabel){grid-template-columns:repeat(4,minmax(0,1fr))}
+.chordsNow.soloTargets>div{font-size:clamp(11px,3.1vw,16px)}.chordsNow.soloTargets>div.gnow{background:var(--lime)}
 </style>
 </head>
 <body>
@@ -499,12 +507,12 @@ const jamSet=[
  // title, bars, band part, task
  ['Steal the hook',12,'echo','Listen for two bars, then play both back. Lean on B7 and G7. Mute on beat 3. Three replies, then we change the part.'],
  ['Answer a chord',12,'echo','Hit D on 1 and the & of 2. On 3, relax your grip but keep touching the strings. Answer next bar with G9–9–7. Echo the band three times.'],
- ['Write the answer',16,'bass','Play that short D twice, on 1 and the & of 2. Next bar, make up a different answer each time using G7, G9, B7 and B10. Stop the answer on 3.'],
+ ['Write the answer',16,'bass','Bar 1: hit the D chord on 1 and the & of 2. Bar 2: play a single-note answer using G string 7 or 9 and B string 7 or 10. Stop the answer on 3.'],
  ['Ride the changes',16,'band','Follow the band: D, C, G, D. Brush the three high strings on 1 and the & of 2. Go quiet on 3. D to C is the same shape two frets lower.'],
  ['Steal the rhythm chair',24,'bass','The guitar drops out. Play the first three chords on 1 and the & of 2. In bar 4 replace the chord with a fill. End on G7 on beat 2 and mute on 3.'],
  ['Make it funkier',32,'bass','Keep your wrist moving in eighths. Ghost the downbeats and snap each chord on the & of 1 and the & of 2. In bar 4, answer those hits with your own line.'],
  ['Hear the chords inside the solo',32,'echo','Copy this line on the B string. The longer notes are the thirds: F♯, E, B, F♯. Listen for how they outline D, C, G, D. On your last two replies, change the pickups.'],
- ['Lose the training wheels',32,'band','Solo over the rhythm guitar. Start each bar on the B string: 7, 5, 12, 7. Connect the targets however you like. Leave the last two beats of bar 4 empty.'],
+ ['Solo into the thirds',32,'band','The band plays D–C–G–D. You play one note at a time. On beat 1 of each bar, land on B-string fret 7, 5, 12, then 7. Improvise between them. Leave beats 3 and 4 of the last bar empty.'],
  ['Change the top voice',40,'bass','Keep the chord rhythm. On D, move high e from 5 to 7 on your second hit. On C, move 3 to 5. Leave G alone. Those new notes are sixths. Make a hook out of them.'],
  ['Build your loop',40,'solo','The band is off. On your pedal record D–C–G–D, one bar each. Play your new chord hook, leave the end of bar 4 empty and close the loop on 1. Let it run.'],
  ['Play the other guitar',40,'solo','Over your loop, enter only in the holes. First sing a short answer. Find it on the high strings. Repeat it twice, then change just its ending. Keep your favorite.'],
@@ -596,7 +604,7 @@ const assignments={
  'Keep bars 1–3 fixed. Move the answer to open high e and G6. On the next lap leave the hole empty. Hear which pass makes the return strongest.',
  'Loop the first four bars of the Dead song you know best. Leave beats 1–2 of bar 4 empty. Play one clipped pass and one sustained pass. No effects.', 'Could you distinguish the two takes even with the fill left out?'],
  map:[null,'During each D bar, play one G–B–e inversion: 2–3–2, 7–7–5, then 11–10–10. Say the bass note: A, D, F♯. Rest on G and A.',
- 'Comp the four displayed bars, then change only the second D to a different inversion. Play just the highest note of each shape on the next pass.',null,'Could you play the three D inversions, move them up two frets for E and name the notes in each?'],
+ 'Comp the four displayed bars, then change only the second D to a different inversion. On the next pass play only the top line on high e: frets 5, 7, 5, 5. Then change the second D.',null,'Could you play the three D inversions, move them up two frets for E and name the notes in each?'],
  inside:['Play the G–B–e A and D grips from memory. Sing the two moving voices separately: C♯ to D and E to F♯.',
  'Move to D–G–B. Play A at 7–6–5, D at 7–7–7. Keep low A fixed. Pick the outside pair on 1, middle note on 2. Rest on 3 and 4.',
  'Alternate laps on top strings with laps on middle strings. Use the same rhythm. Then play the middle grip on 1 and the top grip on the & of 2.',null,'Did you change string sets every lap for eight bars without an extra beat or a stray bass note?'],
@@ -707,12 +715,15 @@ function readGuide(data,logs){
  }
  if(block>n)block=0;
  const lap=started&&!legacy&&Number.isSafeInteger(data.lap)&&data.lap>=0?data.lap:0;
- return {pace:2,passed:done,id,retry,block,lap,started};
+ return {pace:2,passed:done,id,retry,block,lap,started,
+  ...(same&&done.includes(data.reviewDue)?{reviewDue:data.reviewDue}:{}),
+  ...(same&&done.includes(data.reviewAgain)?{reviewAgain:data.reviewAgain}:{})};
 }
 function markGuide(g,pass){
  if(!g.id||!g.started||g.block!==practicePlan(g.id,g.retry).length)return g;
  const passed=pass?[...g.passed,g.id]:g.passed;
- return {pace:2,passed,id:remainingId(passed),retry:!pass,block:0,lap:0,started:false};
+ return {pace:2,passed,id:remainingId(passed),retry:!pass,block:0,lap:0,started:false,
+  ...(g.reviewAgain?(pass?{reviewDue:g.reviewAgain}:{reviewAgain:g.reviewAgain}):{})};
 }
 // Events: eighth within bar, string and fret (or a short triad), duration
 // in eighths, velocity. X is the exact first silent eighth, not another pick.
@@ -903,6 +914,153 @@ function byEar(id,s,idx){
  const events=notes.map(([at,n])=>({at,n:n.n,tab:strings[n.s]+n.f}));
  return {id,song,events};
 }
+// A backing chord is not an instruction to fret a shape. Name the player's
+// part independently of the accompaniment. Mixed passages explicitly name both.
+const partsByLesson={
+ // technique, connection, performance
+ accent:['line','line','mix'],pitch:['line','line','solo'],backbeat:['rhythm','rhythm','mix'],
+ thirds:['line','line','solo'],carry:['rhythm','line','mix'],land:['line','mix','solo'],
+ weight:['line','line','solo'],hook:['line','line','solo'],dance:['rhythm','rhythm','mix'],
+ cut:['rhythm','rhythm','mix'],answer:['mix','mix','mix'],map:['rhythm','mix','mix'],
+ inside:['rhythm','rhythm','rhythm'],suspend:['rhythm','rhythm','mix'],shells:['rhythm','rhythm','mix'],
+ gravity:['line','line','solo'],turn:['line','mix','mix'],leaves:['mix','rhythm','mix'],
+ dark:['line','rhythm','mix'],recall:['rhythm','mix','mix'],vamp:['rhythm','rhythm','mix'],
+ hinge:['rhythm','rhythm','solo'],break:['line','line','mix'],drop:['rhythm','rhythm','mix'],
+ upper:['rhythm','rhythm','mix'],sparse:['rhythm','rhythm','rhythm'],target:['line','line','solo'],
+ touch:['line','line','mix'],develop:['line','line','solo'],lift:['line','solo','solo'],
+ weave:['rhythm','rhythm','mix'],odd:['pulse','line','mix'],write:['rhythm','mix','mix'],
+ borrow:['line','mix','solo'],chain:['rhythm','mix','mix'],sub:['pair','pair','mix'],
+ outside:['line','solo','solo'],pivot:['rhythm','mix','mix'],duo:['mix','mix','mix'],
+ respond:['line','mix','solo'],memory:['piece','mix','mix'],'set-one':['piece','mix','mix'],
+ 'set-two':['mix','piece','solo'],'set-three':['mix','mix','mix']
+};
+const jobs={inversion:'Play the next inversion',listen:'Listen · don’t play',sing:'Sing it back',line:'Play the line · one note at a time',
+ solo:'Solo · single notes, no strumming',rhythm:'Rhythm · play the chords',mix:'Chords + fills',
+ pair:'Play two notes together',hook:'Play the hook',pulse:'Muted rhythm',piece:'Play the passage',
+ recall:'Play from memory',write:'Arrange your part',edit:'Repair the transition',
+ listenBack:'Record, then listen',test:'Perform from memory',transcribe:'Learn by ear',apply:'Use your looper',
+ baseline:'Try it once',compose:'Write your verse',rest:'Rest · keep counting',root:'Play the roots',hit:'Hit the last chord'};
+function job(p,lap=0,bar=0){
+ if(p.mode==='echo'&&lap%2===0)return 'listen';
+ if(p.ear)return lap===1?'sing':'line';
+ if(p.roles)return p.roles[Math.floor(lap/(p.tradeSize||1))%p.roles.length].toLowerCase();
+ if(p.id==='release'){
+  if(p.jam===1||p.jam===2)return bar?(p.jam===1?'line':'solo'):'rhythm';
+  if(p.jam===4)return bar===3?'solo':'rhythm';
+  if(p.jam===5)return bar===3?'mix':'rhythm';
+  return ['line','mix','mix','rhythm','mix','mix','line','solo','rhythm','rhythm','solo','solo','mix','mix','solo','solo','mix','mix'][p.jam];
+ }
+ if(p.mode==='solo')return p.kind==='listen'?'listenBack':p.kind==='apply'?'piece':p.kind;
+ if(p.kind==='test'){
+  if(p.id==='carry')return ['rhythm','solo','rhythm','hit'][lap%4];
+  return p.id==='backbeat'?'rhythm':'line';
+ }
+ if(p.kind==='apply'){
+  if(p.id==='accent')return bar?'rhythm':'line';
+  if(p.id==='carry')return lap%2?'solo':'rhythm';
+  return p.id==='backbeat'?'rhythm':'solo';
+ }
+ if(p.id==='carry'&&p.step===0)return lap%2?'rhythm':'line';
+ if(p.kind==='band'){
+  if(p.id==='accent')return bar===0?'line':'rhythm';
+  if(p.id==='carry')return 'solo';
+  if(p.id==='cut')return bar===2?'rest':bar===3?'solo':'rhythm';
+  if(p.id==='touch')return lap%2===1||bar<4?'rhythm':'solo';
+  if(p.id==='dark')return lap%3===2?'pair':'solo';
+  if(p.id==='drop')return bar===0?'rhythm':'solo';
+  if(p.id==='dance'||p.id==='leaves'||p.id==='upper')return 'rhythm';
+  if(p.id==='turn')return bar===3?'rhythm':'solo';
+  if(p.id==='shells')return lap%2?'mix':'pair';
+  if(['chain','suspend','weave','write','set-three'].includes(p.id))return lap%2?'solo':'rhythm';
+  if(p.id==='recall')return lap%2?'rhythm':'solo';
+ }
+ if(p.kind==='join'){
+  if(p.id==='set-three')return lap===1?'solo':lap===3&&bar>0?'rest':lap===3?'hit':'rhythm';
+  if(p.id==='map'||p.id==='duo')return lap%2?'line':'rhythm';
+  if(p.id==='chain')return lap%2?'rhythm':'line';
+  if(p.id==='land')return lap%2?'line':'rhythm';
+  if(p.id==='borrow')return lap===1?'line':'rhythm';
+  if(p.id==='turn'||p.id==='pivot')return lap%2?'rhythm':'line';
+  if(p.id==='recall'||p.id==='memory'||p.id==='write')return lap%2?'solo':'rhythm';
+  if(p.id==='touch'&&lap===1)return 'rest';
+  if(p.id==='answer'&&bar===3)return lap%2?'rest':'line';
+  if(p.id==='answer')return 'rhythm';
+  if(p.id==='gravity'&&bar===3)return 'rest';
+ }
+ if(p.kind==='learn'){
+  if(p.id==='set-two'||p.id==='write')return lap%2?'line':'rhythm';
+  if(p.id==='answer')return bar===3?'line':'rhythm';
+  if(p.id==='map')return p.song.bars[bar]==='D'?'inversion':'rest';
+  if(p.id==='pitch'&&p.mode==='bass'&&lap%2)return 'rest';
+  if(p.id==='leaves')return lap===0?'root':'rhythm';
+  if(p.id==='recall'){if((lap===1&&[2,3].includes(bar))||(lap===2&&[4,5].includes(bar)))return 'rest';return lap===0?'root':'rhythm'}
+  if(p.id==='set-three')return ['listen','root','pair','pair'][lap%4];
+ }
+ return partsByLesson[p.id][p.kind==='band'?2:p.kind==='join'?1:0];
+}
+function playsGuitar(p,lap,call){
+ if(p.mode==='trade')return job(p,lap)==='solo'||job(p,lap)==='listen';
+ return p.mode==='band'||(call&&p.id==='dance'&&!p.ear);
+}
+// A short, new sequence every third lesson. Listen, accompany, then build
+// a solo over two passes. Same chart on restart so a repair is comparable.
+const sessionCharts=[
+ 'G D C D','A E D E','C F Am G','D G A D','E A Am E',
+ 'Am7 D7 Gmaj7 Em7','Bm7b5 E7 Am7 Am7','Dm7 G7 Em7 A7','Gmaj7 Am7 Bm7 Am7',
+ 'Em7 A7 Dmaj7 B7','Am7 D9 Cmaj7 G7','G D Cm G','Cmaj7 Fm7 Em7 A7',
+ 'Am7 Ab7 Gmaj7 E7','Gmaj7 E7 Am7 D7 Cmaj7 Cm G D7'
+];
+function sessionSong(idx,source){
+ const bars=sessionCharts[Math.floor(idx/3)].split(' ');
+ return {bars,grips:connect(bars),bpm:source.bpm,feel:source.feel,pattern:patterns.Charleston};
+}
+// One short record study per three lessons. Do not stream or send media.
+const records=[
+ ['Grateful Dead · Althea','the rhythm of the first guitar answer to the vocal'],
+ ['Phish · Waste','the top notes of the introductory guitar part'],
+ ['Goose · Arcadia','the start of the main guitar riff'],
+ ['Grateful Dead · China Cat Sunflower','the offbeats in the opening guitar pattern'],
+ ['Julian Lage · Nocturne','the first short melody phrase and the gaps between notes'],
+ ['Grateful Dead · Eyes of the World','the first short chord figure in the intro'],
+ ['Cannonball Adderley · Autumn Leaves','the first four melody notes after the introduction'],
+ ['Miles Davis · A Night in Tunisia','the first short phrase of the head'],
+ ['Julian Lage · Ryland','the top voice of the opening guitar phrase'],
+ ['Grateful Dead · Sugaree','the first guitar answer between sung lines'],
+ ['Phish · Stash','the accents of the first recognizable riff'],
+ ['Goose · Hungersite','the opening guitar hook'],
+ ['Grateful Dead · Help on the Way','the rhythm of the first guitar figure'],
+ ['Phish · The Lizards','a short answer from the closing guitar melody'],
+ ['Miles Davis · A Night in Tunisia','the pickup into the return of the melody']
+];
+// A fixed-key study of the opening changes, then a 16-bar practice form.
+// The last bar of the opening splits on beat three. Position and audio use
+// the same half-bar switch. No master recording or melody is distributed.
+const sunnyAt=[2,3,5,9,16,22,30,39,42];
+const sunnyPrompts=[
+ 'First listen for the fast change in bar 4. B7 is the tension. Em7 is home. Hear the pull from D♯ to E.',
+ 'First play the four bars from memory, on 2 and 4. Check the shapes on pass two. Then solo: make a line that ends D♯ to E as the loop returns. No chord hits in the solo.',
+ 'Sing the roots without looking. In your solo, aim for G on Em7, B on G9 and E on Cmaj7. Let D♯ over B7 pull up to E. Play the changes on the rhythm pass.',
+ 'Learn the 16-bar study in four groups. Two opening phrases, then the same start with F9 instead of the split. Finish with F♯m7♭5, B7 and two bars of Em7. First comp on 2 and 4. Then solo.',
+ 'Start with the chords, no guide. In the solo, use the same opening phrase three times. On the third, aim for A on F9 instead. Come home to E in the last four bars.',
+ 'Play from memory. On the solo pass leave the first beat empty. Give the melody a different accent on each return and make the F9 surprise obvious.',
+ 'Comp one chorus, then solo one. Play a three-note idea over the opening and bring it back in another octave when the harmony changes. Catch the final E.',
+ 'Comp one chorus, then solo. Use just one chromatic approach before each landing. Hear the F9 coming before bar 12. Sing the last resolution.',
+ 'Perform from memory: one chorus of chords and one of solo. End with a clear E. If the form slips, find the next four-bar landmark without restarting.'
+];
+function sunnySong(full){
+ const a=['Em7','G9','Cmaj7','F#m7b5'];
+ const bars=full?[...a,...a,...a.slice(0,3),'F9','F#m7b5','B7','Em7','Em7']:a;
+ const frets={Em7:[5,7,5,7],G9:[3,4,3,5],Cmaj7:[5,5,5,7],'F#m7b5':[4,5,5,5],B7:[4,4,4,5],F9:[1,2,1,3]};
+ const grip=t=>[-1,-1,...frets[t]];
+ return {bars,grips:bars.map(grip),bpm:full?92:80,feel:0,pattern:patterns.Chops,
+  splits:Object.fromEntries((full?[3,7]:[3]).map(i=>[i,{t:'B7',f:grip('B7')}] ))};
+}
+function partAt(s,bar,i){return i>=8&&s.splits?.[bar]||{t:s.bars[bar],f:s.grips[bar]}}
+function sunnyVisible(p,lap){
+ if(p.kind!=='sunny')return p.visible;
+ if(p.study===0||p.study===3)return true;
+ return p.study<3?lap===1||lap===2:lap===1&&p.study!==sunnyAt.length-1;
+}
 function practicePlan(id,retry=false){
  if(id==='release')return jamPlan(retry);
  const idx=routeIds.indexOf(id),lesson=guided[idx],early=idx<opening.length;
@@ -953,18 +1111,30 @@ function practicePlan(id,retry=false){
   add(step===2?'join':'learn',song,mode,laps,title,text,{step,rows,visible:mode!=='click'&&!(id==='carry'&&step===0)});
  }
  if(!retry){
-  const ear=byEar(id,body,idx);
-  add('ear',ear.song,'echo',6,'Catch it by ear',`Start on ${ear.events[0].tab}. Sing the first call back. Play the next two replies on guitar. The frets appear on the last call.`,{ear:ear.events,visible:false});
+  if(idx%3===1){
+   const [record,phrase]=records[Math.floor(idx/3)];
+   off('transcribe',id==='set-two'?124:180,'Take two beats from a record',
+    `Play ${record}. Copy two beats of ${phrase}. Sing them, find the notes, then play along. Match the attack and cutoff. Use the rhythm in your next solo. If the track isn’t handy, use the last phrase you played.`,{record});
+  }else{
+   const ear=byEar(id,body,idx);
+   add('ear',ear.song,'echo',6,'Catch it by ear',`Start on ${ear.events[0].tab}. Sing the first call back. Play the next two replies on guitar. The frets appear on the last call.`,{ear:ear.events,visible:false});
+  }
  }
  // Every topic must change how a player actually accompanies, writes or solos.
  add('band',body,'bass',rounds(body,retry?82:145),'Make it groove',band);
  if(!retry){
-  const swap=['accent','pitch','backbeat'].includes(id)?jamPlan(false)[14].song:body;
-  const n=swap.bars.length;
-  const tradeSize=Math.max(1,Math.ceil(4/n));
-  add('swap',swap,'trade',rounds(swap,150,tradeSize*2),'Switch chairs',
-   `Solo for ${n*tradeSize} bars over the guitar. When it drops out, take the rhythm part. Turn the last lick into a chord rhythm. On the next solo, start by quoting that rhythm.`,
-   {roles:['Solo','Rhythm'],tradeSize});
+  if(idx%3===2){
+   const fresh=sessionSong(idx,body);
+   add('swap',fresh,'trade',4,'Read a new chart',
+    'Four passes. Listen first. Next, play the chords on 2 and 4. Solo on pass three. On pass four, answer your solo with the same rhythm but a new ending. Stay in time through a miss.',
+    {roles:['Listen','Rhythm','Solo','Solo'],sight:true});
+  }else{
+   const swap=['accent','pitch','backbeat'].includes(id)?jamPlan(false)[14].song:body;
+   const n=swap.bars.length,tradeSize=Math.max(1,Math.ceil(4/n));
+   add('swap',swap,'trade',rounds(swap,150,tradeSize*2),'Switch chairs',
+    `Solo for ${n*tradeSize} bars, one note at a time. When the guitar drops out, play the chords. Use your last lick as a strumming rhythm. Turn that rhythm into your next solo.`,
+    {roles:['Solo','Rhythm'],tradeSize});
+  }
  }
  const [applyTitle,apply]=lesson[8];
  if(early)add('apply',body,'bass',rounds(body,retry?60:90,2),applyTitle,apply);
@@ -973,6 +1143,14 @@ function practicePlan(id,retry=false){
   off('write',244,'Make it yours',project);
   off('listen',88,'Keep one change','Play your version into the looper. Listen without playing. Sing the part you want to keep, then point to the first beat where the groove or the melody went missing.');
   off('edit',112,'Fix that join','Play from one bar before that spot to one bar after it. Slow it down for two clean tries. Put it back in the song. If the first take was clean, change the register of the answer. Stop the pedal.');
+ }
+ const study=sunnyAt.indexOf(idx+1);
+ if(!retry&&study>=0){
+  const full=study>=3,sunny=sunnySong(full);
+  const roles=study===0?['Listen','Rhythm','Rhythm','Solo','Solo','Rhythm']:
+   full?['Rhythm','Solo']:['Rhythm','Rhythm','Solo','Solo','Rhythm','Solo'];
+  add('sunny',sunny,'trade',roles.length,full?'Sunny · 16-bar study':'Sunny · four bars in E minor',
+    sunnyPrompts[study],{roles,study});
  }
  if(early){
   const n={accent:4,pitch:10,backbeat:4,thirds:3,carry:4}[id];
@@ -1009,7 +1187,7 @@ function noise(out,t,d,hz,v){
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(f);f.connect(g);g.connect(out);n.start(t);n.stop(t+d);
 }
 function pulse(out,t,bar,i,lap,s=song,mixSetting=mix,leadSetting=lead){
- const beat=60/s.bpm, r=pc(chord(s.bars[bar]).root),bass=30+mod(r-30);
+ const part=partAt(s,bar,i),beat=60/s.bpm,r=pc(chord(part.t).root),bass=30+mod(r-30);
  if(mixSetting==='2 & 4'){if(i===4||i===12)tone(out,1050,t,.07,.15);return}
  const latin=s.feel===2,swing=s.feel===1;
  if(i%2===0)noise(out,t,i%4===0?.07:.045,swing?5400:7200,i%4===0?.104:.055);
@@ -1017,14 +1195,14 @@ function pulse(out,t,bar,i,lap,s=song,mixSetting=mix,leadSetting=lead){
  if((latin?[4,10,14]:[4,12]).includes(i)){noise(out,t,latin?.058:.14,1300,.17);tone(out,latin?500:192,t,.085,.1)}
  const steps=latin?[0,6,8,14]:swing?[0,4,8,12]:[0,6,8];
  if(steps.includes(i)){
-  const next=chord(s.bars[(bar+1)%s.bars.length]).r, fifth=chord(s.bars[bar]).all.includes('b5')?6:chord(s.bars[bar]).all.includes('#5')?8:7;
-  const n=i===0?bass:i===12?30+mod(next-31):i===6?bass+12:i===14?bass:bass+fifth;
+  const next=chord(s.bars[(bar+1)%s.bars.length]).r, fifth=chord(part.t).all.includes('b5')?6:chord(part.t).all.includes('#5')?8:7;
+  const n=i===0||i===8&&s.splits?.[bar]?bass:i===12?30+mod(next-31):i===6?bass+12:i===14?bass:bass+fifth;
   pluck(out,n,t,beat*(i===0?1.35:.65),.24,true);
  }
  const hit=(mixSetting==='Plain'?patterns.Quarters:s.pattern)[i];
  if(mixSetting!=='No guitar'){
   if(hit==='o')noise(out,t,.053,900,.13);
-  else if(hit!=='.')strum(out,s.grips[bar],t,beat*(hit==='~'?3.85:mixSetting==='Plain'?.92:hit==='X'?.48:.31),hit==='x'?.063:.101,.008);
+  else if(hit!=='.')strum(out,part.f,t,beat*(hit==='~'?3.85:mixSetting==='Plain'?.92:hit==='X'?.48:.31),hit==='x'?.063:.101,.008);
  }
  if(tabName==='Landings'&&leadSetting!=='Off'){
   const items=targets(),x=items.find(v=>v.step===bar*16+i),wrapped=items[0].step>items.at(-1).step;
@@ -1487,9 +1665,37 @@ document.addEventListener('keydown',e=>{
 let narrow=innerWidth<=500;
 window.addEventListener('resize',()=>{if(narrow!==(innerWidth<=500)){narrow=!narrow;if(el('deck')&&tabName==='Shapes')detail()}});
 
+// Delay the answer. After a short cue, try the same musical task unaided.
+// Requesting a cue early also borrows the next cold start for this memory.
+const coldClues={
+ release:'D–C–G–D. Hook: B string 10 to 7, then G string 9, 9, 7. Cut on 3.',
+ accent:'G string 9–7, D string 9–7. Give the first E the accent, then give it to A.',
+ pitch:'F♯ is the third. High e fret 14. Start your slide on 12.',
+ backbeat:'G–B–e: 7–7–5. Play 2 and 4, then delay just the first chord by half a beat.',
+ thirds:'B string: frets 7, 12, 7, 2. F♯, B, F♯, C♯.',carry:'E–A–E–B7. The thirds on B are 9, 14, 9, 4.',
+ leaves:'Am7–D7–Gmaj7–Cmaj7 | F♯m7♭5–B7–Em–Em. Hear G major, then E minor.',
+ recall:'Restart on F♯m7♭5. B7 leads to Em. The next major arrival is G.',
+ vamp:'E♭7 to Dm6. Count 3 + 3 + 2 eighths.',
+ shells:'G and B strings: 5–6, 4–6, 4–5. C falls to B; F falls to E.',
+ map:'G–B–e: 2–3–2, 7–7–5, 11–10–10. Bass notes A, D, F♯.',
+ inside:'Top strings 6–5–5 to 7–7–5. Inside strings 7–6–5 to 7–7–7.',
+ turn:'E7 contains G♯. Sing it up a half step to A.',
+ drop:'From F–A–C–D lower C one octave to get C–F–A–D.',
+ chain:'E7 leads to Am. G♯ rises to A.',sub:'D7 and A♭7 share F♯/G♭ and C.',
+ odd:'Return to the downbeat after three bars. Count eight groups of three eighths.'
+};
+function retrievalPlan(g){
+ if(!g.id)return [];
+ const list=practicePlan(g.id,g.retry),p=list[0];
+ if(p.kind==='recall'){
+  const from=g.reviewDue&&g.passed.includes(g.reviewDue)?g.reviewDue:p.source;
+  p.source=from;p.text=work[from][2];p.answer=coldClues[from]||guided[routeIds.indexOf(from)][6][1];
+ }
+ return list;
+}
 const guideKey='pocket-guided-v1';
 function readProgress(){let data;try{data=JSON.parse(localStorage.getItem(guideKey))}catch{}return readGuide(data,state.logs)}
-let student=readProgress(),plan=student.id?practicePlan(student.id,student.retry):[],player=null,loadingGuide=false,finishedGuide='';
+let student=readProgress(),plan=retrievalPlan(student),player=null,loadingGuide=false,finishedGuide='';
 function storeGuide(){try{localStorage.setItem(guideKey,JSON.stringify(student))}catch{transient()}}
 function gpButton(text,act,cls='btn start'){return `<button type="button" class="${cls}" data-guide="${act}">${text}</button>`}
 function scoreRow(events,b,id){
@@ -1504,16 +1710,55 @@ function scoreRow(events,b,id){
  }).join('');
  return `<div class="guideRow" aria-label="Bar ${b+1}">${counts}${frets}</div>`;
 }
+function directions(p,role){
+ if(p.kind==='sunny'&&p.study===0){
+  if(role==='rhythm')return 'Strum on 2 and 4. In bar 4 hit F♯m7♭5 on 2 and B7 on 4. Keep both hits short.';
+  if(role==='solo')return 'Improvise on the B string with frets 5, 8 and 10. Over B7 hit fret 4 on beat 4 and slide into 5 on the next 1. That’s D♯ resolving to E.';
+ }
+ if(p.mode==='trade'&&p.kind==='swap'){
+  if(p.sight&&role==='rhythm')return 'This pass is all chords. Play short hits on beats 2 and 4. Stay in time if a change slips.';
+  if(p.sight&&role==='solo')return 'Now solo. Sing a short phrase in your head, then play it. On the last pass, keep the rhythm and change the ending.';
+  if(!p.sight&&role==='rhythm')return 'Take the rhythm chair. Use the rhythm of your last lick for the chord hits. Leave gaps for a soloist.';
+ }
+ return p.text;
+}
+function chartFor(p,role,lap=0,bar=0){
+ const s=p.song;
+ if(!sunnyVisible(p,lap)||p.rows.length)return '';
+ const grips=role==='rhythm',mixed=role==='mix';
+ const targets=p.jam===7?['7 · F♯','5 · E','12 · B','7 · F♯']:null;
+ const heading=grips?'You play · chord shapes':mixed?'Changes · follow the instruction above':'Harmony only · not a part to strum';
+ const cells=s.bars.map((t,i)=>{
+  if(p.kind==='sunny'&&Math.floor(i/4)!==Math.floor(bar/4))return '';
+  const parts=s.splits?.[i]?[partAt(s,i,0),partAt(s,i,8)]:[partAt(s,i,0)];
+  return parts.map(({t,f},j)=>`<div data-gbar="${i}" data-half="${j}">${parts.length>1?`<span>Beats ${j?'3–4':'1–2'}</span>`:''}${esc(t)}${grips?`<small>${esc(tab(f))}</small>`:''}</div>`).join('');
+ }).join('');
+ return `<div class="miniLabel">${heading}</div><div class="chordsNow ${grips?'':'harmony'}">${cells}</div>${targets?`<div class="miniLabel">You · B string on beat 1</div><div class="chordsNow harmony soloTargets">${targets.map((v,i)=>`<div data-target="${i}">${esc(v)}</div>`).join('')}</div>`:''}${grips?'<p class="micro">Frets: low E → high e. × = skip that string.</p>':''}`;
+}
+function showPart(p,lap,bar,call){
+ const role=job(p,lap,bar),box=el('yourJob');if(!box)return;
+ if(role!==box.dataset.part||p.kind==='sunny'&&(bar%4===0)){
+  box.dataset.part=role;box.textContent=jobs[role];
+  el('assignment').textContent=directions(p,role);
+  el('partsChart').innerHTML=chartFor(p,role,lap,bar);
+ }
+ const accompaniment=p.mode==='solo'?'Band off':p.mode==='click'?'Click on 2 & 4':call?'Listen to the example':playsGuitar(p,lap,call)?'Band · guitar, bass + drums':'Band · bass + drums';
+ if(el('bandLabel').textContent!==accompaniment)el('bandLabel').textContent=accompaniment;
+}
 function guideScore(p,live){
- const {id,song:s,rows,mode,visible}=p, length=s.bars.length;
+ const {id,song:s,rows,mode,visible}=p;
+ const lap=student.lap<p.laps?student.lap:0,first=mode==='echo'?lap-lap%2:lap,role=job(p,first,0);
  const cues={release:'B10 = B string, fret 10. G9 = G string, fret 9. Hold through —. CUT = mute. Dots are rests.',accent:'String + fret. Give the underlined note the accent.',pitch:'e = thinnest string. The example plays the target pitches.',backbeat:'D = G, B, high e at 7, 7, 5. CUT = release pressure.',thirds:'B = second thinnest string. Each row is one bar.',carry:'B = second thinnest string. Each row is one bar.',land:'B = second thinnest string. Cm7 above, F9 below.'};
- const label=mode==='solo'?'Unaccompanied':mode==='click'?'Click on 2 & 4':mode==='trade'?'Trade roles':mode==='echo'?`Trade ${length} bars`:mode==='bass'?'Bass + drums':'Full band';
- const grid=rows.length?rows.map((row,i)=>scoreRow(row,i,id)).join(''):visible?`<div class="chordsNow">${s.bars.map((t,i)=>`<div data-gbar="${i}">${esc(t)}<small>${esc(tab(s.grips[i]))}</small></div>`).join('')}</div>`:'';
- const legend=p.legend||(rows.length?cues[id]:visible?'One bar per chord. Frets from low E to high e. × = skip that string.':'');
+ const label=mode==='solo'?'Band off':mode==='click'?'Click on 2 & 4':mode==='echo'?'Listen to the example':playsGuitar(p,first,false)?'Band · guitar, bass + drums':'Band · bass + drums';
+ const grid=rows.map((row,i)=>scoreRow(row,i,id)).join('');
+ const legend=p.legend||(rows.length?cues[id]:'');
  return `<div class="scoreBox">
-  <div class="scoreTop"><span class="eyebrow sun">${esc(label)}</span>${live&&mode==='echo'?'<span class="micro" id="repeats"></span>':''}<span class="micro">${mode==='solo' ?'No backing':`${s.bpm} bpm · ${feels[s.feel]}`}</span></div>
-  ${live?`<div class="scoreTop"><span id="gsign" aria-live="polite">${mode==='solo'?'Play on your own':'Count in'}</span>${mode==='solo'?'':`<span class="fourCount" aria-hidden="true">${[1,2,3,4].map(n=>`<b>${n}</b>`).join('')}</span>`}</div>`:''}
+  <div class="scoreTop"><span id="bandLabel" class="micro">${esc(label)}</span><span class="micro">${mode==='solo'?'':`${s.bpm} bpm · ${feels[s.feel]}`}</span></div>
+  <div class="scoreTop"><div><span class="miniLabel">Your part</span><strong data-part="${role}" id="yourJob" aria-live="polite">${esc(jobs[role])}</strong></div>${live&&mode!=='solo'?`<span class="fourCount" aria-hidden="true">${[1,2,3,4].map(n=>`<b>${n}</b>`).join('')}</span>`:''}</div>
+  ${live&&mode!=='solo'?`<div class="scoreTop"><span id="gsign" class="micro">Count in</span><span class="micro" id="repeats"></span></div>`:''}
   ${p.ear?'<p id="earReveal" class="micro">Listen for the rhythm and the last note.</p>':''}
+  ${p.answer?'<p id="recallCue" class="lessonNote">Try it from memory first. A hint will appear, then disappear.</p>':''}
+  <div id="partsChart" class="partgrid">${chartFor(p,role,first,0)}</div>
   ${grid}${legend?`<p class="micro">${legend}</p>`:''}</div>`;
 }
 function guideView(){
@@ -1526,7 +1771,7 @@ function guideView(){
  if(!p)return `<section class="guided">${base}<h1>How did it sound?</h1><p class="ask">${esc(l[4])}</p><p>Judge your own playing. Pocket doesn’t listen to your guitar.</p><div class="actions">${gpButton('Yes','pass')}${gpButton('Not yet','retry','quiet start')}</div></section>`;
  if(!player&&!started){
   const minutes=Math.round(plan.reduce((s,p)=>s+p.duration,0)/60);
-  const explanation=id==='release'?'Play the hook back three times. A high click cues your turn. Then take the rhythm part.':p.text;
+  const explanation=id==='release'?'A high click cues your turn. Play the hook back three times. Then take the rhythm part.':p.text;
   return `<section class="guided">${base}<h1>${esc(title)}</h1>
    <p class="ask">${esc(l[2])}</p>${guideScore(p,false)}
    <p class="hint">${retry?'Short repair · ':''}${esc(explanation)}</p>
@@ -1539,11 +1784,11 @@ function guideView(){
   <div class="guideTrack" aria-hidden="true">${plan.map((q,j)=>`<i><b ${j===block?'id="gfill"':''} style="width:${j<block?100:j===block?100*lap/p.laps:0}%"></b></i>`).join('')}</div>
   <div class="eyebrow">${player?'Step':'Paused · Step'} ${block+1} of ${plan.length} · ${esc(title)}</div>
   <h1 aria-live="polite">${esc(p.title)}</h1>
-  <p class="ask">${esc(p.text)}</p>${p.step===4?`<p class="check">${esc(l[4])}</p>`:''}
+  <p class="ask" id="assignment">${esc(directions(p,job(p,lap,0)))}</p>${p.step===4?`<p class="check">${esc(l[4])}</p>`:''}
   ${guideScore(p,!!player)}
   <div class="actions">
    ${player?gpButton(p.step===4?'Finish take':'Got it · Next →','next','btn pause'):gpButton('Resume lesson','play')}
-   ${player?gpButton('Pause','pause','quiet'):''}${gpButton('Restart step','repeat','bare')}
+   ${player?gpButton('Pause','pause','quiet'):''}${player&&p.answer?gpButton('Need a hint','hint','bare'):gpButton('Restart step','repeat','bare')}
   </div>
   <p class="micro">${block+1<plan.length?'Next automatically: '+esc(plan[block+1].title)+'.':'Next: judge your take.'} ${player?'':'Resume from the start of this round.'}</p></section>`;
 }
@@ -1559,7 +1804,7 @@ function guidePulse(q,x){
  const {p,out}=q,{i,bar,lap,t,call}=x,s=p.song;
  if(lap<0){if(i%4===0)tone(out,i?805:1280,t,.085,.19);return}
  if(p.mode==='solo')return;
- const backing=p.mode==='band'||call&&p.id==='dance'&&!p.ear||p.mode==='trade'&&Math.floor(lap/(p.tradeSize||1))%2===0;
+ const backing=playsGuitar(p,lap,call);
  const part=p.mode==='click'?'2 & 4':backing?'Groove':'No guitar';
  pulse(out,t,bar,i,lap,s,part,'Off');
  if(call&&p.id==='release'&&bar===s.bars.length-1&&i===14)tone(out,1150,t,.052,.073);
@@ -1584,14 +1829,19 @@ function cuePaint(q,x){
  if(lap>=0&&lap!==student.lap){student.lap=lap;storeGuide()}
  if(p.mode==='solo')return;
  const sign=el('gsign');if(!sign)return;
- const role=p.roles?.[Math.floor(lap/(p.tradeSize||1))%p.roles.length];
- const label=lap<0?'Count in':(role||(call?'Listen':'Your turn'))+' · '+(bar+1)+'/'+p.song.bars.length;
- if(p.ear&&lap===4&&i===0&&bar===0)el('earReveal').textContent='Check: '+p.ear.map(e=>e.tab).join(' → ');
- if(p.mode==='echo'&&lap>=0&&bar===0&&i===0&&el('repeats'))el('repeats').textContent='Round '+(Math.floor(lap/2)+1)+' of '+p.laps/2;
- if(sign.textContent!==label){sign.textContent=label;sign.classList.toggle('yours',lap>=0&&!call)}
+ const label=lap<0?'Count in':'Bar '+(bar+1)+' of '+p.song.bars.length;
+ if(lap>=0&&i===0){
+  showPart(p,lap,bar,call);
+  if(p.ear&&lap===4&&bar===0)el('earReveal').textContent='Check: '+p.ear.map(e=>e.tab).join(' → ');
+  if(bar===0)el('repeats').textContent=p.mode==='echo'?'Round '+(Math.floor(lap/2)+1)+' of '+p.laps/2:'Pass '+(lap+1)+' of '+p.laps;
+ }
+ if(sign.textContent!==label)sign.textContent=label;
  const pos=bar*8+Math.floor(i/2);
  const sel=(name,hot)=>document.querySelectorAll(name).forEach((n,j)=>n.classList.toggle('gnow',hot===j));
- sel('.fourCount b',Math.floor(i/4));sel('[data-gpos]',lap<0?-1:pos);sel('[data-gbar]',lap<0?-1:bar);
+ sel('.fourCount b',Math.floor(i/4));sel('[data-gpos]',lap<0?-1:pos);
+ sel('[data-target]',lap<0?-1:bar);
+ const half=p.song.splits?.[bar]&&i>=8?1:0;
+ document.querySelectorAll('[data-gbar]').forEach(n=>n.classList.toggle('gnow',lap>=0&&Number(n.dataset.gbar)===bar&&Number(n.dataset.half)===half));
 }
 let screenHold=null;
 async function holdScreen(q){
@@ -1619,6 +1869,11 @@ function guideTick(){
  }
  while(q.queue.length&&q.queue[0].t<=now)cuePaint(q,q.queue.shift());
  const left=Math.max(0,q.end-now);
+ if(p.answer){
+  const elapsed=p.duration-left,help=now<q.hintUntil||elapsed>=24&&elapsed<44;
+  const message=help?p.answer:elapsed<24?'Try it from memory first. A hint will appear, then disappear.':'Put the answer away. Play it again, starting in the middle.';
+  if(el('recallCue').textContent!==message)el('recallCue').textContent=message;
+ }
  if(q.second!==Math.ceil(left)){
   q.second=Math.ceil(left);el('gtime').textContent=stamp(q.second);
   el('gfill').style.width=Math.max(0,100*(1-left/p.duration))+'%';
@@ -1660,6 +1915,10 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-guide]');if(!b||view!=='Today')return;
  const action=b.dataset.guide;
  if(action==='play'||action==='repeat'){playGuide(action==='repeat');return}
+ if(action==='hint'&&player?.p.answer){
+  const {p}=player;student.reviewAgain=p.source;storeGuide();player.hintUntil=ctx.currentTime+14;
+  b.textContent='Queued for review';b.disabled=true;return;
+ }
  if(action==='next'){nextGuide();return}
  if(action==='pause'){pauseGuide();return}
  if(action==='again'){finishedGuide='';render();return}
@@ -1669,7 +1928,7 @@ document.addEventListener('click',e=>{
  if(course.some(l=>l[0]===old)){
   state.logs.push({id:old,pass,date:new Date().toLocaleDateString(),note:'Guided lesson · self-check',bpm:plan.at(-1).song.bpm});save();
  }
- finishedGuide=old;student=next;storeGuide();plan=student.id?practicePlan(student.id,student.retry):[];
+ finishedGuide=old;student=next;storeGuide();plan=retrievalPlan(student);
  render();scrollTo(0,0);
 });
 if(cues().length)view='Replay';

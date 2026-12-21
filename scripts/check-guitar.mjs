@@ -35,7 +35,7 @@ for(const [id,name,setup,concept,question,...lessons] of guided){
    assert(path.some(p=>p.mode==='trade'));assert(path.some(p=>p.mode==='solo'));
    if(id!=='release'){
     assert(routeIds.indexOf(path[0].source)<routeIds.indexOf(id));
-    for(const kind of ['recall','ear','band','swap','apply','write','listen','edit','test'])assert(path.some(p=>p.kind===kind),id+' '+kind);
+    for(const kind of ['recall',routeIds.indexOf(id)%3===1?'transcribe':'ear','band','swap','apply','write','listen','edit','test'])assert(path.some(p=>p.kind===kind),id+' '+kind);
     assert(path.some(p=>p.text===work[id][0])&&path.some(p=>p.text===work[id][1]));
    }
   }
@@ -73,7 +73,30 @@ assert.equal(first.at(-1).laps,4);assert.equal(first.at(-1).song.bars.join(),'D,
 const lesson1=practicePlan('release')[0];assert.equal(lesson1.song.bpm,84);
 assert.deepEqual(lesson1.rows.flatMap(r=>r.map(([i,f])=>[i,f])),[[0,'B10'],[2,'B7'],[4,'X'],[0,'G9'],[1,'G9'],[2,'G7'],[4,'X']]);
 assert.equal(lesson1.rows.flat().filter(x=>x[1]!=='X').map(x=>tuning[strings.indexOf(x[1][0])]+Number(x[1].slice(1))).join(),'69,66,64,64,62');
-console.log({guided:guided.length,blocks});
+const firstSolo=first.find(p=>p.jam===7);assert.equal(job(firstSolo),'solo');
+assert.equal(playsGuitar(firstSolo,0,false),true);
+assert.equal(job(first[2],0,0),'rhythm');assert.equal(job(first[2],0,1),'solo');
+const earlyMemory=readGuide({passed:['release'],id:'accent',started:true,block:0,pace:2},[]);
+const recallNext=markGuide({...earlyMemory,block:practicePlan('accent').length,reviewAgain:'release'},true);
+assert.equal(readGuide(recallNext,[]).reviewDue,'release');
+const sessions=routeIds.flatMap(id=>practicePlan(id));
+assert.equal(sessions.filter(p=>p.sight).length,sessionCharts.length);
+assert.equal(sessions.filter(p=>p.record).length,records.length);
+assert.equal(sessions.filter(p=>p.kind==='sunny').length,sunnyAt.length);
+for(const p of sessions){
+ for(let lap=0;lap<p.laps;lap++)for(let b=0;b<p.song.bars.length;b++){
+  const role=job(p,lap,b);assert(jobs[role],p.id+' '+p.kind+' '+role);
+  if(p.mode==='trade')assert.equal(playsGuitar(p,lap,false),['solo','listen'].includes(role));
+ }
+ if(p.kind==='sunny'){
+  assert.equal(partAt(p.song,3,7).t,'F#m7b5');assert.equal(partAt(p.song,3,8).t,'B7');
+  for(const [k,v] of Object.entries(p.song.splits)){
+   assert(midi(v.f).every(n=>chord(v.t).degree(n)));assert.equal(partAt(p.song,Number(k),15).t,'B7');
+  }
+  if(p.study===sunnyAt.length-1)assert(!sunnyVisible(p,0)&&!sunnyVisible(p,1));
+ }
+}
+console.log({guided:guided.length,blocks,sunnyVisits:sunnyAt.length,recordStudies:records.length,chartsToRead:sessionCharts.length});
 
 assert.equal(new Set(course.map(l=>l[0])).size,course.length);
 assert.equal(chartNames.length,Object.keys(charts).length);
