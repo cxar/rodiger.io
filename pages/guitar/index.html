@@ -58,20 +58,23 @@ audio{display:block;width:100%;height:42px} .mic{border-color:var(--pink);color:
 .scoreTop{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}.guideRow{display:grid;gap:4px;grid-template-columns:repeat(8,minmax(0,1fr));text-align:center}
 .guideRow span{color:var(--dim);font:13px var(--mono);padding-block:2px}.guideRow b{height:clamp(37px,6vh,54px);border-radius:6px;background:var(--well);display:grid;place-content:center;font:650 clamp(14px,2.65vw,21px) var(--mono)}
 .guideRow b.rest{font-weight:400;color:#8a95b9}.guideRow b.cut{color:var(--sun);font-size:clamp(12px,2vw,16px);background:#ffab7012}.guideRow b.loud{box-shadow:inset 0 -3px var(--sun)}
-.guideRow b.gnow,.chordsNow>div.gnow,.fourCount b.gnow{background:var(--sun);color:#191b27}.fourCount{display:flex;gap:7px}.fourCount b{display:grid;place-items:center;font:700 15px var(--mono);width:30px;height:30px;border-radius:50%;background:var(--well);color:var(--sub)}
-.chordsNow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:6px}.chordsNow>div{background:var(--well);border-radius:8px;padding:8px 4px;text-align:center;font:bold 20px var(--mono)}.chordsNow small{display:block;font:13px/1.7 var(--mono);color:inherit}
+.guideRow b.gnow,.fourCount b.gnow{background:var(--sun);color:#191b27}.fourCount{display:flex;gap:7px}.fourCount b{display:grid;place-items:center;font:700 15px var(--mono);width:30px;height:30px;border-radius:50%;background:var(--well);color:var(--sub)}
+.guideRow b small{display:block;font:600 clamp(9px,2.3vw,12px)/1.1 var(--mono);color:var(--sub);letter-spacing:-.03em}.guideRow b.gnow small{color:inherit}.miniLabel+.guideRow{margin-top:3px}.miniLabel b{text-transform:none;font-size:14px;letter-spacing:0;color:var(--ink)}
+.formGrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.formGrid>div{display:grid;gap:3px;align-content:start}.formGrid>div>div{background:var(--well);border-radius:7px;padding:7px 2px;text-align:center;font:700 clamp(12px,3.5vw,18px)/1.25 var(--mono);letter-spacing:-.04em}
+.formGrid small{display:block;font:500 clamp(10.5px,2.9vw,14px)/1.4 var(--mono);letter-spacing:-.02em;color:var(--sub)}.formGrid .tone{color:var(--lime)}.formGrid .gnow,.formGrid .gnow small{background:var(--sun);color:#191b27}
+.takePlan{margin:0;padding-left:1.4em;display:grid;gap:9px;font-size:17px;line-height:1.45}.takePlan li::marker{color:var(--sun);font-weight:700}
+.lessonMap{display:grid;gap:2px;border-top:1px solid var(--lin);padding-top:12px}.lessonMap>*{display:flex;gap:12px;align-items:center;padding:9px 6px;min-height:44px;font-size:16px;color:var(--dim);background:none;border:0;text-align:left;border-radius:8px}.lessonMap span{font:13px var(--mono);width:1.4em;text-align:center}.lessonMap [aria-current]{color:var(--sun);font-weight:650}.lessonMap button{color:var(--ink)}
 .guided .lessonNote{border-left:2px solid var(--lin);padding-left:14px;color:var(--sub);line-height:1.55}.guided .timeleft{font:650 16px var(--mono);color:var(--ink)}
-.guided .check{font-size:19px;color:var(--lime)}.guided button.bare{font-size:14px}
+.guided button.bare{font-size:14px}
 @media(max-width:650px){.guiding .top .wrap{min-height:56px}.guiding .top{margin-bottom:20px}.guiding .logo svg{width:40px}.guiding .logo{font-size:27px}.guiding nav{display:flex}.guided .actions .start{width:100%}.guiding .eyebrow{font-size:11px}.guided .micro{font-size:11px}.guided .actions{gap:6px}.guideRow{gap:3px}.scoreBox{gap:12px}.guided .ask{line-height:1.39}.guided.live{gap:14px}.guided .fourCount{gap:5px}.guided .fourCount b{width:25px;height:25px}.guided .guideRow b{font-size:clamp(12px,3.9vw,17px)}.guided .guideRow b.cut{font-size:11px}.guided .timeleft{font-size:14px}}
-@media(max-width:360px){.guided .scoreBox{padding:10px}.guided .guideRow b.cut{font-size:10px}.guided .guideRow{gap:2px}.guided .eyebrow{font-size:10px;letter-spacing:.06em}.guided .ask{font-size:16px}.guided .chordsNow{grid-template-columns:repeat(2,minmax(0,1fr))}.chordsNow small{font-size:11px}}
+.guided.live .actions{position:sticky;bottom:0;padding-block:10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14%);z-index:2}
+@media(max-width:650px){.scoreBar~.scoreBar .guideRow span{display:none}}
+@media(max-width:360px){.guided .scoreBox{padding:10px}.guided .guideRow b.cut{font-size:10px}.guided .guideRow{gap:2px}.guided .eyebrow{font-size:10px;letter-spacing:.06em}.guided .ask{font-size:16px}}
 #yourJob{display:block;color:var(--lime);font-size:clamp(18px,3.7vw,24px);line-height:1.2;letter-spacing:-.02em;margin-top:3px}
-#yourJob[data-part=listen],#yourJob[data-part=rest]{color:var(--sky)}.miniLabel{font:600 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--sun);text-transform:uppercase}
+#yourJob[data-part=listen]{color:var(--sky)}.miniLabel{font:600 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--sun);text-transform:uppercase}
 .guided #gsign{font:13px var(--mono);letter-spacing:0;color:var(--sub)}.partgrid{display:grid;gap:9px}.partgrid:empty{display:none}
-.chordsNow.harmony{grid-template-columns:repeat(auto-fit,minmax(min(62px,100%),1fr))}.chordsNow.harmony>div{font-size:16px}
-.chordsNow>div span{display:block;font:11px var(--mono)}.scoreTop>div{flex:1;min-width:140px}
-@media(max-width:450px){.guided .scoreBox{gap:9px}.guided .partgrid{gap:5px}.guided .scoreTop>div{min-width:150px}.chordsNow.harmony{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}.chordsNow.harmony>div{font-size:14px}}
-.chordsNow.soloTargets,.chordsNow.harmony:has(+.miniLabel){grid-template-columns:repeat(4,minmax(0,1fr))}
-.chordsNow.soloTargets>div{font-size:clamp(11px,3.1vw,16px)}.chordsNow.soloTargets>div.gnow{background:var(--lime)}
+.scoreTop>div{flex:1;min-width:140px}
+@media(max-width:450px){.guided .scoreBox{gap:9px}.guided .partgrid{gap:5px}.guided .scoreTop>div{min-width:150px}}
 .restartBox{margin:auto;max-width:min(92vw,380px);padding:22px;border:1px solid var(--lin);border-radius:16px;background:var(--panel);color:var(--ink)}
 .restartBox::backdrop{background:#090b15c9}.restartBox form{display:grid;gap:18px}.restartBox .row{justify-content:flex-end;gap:8px}.restartBox button{min-height:44px}
 </style>
@@ -501,671 +504,265 @@ const course=[
 ];
 
 
-// Guided route: one assignment at a time. Pitches, articulations and rests feed
-// both the highlighted score and the demonstration. No microphone or recording.
-// Rehearse a song, not a stopwatch. Each section has a musical length;
-// the final four trips around the changes are the whole test.
-const jamSet=[
- // title, bars, band part, task
- ['Steal the hook',12,'echo','Listen for two bars, then play both back. Lean on B7 and G7. Mute on beat 3. Three replies, then we change the part.'],
- ['Answer a chord',12,'echo','Hit D on 1 and the & of 2. On 3, relax your grip but keep touching the strings. Answer next bar with G9–9–7. Echo the band three times.'],
- ['Write the answer',16,'bass','Bar 1: hit the D chord on 1 and the & of 2. Bar 2: play a single-note answer using G string 7 or 9 and B string 7 or 10. Stop the answer on 3.'],
- ['Ride the changes',16,'band','Follow the band: D, C, G, D. Brush the three high strings on 1 and the & of 2. Go quiet on 3. D to C is the same shape two frets lower.'],
- ['Steal the rhythm chair',24,'bass','The guitar drops out. Play the first three chords on 1 and the & of 2. In bar 4 replace the chord with a fill. End on G7 on beat 2 and mute on 3.'],
- ['Make it funkier',32,'bass','Keep your wrist moving in eighths. Ghost the downbeats and snap each chord on the & of 1 and the & of 2. In bar 4, answer those hits with your own line.'],
- ['Hear the chords inside the solo',32,'echo','Copy this line on the B string. The longer notes are the thirds: F♯, E, B, F♯. Listen for how they outline D, C, G, D. On your last two replies, change the pickups.'],
- ['Solo into the thirds',32,'band','The band plays D–C–G–D. You play one note at a time. On beat 1 of each bar, land on B-string fret 7, 5, 12, then 7. Improvise between them. Leave beats 3 and 4 of the last bar empty.'],
- ['Change the top voice',40,'bass','Keep the chord rhythm. On D, move high e from 5 to 7 on your second hit. On C, move 3 to 5. Leave G alone. Those new notes are sixths. Make a hook out of them.'],
- ['Build your loop',40,'solo','The band is off. On your pedal record D–C–G–D, one bar each. Play your new chord hook, leave the end of bar 4 empty and close the loop on 1. Let it run.'],
- ['Play the other guitar',40,'solo','Over your loop, enter only in the holes. First sing a short answer. Find it on the high strings. Repeat it twice, then change just its ending. Keep your favorite.'],
- ['Build to a peak',48,'solo','Keep your loop going. Play the answer low for two laps, up an octave for two, then let one high note hang. Leave a whole lap empty. Rebuild it with a different peak.'],
- ['Write a B section',48,'solo','Stop the pedal. Play D–C–G–D, then G–C–D–D. Give the second half a different rhythm: held chords on 1, then a fill in the last bar. Sing a melody over it.'],
- ['Make it a song',48,'solo','Record both halves on the pedal. Play the hook over D–C–G–D and your new melody over G–C–D–D. Play through twice. Stop the pedal before the band comes back.'],
- ['Trade fours',48,'trade','Back to D–C–G–D. When the guitar plays, you solo. When it drops out, you take over rhythm. Carry the rhythm of your last lick into the next chord part.'],
- ['Get outside, get home',52,'band','Start the solo with your hook. Over C, lean into E at B5. Over G, bend or slide up to B at B12. Before the last D, try G6 sliding into G7. Leave room after you land.'],
- ['Lead the band',48,'bass','Play a four-lap set: rhythm, hook, solo, rhythm. Cue each switch with a stop on 3 of bar 4. Play three sets. Make one laid back, one punchy and one your own.'],
- ['One take',16,'bass','From memory: four bars of rhythm, four of your hook, four of solo and four back on rhythm. Each time the last D comes around, cut on 3. Stay out until the next 1.']
-];
-const jamRepair=[0,1,3,4,6,7,15,17];
-function jamPlan(retry){
- const grip={D:[-1,-1,-1,7,7,5],C:[-1,-1,-1,5,5,3],G:[-1,-1,-1,7,8,7]};
- return (retry?jamRepair:jamSet.map((_,i)=>i)).map(i=>{
-  const [title,nBars,mode,text]=jamSet[i],bars=i<3?['D','D']:['D','C','G','D'];
-  const song={bars,grips:bars.map(t=>grip[t]),feel:0,bpm:84,pattern:patterns[i===3?'Charleston':i===7?'Space':i===15?'Ghosts':'Pocket']};
-  const rows=mode==='echo'?bars.map((_,b)=>chartEvents('release',b,i)):[];
-  const secs=240/song.bpm*bars.length,laps=nBars/bars.length,intro=mode==='solo'?0:240/song.bpm;
-  const legend=i===1?'D = G, B, high e at 7, 7, 5. G9 = G string, fret 9. CUT = mute.':i===6?'B = second thinnest string. One row per bar: D, C, G, D.':null;
-  const roles={14:['Solo','Rhythm'],16:['Rhythm','Hook','Solo','Rhythm'],17:['Rhythm','Hook','Solo','Rhythm']}[i];
-  return {id:'release',step:i===17?4:3,jam:i,title,text,song,mode,rows,secs,laps,intro,legend,roles,
-   duration:secs*laps+intro,visible:mode!=='solo'&&i!==17};
- });
-}
-const opening=[
- ['release','Build a four-bar jam','Start clean. We’ll turn a five-note hook into a rhythm part, a loop and a solo over D–C–G–D.',
-  'Your first job is to make the space after the hook feel like part of the groove. Keep your looper handy for the middle of the lesson.',
-  'Could you switch from rhythm to hook to solo and back, cutting on 3 in the last bar of all four laps?',
-  ...[0,1,6,14,17].map(i=>[jamSet[i][0],jamSet[i][3]])],
- ['accent','Move the accent','Use a clean tone. Put your index finger at fret 7 and ring finger at 9. Start on the G string.',
-  'A repeated line can sound like a new idea when the weight shifts, even if the notes stay put.',
-  'Across four consecutive pairs, did the accent move from the first to the last note without changing the spacing?',
-  ['Copy the four notes','Echo each two-bar call. Play G string 9–7 then D string 9–7 on “1 & 2 &”. Stop on 3. Make the first E loud, then make the last A loud next bar.'],
-  ['Keep the crossing quiet','Play every bar. Pick down, up, down, up. Start each string with a downstroke. Keep the last three attacks nearly whispered in bar 1. Reverse the emphasis in bar 2.'],
-  ['Move the weight','Echo the call. Tap quarters. Sing “ONE and two and” then “one and two AND”. Keep the loud A exactly between 2 and 3, not on 3.'],
-  ['Answer with a chord','Play the line in bar 1, accenting A. In bar 2 hit G–B–e frets 7–7–5 on the & of 2. Cut on 3. Next, make up a new first bar with the same accent. Turn your best answer into a chorus.'],
-  ['No doubling','Play the original four notes in both bars. Alternate loud E then loud A. Play four pairs. Keep the accent clear even when you play quietly.']],
- ['pitch','Hear the bend first','Use a clean tone. Find fret 14 on the thinnest string. Keep your hand relaxed. Rest between attempts.',
-  'F♯ is the third of D. Hearing it before you bend makes the destination a choice.',
-  'Did at least four of your last five arrivals match the fretted F♯ without vibrato or a second push?',
-  ['Find the target','Echo the two-bar call on high e. Play fret 14, sing it during the gap, then play 12 and slide to 14. Stop on beat 3.'],
-  ['Let your ear lead','Play 14 in bar 1. In bar 2, use two fingers to support your ring finger as you bend 12 up a whole step by beat 2. Mute before releasing. Rest every other pair. If strained, use a slide.'],
-  ['Check the pitch','Answer each call with a bend instead of a slide. Compare your held note against the next fretted 14. Adjust the next attempt, not the end of this one. Rest your hand between replies.'],
-  ['Spend the bend wisely','Improvise with high e 10, 12 and 14. End most phrases with a plain fretted note. Every fourth pair of bars, bend 12 to F♯, hold still and cut on 3.'],
-  ['Five arrivals','Play high e14 on 1. Bend from 12 on 3. Check 14 next bar and rest the next two bars. Do this five times. Use a slide for all five if bending causes discomfort.']],
- ['backbeat','Make one chord dance','Mute the low strings. Play G, B and high e at frets 7, 7 and 5. Leave the bass to the band.',
-  'The same D triad can be a rhythm section. The right hand keeps the clock; the left decides how long we hear it.',
-  'Did you play eight bars with every chord short, the offbeats steady and no low strings sounding?',
-  ['Answer the bass','Copy the two-bar call. Hit the top three strings together on beat 2 and beat 4. Cut each hit on the following “&”. Keep your picking hand moving through the rests.'],
-  ['Move one hit','Play on 2 and 4 in the first bar. Next bar, delay just the first hit to the & of 2. Count all eight syllables aloud and use an upstroke for the delayed hit.'],
-  ['Take the rhythm chair','Echo each two-bar call. Keep 4 strong. Make the other hit short and light. Touch the strings between hits, but do not press them down.'],
-  ['Add a moving top','Play D on 2 and 4. In bar 2 move high e fret 5 to 7 for beat 4. That B is the sixth. Now invent a different rhythm for each pass and keep the top melody intact.'],
-  ['One chord, two feels','Play 2 and 4, then & of 2 and 4. Repeat the pair four times. Keep the delayed hit distinct and end with silence after 4.']],
- ['thirds','Aim through the changes','Start on the B string at fret 7. One bar each: D, G, D, A7. The bass plays the roots.',
-  'The third names the sound of a chord. F♯, B, F♯, C♯ outline these changes without playing a single grip.',
-  'Did you land on all four thirds on beat 1 for three consecutive laps, including the jump to C♯?',
-  ['Sing the thirds','Echo four bars. Use the B string only: 7, 12, 7, 2. Play on 1. Release on 3. Say F♯, B, F♯, C♯ as you go.'],
-  ['Look ahead','Play every lap. Move during beats 3 and 4. Sing the next note before you pick it. Look at the destination fret before moving your hand.'],
-  ['Add a half-step','Echo the call. On the & of 4 play one fret below the next target, then slide into it on 1. The pickups are 11, 6, 1, 6. Let the final pickup lead into the next call.'],
-  ['Take a risk','Improvise on beats 3 and 4. On each 1, land on the third. Over A7 play fret 2 on 1, slide to 3 on 3, then return to 7 for D.'],
-  ['Hear the whole lap','Play just the four thirds on 1 from memory. Play three laps. Add one risky pickup on the final lap without changing the destinations.']],
- ['carry','Take it up two frets','Start in D, clean and dry. Today you have to hear the changes before the guitar confirms them.',
-  'When you can move an idea and still recognize its sound, you own more than a finger pattern.',
-  'Did you comp a full lap, solo a full lap and return to rhythm in E without missing a change or the final stop?',
-  ['Recall the line','Without the chart, play the four thirds from the previous session on the B string. Cut each note off on 3. Then play each chord once on 2.'],
-  ['Play the rhythm part','Use the shown grips in D. Hit on 2 and the & of 3. Release on the next eighth. Sing the thirds while you play.'],
-  ['Move everything up two frets','Now in E: E, A, E, B7. Echo the four bars. On B use frets 9, 14, 9, 4. Say G♯, C♯, G♯, D♯. Keep the same stops.'],
-  ['Switch jobs','Play the displayed chords on 2 and the & of 3 for one lap. Next lap improvise into the thirds. Switch straight back to rhythm. Leave a full beat before the switch.'],
-  ['Play a miniature set','Stay in E. Comp four bars, solo four, comp four. Hit a final E on 1 of the next lap and cut on 3. Leave the rest of that lap silent.']]
-];
-
-// Each study inherits its chart, concept and compatible text from the workshop.
-// Cold recall and transfer run without harmony, so a change of key never
-// fights the backing. The final check is a performance, not a timer award.
-const assignments={
- land:['Sing an A, then check it on the B string at fret 10. On that string play 8–9–10. Sing the last note before you touch it.',
- 'Listen to Cm7 then F9. Echo the example: B string 8 on beat 4 of Cm7, 9 on the & of 4, 10 on beat 1 of F9. A is its third. Cut on 3.',
- 'On the top four strings play 8–8–8–8 then 7–8–8–8. B♭ drops to A. Alternate a lap of chords with a lap of single notes landing on A.',
- 'Loop one bar of low C and one of F on the pedal. Sing the landing first. Give it three increasingly risky pickups. Keep the arrival fixed.',
- 'Over a fresh C–F loop, did five of six different pickups land on A on beat 1 of F9?'],
- weight:[null,null,'Play the figure for eight bars at a time. Make bar 6 the loudest. Repeat and move that peak to bar 3. Keep the beat steady.',null,'Could you hear the peak move from bar 6 to bar 3 without the tempo changing?'],
- hook:['Recall the two different accents on G9–7, D9–7. Then play low E and sing an answer two octaves higher.',null,'Play the same low pickup every lap. Reply with B9–12, then B9–14. On lap three play nothing after the pickup. On lap four sustain B14 through beat 2.',null,'Did four distinct answers leave at least one beat empty and keep the low pickup identical?'],
- dance:[null,'Echo two bars. On G–B–e, fret A at 6–5–5 and D at 7–7–5. Keep high e at 5. Hit 1, the & of 2, the & of 3 and the & of 4. Release pressure after each hit.',
- 'Now you supply every chord. Accent 1 and the & of 3. Compare four bars of short hits with four bars of longer hits. Keep the top A ringing only on the long version.',
- 'Loop both bars on your pedal. Sing a reply in the gaps. Play it using B5 and B7 only. Compare this rhythm with your first loop.', 'Did four consecutive loops stay in time, with clear rests and the same top A over both chords?'],
- cut:[null,null,'Play the short version on 2 and 4. In bars 2 and 4 only, hold the last chord until the next downbeat. Then play eight bars all short.',null,'Did all sixteen backbeats in eight bars have clean ends with no strings ringing over?'],
- answer:[null,'Use only D–G–B. Hit 1 and the & of 2 in bars 1–3. In bar 4 rest until 3. Play B5 then B2 on 3 and 4 over A.',
- 'Keep bars 1–3 fixed. Move the answer to open high e and G6. On the next lap leave the hole empty. Hear which pass makes the return strongest.',
- 'Loop the first four bars of the Dead song you know best. Leave beats 1–2 of bar 4 empty. Play one clipped pass and one sustained pass. No effects.', 'Could you distinguish the two takes even with the fill left out?'],
- map:[null,'During each D bar, play one G–B–e inversion: 2–3–2, 7–7–5, then 11–10–10. Say the bass note: A, D, F♯. Rest on G and A.',
- 'Comp the four displayed bars, then change only the second D to a different inversion. On the next pass play only the top line on high e: frets 5, 7, 5, 5. Then change the second D.',null,'Could you play the three D inversions, move them up two frets for E and name the notes in each?'],
- inside:['Play the G–B–e A and D grips from memory. Sing the two moving voices separately: C♯ to D and E to F♯.',
- 'Move to D–G–B. Play A at 7–6–5, D at 7–7–7. Keep low A fixed. Pick the outside pair on 1, middle note on 2. Rest on 3 and 4.',
- 'Alternate laps on top strings with laps on middle strings. Use the same rhythm. Then play the middle grip on 1 and the top grip on the & of 2.',null,'Did you change string sets every lap for eight bars without an extra beat or a stray bass note?'],
- suspend:[null,null,'Play through the changes. Hammer the change on the G string in bar 2. In bar 6 move only the B string down one fret. Sing the change before you move.',
- 'Build a four-bar hook: E, Esus4 back to E, A, Am. Put the resolution on beat 3 of bar 2. Loop it and sing the two moving notes.', 'Could you play your four-bar hook in E from memory and sing both altered notes?'],
- shells:[null,null,'Keep just G and B. Play 5–6, 4–6, 4–5, 4–5 on 1 and the & of 2. Then add the shown roots without covering the top two notes.',
- 'Record low D, G, C, C on your pedal. Play the two upper voices. Then stop the pedal and play each shell with its own root. Move it up two frets.', 'Could you name both lines and play the shells in C and D with no diagram?'],
- gravity:[null,null,'Use only the G string line 5–4–4. Put one pickup on the & of 4 before each target. Now alternate with the B string line 6–6–5. Leave bar 4 silent.',
- 'Loop the shells. Improvise between targets using no more than two extra notes per bar. Stop the pedal. Make the arrival on C clear using just single notes.', 'Could you hear the arrival on C twice in a row with no chords behind you?'],
- turn:[null,null,'Play the high e line over the bass. On the next pass, comp the shapes instead. Sing the G♯ before playing E7. Hear why it pulls up to A.',
- 'Play Gmaj7–Em7–Am7–D7, then Gmaj7–E7–Am7–D7. Record both on the pedal. Sing the different third. Move the second version to C.', 'Could you build and play I–VI7–ii–V in C from memory and sing the altered note?'],
- leaves:['Sing the opening of Autumn Leaves from memory. Try its first four roots. Then play the ii–V–I you learned in C and move it to G.',null,
- 'Play one short grip per bar. Sing G in bar 3 and E in bar 7 before the chords arrive. After two laps, rest through bars 1–4 and come in on bar 5.',null,'Could you name and play all eight bars twice, starting once from bar 5?'],
- dark:[null,null,'Play both lines at once on G and B: 5–5, 5–4, 4–5. Hold the last pair through bar 4. Then use the full grips. Say D♯ out loud on B7.',
- 'Loop low F♯, B, E, E. Play the two lines separately, then together. Compare D natural with D♯ over B and resolve the latter up to E.', 'Could you play both lines without looking and name the note that makes B7 different from Bm7?'],
- recall:[null,'Play one chorus of roots and one of sparse chords. Rest bars 3–4. Enter on F♯m7♭5. Repeat, this time resting through bars 5–6.',
- 'Comp a lap. Then improvise one pickup and one chord tone per bar. Let the line announce bars 3 and 7. Keep counting through two bars of silence.',null,'Did you play three uninterrupted eight-bar passes with both landings in place?'],
- vamp:[null,'Mute the strings. Count 1 & 2 & 3 & 4 &. Hit 1, the & of 2 and 4. Now play just D and G strings, 5–6 to 7–7: G–D♭ becomes A–D.',
- 'Play the full grips in groups of 3 + 3 + 2 eighths. Next lap, stab on E♭7 and sustain Dm6. Keep your right hand marking the pulse.',
- 'Loop four bars of the vamp. On a second layer leave beat 1 to the bass. Play G then D♭ over E♭7, F then D over Dm6. End cleanly on D minor.', 'Did the accents stay locked for eight bars, with one clean stop on the next D minor?'],
- hinge:['Play the eight Autumn Leaves study bars from memory once. Then tap quarters and alternate straight and swung eighths without moving your foot.',
- 'Play the displayed grips on 1. Count swung eighths aloud. Hear G–G–F on the D string and D–C♯–D on the G string. Trace each line separately.',
- 'Play four bars of straight eighths on muted strings then four of swing. Keep the click on 2 and 4 fixed. Add the chords to the swing bars.',
- 'Alternate four bars of the Tunisia vamp in straight time with four bars of the minor cadence in swing. Record it on the pedal. Cue each change with one pickup.', 'Could you tap a steady quarter note over three changes of feel in your playback?'],
- break:['Sing the return after a break in A Night in Tunisia. Count two empty bars, then clap the return. Play the vamp and make that same gap.',null,
- 'Use B8, high e6 and e9 on 2, 3, 4. Arrive on e10 on the next 1. On alternate laps end on B6 instead. Keep the pickup identical.',
- 'Loop four bars of vamp followed by two bars of silence. Play only in the hole. Make the last note coincide with the return of your vamp.', 'Did you hit the returning downbeat three times in a row without an extra note?'],
- drop:[null,'Stack F–A–C–D. Drop the second voice from the top an octave: C–F–A–D. Over Dm7 play D–G–B–e at 10–10–10–10. Compare 12–14–13–13 next lap.',
- 'Play a Dm7 inversion in bar 1, then use only the shown G7 and Cmaj7 shells. Keep the four-note grip quieter. Sing the new top voice.',
- 'Loop low D. Start with A–C–D–F. Drop D an octave. Name the new order. Find one note per string on D–G–B–e, then repeat starting from C–D–F–A.', 'Did you derive both voicings and identify all four voices without the diagram?'],
- upper:[null,null,'Use the full grips on 1. Next pass play only D and G strings. Leave bar 4 empty. Say which notes stayed still from Dm9 to G13.',
- 'Loop D–G–C–C roots. Play the four upper structures, then replace them with the shells you learned earlier. Sing the highest voice of each version.', 'Could you turn a plain ii–V–I into three colors and back to shells without the screen?'],
- sparse:['Sing a melody with notes on beats 1–2 over G, C, Am and D7. Answer it on the B string on beat 4. Rest every other bar.',
- 'Sing the same line. Play only G and B strings of each grip on the & of 3. Try plucking near the neck first, then brushing near the bridge at equal volume.',
- 'Let the bass lead. Answer your sung melody first with short dyads and then with held ones. Leave the fourth bar entirely to the melody.',
- 'Loop your melody. Record two different answers underneath it. First play dry and short. Then sustain one answer with a little delay. Finish dry.', 'On playback was the whole melody clear, with two distinct answers that never cover its first note?'],
-
- target:[null,'Use G frets 6–4. Hit the third on 1 and hold until beat 3. On the & of 4 approach the next target from one fret below. Change to high e 9–7 after four laps.',
- 'Play four loops on G, then four on high e. Land on the same thirds but alternate approaching from above and below. Make the last G bar silent.',
- 'Loop A and G. Sing a rhythm from a Jerry Garcia line you know. Use that rhythm with your thirds. Then take the same two notes to a second pair of strings.', 'Did you nail both thirds for six laps with two different pickups, then leave a full bar empty?'],
- touch:[null,null,'Bend high e8 up to the pitch of 9 on the first A7. Play fretted B7 on D7 and B9 on E7. Use only those three destinations. Rest for the next chorus.',
- 'Loop a twelve-bar quick-change blues in A. Comp once, then solo using just the three thirds. After each bend answer with the fretted note. Rest between attempts.', 'Did four of five bends match the reference, and did you reach E7 in bar 9 unaided?'],
- develop:[null,null,'Play four loops. State D–F–A, repeat it, reverse it, then resolve with a held D. Take one lap off and sing it before starting again.',
- 'Loop Dm7 and G7. Record the four versions. Change only one detail per return. Play the recording once and sing the seed over the variations.', 'Could you sing the seed back and identify one deliberate change on each new pass?'],
- lift:['Play low E string 5, A string 4, D string 5: A–C♯–G. Sing the figure. Now play it on D7, G6 and B8, one octave higher.',null,
- 'Build over eight loops: two low, two high, two denser, one peak and one empty. Leave the pedals alone. Let the bass bring you back in.',
- 'Loop A–G. Record the eight-loop build, then repeat it without playing louder. Move the peak by switching octaves, not by speeding up.', 'Could you identify the peak and release with the same foot pulse and volume at both ends?'],
- weave:[null,null,'Play D string 5 over Am7 and 4 over D9, keeping G–B–e at 5. Ghost everything except 1, the & of 2 and the & of 4. Rest every fourth bar.',
- 'Record the rhythm on your pedal. Answer only on 2 and 4 with B5 then high e5. Change roles every four bars. Keep the pitched strokes louder than the ghosts.', 'Did you play eight bars of clean ghost strokes and eight of answers without losing the moving voice?'],
- odd:[null,'Hit 1, & of 2, 4 | & of 1, 3, & of 4 | 2, & of 3. Count in eighths. Return on 1. Use dead strings until the accents feel independent of your foot.',
- 'Play the same three-bar cycle twice over the two-bar bass loop. Use D, F, A in rotation. Restart after six bars. Count quarters aloud.',
- 'Loop Dm7 and G7. Play the three-bar cycle twice, then four bars of straight comping. Signal the exit with one held note. Repeat.', 'Did you land back on 1 after six bars three times without moving the beat?'],
- write:['In G sing a four-note line ending on B. Play the ending on open B. Try G and Em under that same note. Listen for the change in mood.',
- 'Play one bar per shape. Say 1–5–6 minor–4, then 1–5–4–1. Sing only the highest note of each grip. Repeat without looking at your hands.',
- 'Alternate each lap of the written verse with a melody over its bass. Repeat the melody in bars 5–6. Change the last two notes to make the ending conclusive.',
- 'Write eight bars in G. Begin both halves G–D. Invent different last pairs from Em, C, Am, D7 and G. End on G only the second time. Loop and sing the top line.', 'Could you call your numbers and play the new verse in G and then A without a chart?'],
- borrow:[null,null,'Comp one lap. Next lap play B7–6–5 through bars 2–4. Then play the chords with a different rhythm under exactly that sung line.',null,'Could you derive the same move in C, sing the descending notes and play a new ending from memory?'],
- chain:['Make A minor a temporary home. Sing its fifth E. Build E7 out loud from its root, third, fifth and flat seventh. Find those notes on guitar.',
- 'Comp Gmaj7–E7–Am7–D7. Sing G–G♯–A over the first three bars. Play the same notes on high e 3–4–5. Em7 would leave G natural.',
- 'Over the bass play G, G♯, A, F♯ on high e, then move the line inside the grips. Delay the G♯ until beat 4 but still hit A on 1.',
- 'On the pedal play G–Em–Am–D7. Replace Em with E7. Then aim at D instead: G–A7–D–G. Sing C♯ into D. Write two arrivals of your own in G.', 'In one minute, could you write two arrivals, sing the leading notes and play your new loop without hesitation?'],
- sub:[null,null,'Wait through Dm7. Play G4 and B6 together on D♭7. Move B6 to B5 for Cmaj7. Next time move G4 to G5 as well. Listen for the different landing.',
- 'Loop Dm7–G7–Cmaj7–C6. Make a second version replacing G7 with D♭7. Keep the two inner voices B and F fixed across either dominant. Then transpose both paths to G.', 'Could you name the substitute for D7 and play both bass paths into G under the same guide tones?'],
- outside:[null,null,'Improvise four laps. Stay inside, add one B♭ over A7, surround D with E♭ and C♯, then play inside again. Resolve on beat 1 of Dm6 each time.',
- 'Loop Em7♭5–A7–Dm. Play three endings: C♯ to D, E♭ to D, then both around D. Sing the landing. Use the last version over the return of the Tunisia vamp.', 'Did three different approaches resolve on 1 and could you immediately sing each arrival?'],
- pivot:[null,'Play G–Am–G7–C | C–Am–D7–G. Compare F natural on G7 with F♯ on D7. Give each arrival a bar of space. Use one strum per bar.',
- 'Improvise with just the thirds. Aim B into C on the first arrival and F♯ into G at the end. On the next lap play the chords on 2 and 4.',
- 'Count in the bridge. Comp twice and solo once. Now move the same route to A. Keep a two-note rhythm constant through both versions.', 'Could you write and play a trip from A to its IV and back without consulting a chart?'],
- duo:['Loop the opening of the Dead song you know best. Sing one possible answer in the longest gap. Record that answer in a higher register.',null,
- 'Play short, high G and B string pairs on the & of 2. Next lap use short single notes instead. Rest for bar 4. Come back on 1 together.',
- 'Loop the low part again. Add a second part with no shared attacks for two bars. Then hit one accent together. Swap which part sustains and which stays short.', 'Could you sing both parts separately and hear the hook more clearly together?'],
- respond:['Sing a two-note call. Find its beginning and end on B. Play it, leave two beats empty, then sing a different ending.',
- 'Listen for two bars, then answer in the next two. Sing the very last pitch of the call and keep that pitch as your ending. Change just the rhythm.',
- 'Echo the rhythm of the call exactly but land on A instead. Next time answer the call with the two chord shapes instead of a single-note line.',null,'Did you give four different answers, share one detail with each call and stop before the call returned?'],
- memory:['Play the Autumn Leaves study from memory. Sing the major and minor endings. Recover as much of the rest of your version as you can without a chart.',null,
- 'Play a chorus of chords and a chorus of single-note lines. Stop playing for two bars starting on Gmaj7. Keep singing the roots. Rejoin at F♯m7♭5.',
- 'Loop the eight-bar reduction without the page. Play the melody you remember, comp once, improvise once, then restate the ending. Listen back for the joins.', 'Could you resume after a two-bar rest and finish the arrangement without a restart?'],
- 'set-one':['Recall the Autumn Leaves changes once. Then sing the opening of A Night in Tunisia. Rebuild the vamp by ear.',null,
- 'Play the four-bar vamp. Leave the next two bars empty. Come back on E♭7. Next round, use the empty bars for a single-note break. End it by the return.',null,'Did you record two uninterrupted transitions, including the return from the break, without losing time?'],
- 'set-two':['In C sing a two-bar hook. In the first minute find a bass note and one contrasting chord. Then play back the Autumn Leaves study once from memory.',
- 'Use the displayed G verse as a model. Play a lap of chords and a lap of just the top voice. Predict the last two chords before they arrive.',
- 'Write your own eight bars in C. Start C–G in both halves. Use F minor in bar 7 and C in bar 8. Put a stop on beat 3. Sing the highest voice.',null,'Could you play the song from memory in D, keep the hook and nail the stop?'],
- 'set-three':['Record A to D again. Hear the attacks, endings and top voice. Play it once more with your cleanest cuts and a steady pulse.',
- 'Listen for one lap without playing. Play the roots, then guide tones and then a second register. If the form slips, sing the next landing and rejoin there.',
- 'Lead the eight bars. Play a rhythm lap, a solo lap and a final rhythm lap. Signal the last bar with two short hits. Make the next G the only ending.',
- 'Record a short set: the Dead song you know best, Autumn Leaves and your new tune. One chorus each. Switch from comping to lead. Cue one peak, then finish cleanly. Never restart.', 'Could you play the set without restarting, switch roles on cue and finish all three pieces deliberately?']
+// The "Make music" task for each optional workshop study.
+const workshopTask={
+ 'land':'Play four bars: Cm7, F9, B♭maj7, B♭maj7. Make the line breathe by holding A across the last change. That note goes from third to major seventh. Release it up to B♭.',
+ 'weight':'Make a miniature Amaj7 groove. Record the same melody twice. On the second take use register and silence to build to one peak without touching the volume knob.',
+ 'hook':'Loop your low E figure. Add a high rhythm part in the gaps. Switch the two parts: keep the high part steady and improvise down low. End with both landing together.',
+ 'dance':'Play a full verse of a Dead tune. Keep one top note through the first pair of chords that share a tone. Hit a second time on an offbeat only when the singer rests.',
+ 'cut':'Record the verse once with ringing chords and once with short chops. Build a third version using the longer hits to signal the turnaround. Listen for the difference without the guitar in your hands.',
+ 'answer':'Use a verse you already play. Build a second guitar part that answers the ends of the vocal lines. Remove the busiest fill and listen for whether the vocal feels stronger.',
+ 'map':'Make an intro for a tune in D. Use the three inversions in an order that makes a singable top line. Move the intro to E without changing any of the intervals.',
+ 'inside':'Arrange A–D as two guitars on your pedal. Make the inside strings legato and the high part clipped. Reverse the articulations. Keep only the version where both lines are clear.',
+ 'suspend':'Write a four-bar opening in E. Use a suspension over E and let A turn minor before E comes back. Make the changed notes the melody of a second section.',
+ 'shells':'Play the first three chords of Autumn Leaves in G as shells. Replace the bass with your pedal, then comp only the thirds and sevenths. Sing the little line they make.',
+ 'gravity':'Loop the opening cadence of Autumn Leaves in G. Make the third of home the end of a melody. Remove the loop and play that line until the cadence still comes through.',
+ 'turn':'Write two versions of a turnaround in C. In version two use A7 before Dm7. Compose a top line that makes C–C♯–D obvious, then tuck it into chords.',
+ 'leaves':'Arrange the first eight bars of Autumn Leaves for one guitar. Let a held melody note ring over a low root, then answer it with two close guide tones. Play from bar 5 without winding up.',
+ 'dark':'Write a two-bar tag for the minor arrival in Autumn Leaves. Play it once with Em and once with Em6. Put the color note C♯ inside the chord instead of on top.',
+ 'recall':'Record the opening study as a short performance: melody, accompaniment, solo, melody. If you lose your place, keep the pulse and enter at the next major or minor landing.',
+ 'vamp':'Play your version of A Night in Tunisia. Take the last two vamp bars into your first melody entrance. Keep the bass figure alive underneath the top line, then drop it deliberately.',
+ 'hinge':'Record four straight vamp bars and four swung cadence bars. Play a melody across the join with no gap. Repeat in reverse, returning to the straight feel on a pickup.',
+ 'break':'Make a break for your own Tunisia arrangement. Use one pickup from the melody you know, a gap, then a new ending. Count the actual length from your chart and hit the return.',
+ 'drop':'Turn the first cadence of Autumn Leaves into a chord melody. Start with an Am7 drop-2 grip and choose the nearest D7 and Gmaj7 voices that keep a singable top line.',
+ 'upper':'Play a plain cadence, then a second one with 9ths and a 13th. Keep the vocal melody identical. Remove any extension that competes with the note you sing.',
+ 'sparse':'Loop a melody from a Dead verse. Accompany it first with single low notes and then with high pairs. Make a third part by keeping only the best answer from each.',
+ 'target':'Take the first two changing chords of a Dead song. Find and sing both thirds. Borrow a vocal rhythm and improvise into those thirds without quoting the vocal notes.',
+ 'touch':'Record the quick-change blues. Make the first four bars a question, the next four an answer and the last four a turnaround. Compare one slide with one bend into the same target. No strain.',
+ 'develop':'Write a melody for eight bars of Dm7–G7. Change one note in the second phrase, displace the third by an eighth and let the last phrase bring the first one back.',
+ 'lift':'Make a jam grow in three waves. The first peaks with a held note, the next with a fast run and the third with a chord hit. Repeat the best wave with a cleaner release.',
+ 'weave':'Arrange Am7–D9 for two guitars. On the pedal mute all but the moving note. On top add dry, high chord hits. Reverse which part carries the syncopation.',
+ 'odd':'Put the three-eighth accent across a familiar four-bar vamp. Keep it going for three trips. Land with the band at the start of bar 13, then go back to straight rhythm.',
+ 'write':'Write a contrasting eight bars. Start on Em, take the melody somewhere higher and use D7 to get back to G. Play both halves as a song and call the numbers out loud.',
+ 'borrow':'Turn C–F–Fm–C into a four-bar song ending. Compare A–A♭–G on high e with the same line inside a chord. Keep one as the melody and one as an answer.',
+ 'chain':'Write a four-bar bridge to a song in G. Aim first at Am, then D, then home. Put the dominant before each destination, fitting two chords into a bar when needed.',
+ 'sub':'Reharmonize the first cadence of Autumn Leaves. Record the normal bass movement, then the chromatic one. Play the same line over both and listen for the changed pull into G.',
+ 'outside':'Write one line for the Tunisia turnaround. Keep its last D fixed and make three different approaches. Take the strongest approach to another key by ear.',
+ 'pivot':'Write the trip from A to D and back. Use Bm as a shared chord. Make the melody announce D before you play it, then cue the return with E7.',
+ 'duo':'Layer a second guitar over your recorded verse. Give one part every pickup and the other every sustained note. Take out the lower part and check the high part can still be sung.',
+ 'respond':'Record a two-bar riff and two bars of silence. In the gap answer first as a rhythm guitarist and then as a soloist. Make the final answer lead directly into the recorded call.',
+ 'memory':'Play your arrangement of Autumn Leaves from the hardest entry, not the top. Make one take with a silent chorus of imagined time, then rejoin on the bridge or next section.',
+ 'set-one':'Record the handoff into and out of the break. Listen for the last chord before the gap. Cut it earlier, make a second take, and use the clearer cue in your performance.',
+ 'set-two':'Take your song from C to D. Sing the opening interval, call the new numbers and play the ending first. Now record it all the way through and land the stop.',
+ 'set-three':'Play back the end of your set. Repair just the transition that sounded least certain. Play two bars before and after it, then count in and lead the whole song without pausing.'
 };
-
-const guided=[...opening,...course.map(([id,k,title,idea,cold,study,apply])=>{
- const [first,drill,connect,transfer,check]=assignments[id];
- return [id,title,'Standard tuning. Keep your looper handy. Start clean, with the effects off.',idea,check,
-  ['From memory',first||cold],['Learn the part',drill||study],['With the band',connect],['On your looper',transfer||apply],
-  ['Without the chart','Play the test below now. Use your looper for playback. If you miss, isolate the join for one minute and play the test again.']];
-})];
-const routeIds=guided.map(a=>a[0]);
-const remainingId=done=>routeIds.find(id=>!done.includes(id));
-// Indexed legacy steps map to the same musical task. Never replay a long
-// drill or manufacture a pass for someone with the old tab open.
-function readGuide(data,logs){
- const passed=Array.isArray(data?.passed)?data.passed:logs.filter(x=>x.pass===true).map(x=>x.id);
- const done=routeIds.filter(id=>passed.includes(id)),id=remainingId(done);
- const same=id&&data?.id===id,retry=!!(same&&data.retry===true),started=!!(same&&data.started);
- const n=started?practicePlan(id,retry).length:0,legacy=started&&data.pace!==2;
- let block=started&&Number.isInteger(data.block)&&data.block>=0?data.block:0;
- if(legacy){
-  const mapped=id==='release'?(retry?[1,3,n-1,n-1]:[1,1,4,7,n-1,n-1]):(retry?[0,1,n-1,n]:[1,2,3,7,n-1,n]);
-  block=mapped[block]??0;
- }
- if(block>n)block=0;
- const lap=started&&!legacy&&Number.isSafeInteger(data.lap)&&data.lap>=0?data.lap:0;
- return {pace:2,passed:done,id,retry,block,lap,started,
-  ...(same&&done.includes(data.reviewDue)?{reviewDue:data.reviewDue}:{}),
-  ...(same&&done.includes(data.reviewAgain)?{reviewAgain:data.reviewAgain}:{})};
-}
-// Keep the assigned lesson, any pending recall, and all completed work.
-function rewindLesson(g){
- return g.id?{...g,block:0,lap:0,started:false}:g;
-}
-function markGuide(g,pass){
- if(!g.id||!g.started||g.block!==practicePlan(g.id,g.retry).length)return g;
- const passed=pass?[...g.passed,g.id]:g.passed;
- return {pace:2,passed,id:remainingId(passed),retry:!pass,block:0,lap:0,started:false,
-  ...(g.reviewAgain?(pass?{reviewDue:g.reviewAgain}:{reviewAgain:g.reviewAgain}):{})};
-}
-// Events: eighth within bar, string and fret (or a short triad), duration
-// in eighths, velocity. X is the exact first silent eighth, not another pick.
-function chartEvents(id,b,step){
- const note=(at,f,len=1,v=.19)=>[at,f,len,v],off=at=>[at,'X',0,0];
- switch(id){
- case 'release':{
-  if(step===6){
-   const notes=[['B5','B7'],['B3','B5'],['B10','B12'],['B8','B7']][b];
-   return [note(0,notes[0],1,.13),note(1,notes[1],3,.22),off(4)];
-  }
-  if(b)return [note(0,'G9',1,.15),note(1,'G9',1,.13),note(2,'G7',2,.23),off(4)];
-  return step===1?[note(0,'D',.95,.20),note(3,'D',1,.22),off(4)]:[note(0,'B10',2,.14),note(2,'B7',2,.22),off(4)];
- }
- case 'accent':return ['G9','G7','D9','D7'].map((f,j)=>note(j,f,.83,j===(b?3:0)?.27:.075)).concat([off(4)]);
- case 'pitch':return b?[note(0,'e12',2),note(2,'e14',2),off(4)]:[note(0,'e14',4),off(4)];
- case 'backbeat':{const hit=b&&step?3:2;return [note(hit,'D',.95,.13),off(hit+1),note(6,'D',.95,.21),off(7)]}
- case 'thirds':case 'carry':{
-  const f=[7,12,7,2],shift=id==='carry'&&step>=2?2:0;
-  const a=[note(0,'B'+(f[b]+shift),4),off(4)];
-  if(id==='thirds'&&step===2)a.push(note(7,'B'+(f[(b+1)%4]-1),.9));return a;
- }
- case 'land':return b?[note(0,'B10',4),off(4)]:[note(6,'B8'),note(7,'B9')];
- default:return [];
- }
-}
-function guideSong(id,step){
- const idx=routeIds.indexOf(id);
- if(idx>=opening.length){
-  const p=preset(course[idx-opening.length][1]);
-  if(id==='pivot'){p.bars='G Am G7 C C Am D7 G'.split(' ');p.grips=connect(p.bars)}
-  return p;
- }
- const bars=id==='carry'&&step>=2?['E','A','E','B7']:['thirds','carry'].includes(id)?['D','G','D','A7']:['D','D'];
- const grips=bars.map(t=>({D:[-1,-1,-1,7,7,5],G:[-1,-1,-1,7,8,7],A7:[-1,-1,7,6,8,5],E:[-1,-1,-1,9,9,7],A:[-1,-1,-1,9,10,9],B7:[-1,-1,9,8,10,7]})[t]);
- return {bars,grips,feel:0,bpm:step===1?72:84,pattern:patterns.Pocket};
-}
-// One original arranging problem, one job with the rhythm section, and one
-// later retrieval prompt per topic. No exercise picker or external track needed.
-const work={
- release:['','','Play the four-bar jam from memory. Alternate a chord chorus with the hook and stop on 3 of the last bar.'],
- accent:['Keep the drums underneath you. Turn G9–7, D9–7 into a riff. Put the loudest note just before the snare. Trade the riff with a two-beat D chord answer.',
-  'Loop D–C–G–D. Turn the four-note run into a pickup to D. Keep its accent but make up different notes over C and G. Play a chorus of chords with the exact same accents.',
-  'Play your descending four-note riff. Shift the accent from the first to the last note, then put those accents into chords.'],
- pitch:['Play an eight-bar solo in D. Use plain fretted notes first. Reach F♯ with one slide at the peak. Repeat the solo in a lower octave, singing the peak before you get there.',
-  'Record D–G–A–D. Answer a low phrase with one high sustained F♯ over the returning D. Compare a fretted ending to a slide. Save the bend for the last pass; rest if uncomfortable.',
-  'Sing the third of D, find it on high e and slide into it from a whole step below. Check it against the fretted note.'],
- backbeat:['Play D on 2 and 4 for one lap. Next lap hit just the & of 2 and play a fill on 4. Keep changing the fill while the chop stays fixed.',
-  'Play the verse of the Dead tune you know best. First keep the bass strings out. Next add an offbeat chord and a tiny reply wherever the voice rests. Record both versions and keep the better groove.',
-  'Play one verse with just the three highest strings. Move one chord hit off the beat without moving your foot.'],
- thirds:['On D–G–D–A7, improvise one bar ahead: play the next third on the & of 4 and hold it across 1. Compare that with a solo landing right on 1.',
-  'Loop D–G–D–A7. Tell the same story twice, first with a melody, then with short chords whose highest notes follow the melody. Keep the pull from C♯ to D audible.',
-  'Play just the thirds through D–G–D–A7. Sing them, then answer your own voice with short chords.'],
- carry:['Play in E. Use the four thirds as a chorus. Alternate ragged, low-register riffs with a high, smooth statement. Cue the return to the riff with a full beat of silence.',
-  'Record a four-bar idea in D. Stop the pedal and move it to E. Keep one piece of the rhythm identical. Make a two-key performance that changes key without a pause.',
-  'Move your D jam to E. Trade rhythm and lead and end on a single, short chord.'],
- land:['Write a two-bar melody over Cm7–F9. Approach the third of F9 from below, then above, then leave a rest before the very same note. Hear how the risk changes.',
-  'Play four bars: Cm7, F9, B♭maj7, B♭maj7. Make the line breathe by holding A across the last change. That note goes from third to major seventh. Release it up to B♭.',
-  'Over Cm7 to F9, sing the third of F9. Play a chromatic pickup that gets you there on 1.'],
- weight:['Use the G♯–F♯–E shape as a pickup, not a loop. Answer it with your own line. Alternate a lap with a late peak and one with an early peak.',
-  'Make a miniature Amaj7 groove. Record the same melody twice. On the second take use register and silence to build to one peak without touching the volume knob.',
-  'Play the same eight-bar idea twice. Move the peak earlier without speeding up.'],
- hook:['Make the low E pickup announce a different high answer each time. Every fourth answer should quote the first. Sing along to check if it still sounds like one riff.',
-  'Loop your low E figure. Add a high rhythm part in the gaps. Switch the two parts: keep the high part steady and improvise down low. End with both landing together.',
-  'Recover the low E pickup and give it a high answer. Turn the answer into a chord.'],
- dance:['Play A and D as if a singer were entering on 1. Sustain high A under the voice, then answer in the gap with the moving C♯–D note on G.',
-  'Play a full verse of a Dead tune. Keep one top note through the first pair of chords that share a tone. Hit a second time on an offbeat only when the singer rests.',
-  'Play A to D with the same highest note. Move the other two voices without breaking the pulse.'],
- cut:['Turn the E–A–E–B7 loop into a stop-time verse. Chops for two bars, leave bar 3 to the bass, then use a lick to cue the return. Keep the pickup different each pass.',
-  'Record the verse once with ringing chords and once with short chops. Build a third version using the longer hits to signal the turnaround. Listen for the difference without the guitar in your hands.',
-  'Play the four-bar E groove. Give the backbeats short endings and let only the last hit ring.'],
- answer:['On A–G–D–A, sing a two-beat phrase. Reply with chords instead of a lick. Then reverse the two jobs. Leave bar 4 empty on the third pass.',
-  'Use a verse you already play. Build a second guitar part that answers the ends of the vocal lines. Remove the busiest fill and listen for whether the vocal feels stronger.',
-  'Sing the first line of your Dead tune. Fill the gap, then play the same section without the fill.'],
- map:['Keep the groove of D–G–D–A. Move just the second D up the neck and let the note on high e launch a solo. Next lap do the same with the low D inversion.',
-  'Make an intro for a tune in D. Use the three inversions in an order that makes a singable top line. Move the intro to E without changing any of the intervals.',
-  'Find the three top-string D inversions without looking. Play the top line first and fill the chords back in.'],
- inside:['Make the middle strings the rhythm guitar. Use the top strings only to answer, alternating picked notes and short chords. Keep common A in the same register for one pass.',
-  'Arrange A–D as two guitars on your pedal. Make the inside strings legato and the high part clipped. Reverse the articulations. Keep only the version where both lines are clear.',
-  'Play A and D on two adjacent sets of strings. Sing the note that stays put.'],
- suspend:['Build a melody out of C♯–D–C♯ and F♯–F. Play one lap as chords and one as single notes. Let the two changes set up the return instead of adding a fast fill.',
-  'Write a four-bar opening in E. Use a suspension over E and let A turn minor before E comes back. Make the changed notes the melody of a second section.',
-  'Turn A into Asus4 and back. Then turn D minor. Name the two notes you moved.'],
- shells:['Start with the two guide tones only. Play a melody on top the next time through. Every other chorus keep your thumb off the bass entirely.',
-  'Play the first three chords of Autumn Leaves in G as shells. Replace the bass with your pedal, then comp only the thirds and sevenths. Sing the little line they make.',
-  'On Dm7–G7–Cmaj7, play only the two moving voices. Put the roots back under them.'],
- gravity:['Play a question over the ii and V, then answer with two notes on I. On alternate laps hold back the last note until beat 2. Decide which arrival sounds final.',
-  'Loop the opening cadence of Autumn Leaves in G. Make the third of home the end of a melody. Remove the loop and play that line until the cadence still comes through.',
-  'Make a major ii–V–I audible without chords. Sing the note that falls a half step into home.'],
- turn:['Give E7 a job: start a run on G natural, raise it to G♯ on the last eighth of E7 and land on A over Am7. Answer with two short chords on D7.',
-  'Write two versions of a turnaround in C. In version two use A7 before Dm7. Compose a top line that makes C–C♯–D obvious, then tuck it into chords.',
-  'In G, replace vi with a dominant that points to ii. Sing the changed note and the resolution.'],
- leaves:['Comp behind the melody in your head. Hit each landmark and leave room in between. On the next lap put a pickup into the minor half. Finish by playing only the roots.',
-  'Arrange the first eight bars of Autumn Leaves for one guitar. Let a held melody note ring over a low root, then answer it with two close guide tones. Play from bar 5 without winding up.',
-  'Call the eight Autumn Leaves chords. Start in the middle, finish the minor cadence and wrap straight back to the top.'],
- dark:['Improvise a minor ending using the C–C–B line in one pass and E–D♯–E in another. Use the same rhythm. Next time play both lines as pairs and vary the rhythm.',
-  'Write a two-bar tag for the minor arrival in Autumn Leaves. Play it once with Em and once with Em6. Put the color note C♯ inside the chord instead of on top.',
-  'Sing the leading note into E minor. Play the two guide-tone lines together over the minor ii–V–i.'],
- recall:['Take an eight-bar solo. Leave the first half of each cadence to the bass and answer only on its resolution. Now comp a chorus and keep the rests in the same places.',
-  'Record the opening study as a short performance: melody, accompaniment, solo, melody. If you lose your place, keep the pulse and enter at the next major or minor landing.',
-  'Start Autumn Leaves on the minor half. Rest two bars and land on the next major arrival without restarting.'],
- vamp:['Treat E♭7 like a drum hit and Dm6 like the melody. On alternate laps play the accents in octaves, then as chord stabs. Leave every fourth bar to the bass.',
-  'Play your version of A Night in Tunisia. Take the last two vamp bars into your first melody entrance. Keep the bass figure alive underneath the top line, then drop it deliberately.',
-  'Sing the Tunisia bass. Play the two chords with the accents on 1, the & of 2 and 4.'],
- hinge:['Over the minor cadence, answer the rhythm section with a swung line. Next round play only the last two beats of each chord. Keep tapping quarters through the space.',
-  'Record four straight vamp bars and four swung cadence bars. Play a melody across the join with no gap. Repeat in reverse, returning to the straight feel on a pickup.',
-  'Play a straight vamp, then swing over the minor cadence. Do not change your foot pulse.'],
- break:['Cue the break by shortening the last two chords. Use the last two bars to improvise, then catch the returning E♭7 with a single chord. Change register on each break.',
-  'Make a break for your own Tunisia arrangement. Use one pickup from the melody you know, a gap, then a new ending. Count the actual length from your chart and hit the return.',
-  'Play the Tunisia vamp and leave a break. Count through it and make the next chord arrive without a hesitation.'],
- drop:['Play a Dm7 voicing, then play its highest voice as the start of a line through G7. On the next pass use a different inversion. Keep the melody connected.',
-  'Turn the first cadence of Autumn Leaves into a chord melody. Start with an Am7 drop-2 grip and choose the nearest D7 and Gmaj7 voices that keep a singable top line.',
-  'Spell a closed Dm7, lower the second-highest voice an octave and find the result on four strings.'],
- upper:['Play the upper structures on the & of 2, then sing the color tone through the next change. Answer the next lap with thirds and sevenths only.',
-  'Play a plain cadence, then a second one with 9ths and a 13th. Keep the vocal melody identical. Remove any extension that competes with the note you sing.',
-  'Play Dm9 to G13 with one moving finger. Name the common notes and where each belongs.'],
- sparse:['Make the same two notes feel different with touch alone. Answer a sung phrase near the bridge and then over the neck. Keep every attack out of the way of the vocal.',
-  'Loop a melody from a Dead verse. Accompany it first with single low notes and then with high pairs. Make a third part by keeping only the best answer from each.',
-  'Sing a verse while replying only at the ends of the lines with two-note chords.'],
- target:['Build a four-lap solo. State the thirds, approach them from above, anticipate them by an eighth, then play a line with the same landings in a new register.',
-  'Take the first two changing chords of a Dead song. Find and sing both thirds. Borrow a vocal rhythm and improvise into those thirds without quoting the vocal notes.',
-  'Land on the thirds of A and G. Approach each from a half step below, then from above.'],
- touch:['Comp the first four blues bars. Answer the next four with short phrases. Reach G♯ at E7, then F♯ at D7. Put just one deliberate bend in the final turnaround. Comp a chorus between solos.',
-  'Record the quick-change blues. Make the first four bars a question, the next four an answer and the last four a turnaround. Compare one slide with one bend into the same target. No strain.',
-  'Sing the three blues thirds in A and play them in a single phrase. Check the arrival with a fretted note.'],
- develop:['Make D–F–A the chorus of a solo. Every other pass interrupt it with a new idea. Return to the three notes with the same rhythm so someone can sing along.',
-  'Write a melody for eight bars of Dm7–G7. Change one note in the second phrase, displace the third by an eighth and let the last phrase bring the first one back.',
-  'Recall your three-note theme. Keep the rhythm and change its shape, then do the opposite.'],
- lift:['Play one chorus without exceeding the volume of your rhythm part. Build energy by climbing in register and shortening the gaps. Drop to a low A and leave air.',
-  'Make a jam grow in three waves. The first peaks with a held note, the next with a fast run and the third with a chord hit. Repeat the best wave with a cleaner release.',
-  'Build a solo to one obvious peak with no change in tempo. Drop back to the start of your riff.'],
- weave:['Place short chords in the spaces after the bass hits. Next time let only the bottom voice move but play the rhythm as a single-note riff. Trade those roles.',
-  'Arrange Am7–D9 for two guitars. On the pedal mute all but the moving note. On top add dry, high chord hits. Reverse which part carries the syncopation.',
-  'Make Am7 into D9 by moving one finger. Keep the pitched accents above the muted strokes.'],
- odd:['Keep a six-bar count. Displace the first three bars in groups of three eighths. Switch to ordinary backbeats for the next three. Hit the top with the bass.',
-  'Put the three-eighth accent across a familiar four-bar vamp. Keep it going for three trips. Land with the band at the start of bar 13, then go back to straight rhythm.',
-  'Play the three-eighth figure across three bars of 4/4. Return to straight quarters at the top.'],
- write:['Play the first four chords as short questions. Answer the next four with held chords. Turn the highest voice into a melody without adding new harmony.',
-  'Write a contrasting eight bars. Start on Em, take the melody somewhere higher and use D7 to get back to G. Play both halves as a song and call the numbers out loud.',
-  'Call the numbers of your eight-bar verse, then play it in a different key without hunting.'],
- borrow:['Over the A progression make F♯–F–E an inside voice. Keep the same high A as long as possible. Then take a solo that makes the same half steps the melody.',
-  'Turn C–F–Fm–C into a four-bar song ending. Compare A–A♭–G on high e with the same line inside a chord. Keep one as the melody and one as an answer.',
-  'Play IV–iv–I in C. Sing the descending semitones first.'],
- chain:['Trade rhythm and solo. Let the chord speak first, then make the solo anticipate the next root through a leading tone. Hold the arrival and sing the next one.',
-  'Write a four-bar bridge to a song in G. Aim first at Am, then D, then home. Put the dominant before each destination, fitting two chords into a bar when needed.',
-  'Name the dominant of Am and play it resolving to Am in a four-bar phrase.'],
- sub:['On the descent D–D♭–C, keep the F on top until it resolves. On the next lap turn that note into a melody. Answer with chords, no low strings.',
-  'Reharmonize the first cadence of Autumn Leaves. Record the normal bass movement, then the chromatic one. Play the same line over both and listen for the changed pull into G.',
-  'Resolve to G twice, once by fifth and once by half step. State the two guide tones the dominants share.'],
- outside:['Take a risk on A7 only. Aim at D, play one note on either side first, then resolve. Spend the rest of the lap playing the hook with no extra tension.',
-  'Write one line for the Tunisia turnaround. Keep its last D fixed and make three different approaches. Take the strongest approach to another key by ear.',
-  'Surround D from above and below. Put the outside notes on a dominant and land on the minor chord.'],
- pivot:['Play the same rhythmic motif across both key changes. Change only the pitch that announces where you are going. Answer each arrival with a chord.',
-  'Write the trip from A to D and back. Use Bm as a shared chord. Make the melody announce D before you play it, then cue the return with E7.',
-  'Write a short trip from G to C and home. Sing the different sevenths on the way out and back.'],
- duo:['Fill the holes in the bass pattern with the highest two strings. Answer the next lap with a lower line. Keep one shared accent and no collisions anywhere else.',
-  'Layer a second guitar over your recorded verse. Give one part every pickup and the other every sustained note. Take out the lower part and check the high part can still be sung.',
-  'Play a verse with two distinct guitar parts that share one accent. Sing either line without the other.'],
- respond:['Invent a two-bar call. Next lap answer with its rhythm on the two highest strings. Change the ending. Turn that answer into a new call and keep the dialogue going.',
-  'Record a two-bar riff and two bars of silence. In the gap answer first as a rhythm guitarist and then as a soloist. Make the final answer lead directly into the recorded call.',
-  'Give a two-bar phrase an answer that copies just the rhythm. Then copy just the ending.'],
- memory:['Start playing only at bar 5. Carry the line over the repeat, rest two bars, then enter again without a cue. Alternate chord hits with one-note approaches.',
-  'Play your arrangement of Autumn Leaves from the hardest entry, not the top. Make one take with a silent chorus of imagined time, then rejoin on the bridge or next section.',
-  'Start Autumn Leaves on the second half of the study. Rejoin after two bars out.'],
- 'set-one':['Keep the Tunisia vamp going while you sing the melody. Answer on the upper strings. Drop the bass for two bars, then bring it back with no change to the pulse.',
-  'Record the handoff into and out of the break. Listen for the last chord before the gap. Cut it earlier, make a second take, and use the clearer cue in your performance.',
-  'Play your Tunisia break and the next melody entrance from memory.'],
- 'set-two':['Sing an alternate melody over the model verse in G. Keep bars 1 and 5 related, then answer them differently. Remember that shape when you write in C.',
-  'Take your song from C to D. Sing the opening interval, call the new numbers and play the ending first. Now record it all the way through and land the stop.',
-  'Sing and play the hook of your new tune in D. Call the final stop.'],
- 'set-three':['The band keeps going. Play one lap on an inside string set. Solo the next lap and answer with the same rhythm in chords. Cue a rest and come back on the top.',
-  'Play back the end of your set. Repair just the transition that sounded least certain. Play two bars before and after it, then count in and lead the whole song without pausing.',
-  'Lead your set from the hardest transition, switch roles and signal the last chord.']
-};
-// The ear challenge uses two chords from today's actual chart. Give the
-// player a reference pitch, then reveal the answer after the first trades.
-function byEar(id,s,idx){
- const song={...s,bars:s.bars.slice(0,2),grips:s.grips.slice(0,2)};
- const target=['Third','Root','Seventh'][idx%3];
- const a=line(song,0,target),b=line(song,1,'Third');
- const notes=[
-  [[0,a[0]],[6,a[1]],[12,a[0]],[16,b[0]]],
-  [[0,a[1]],[4,a[0]],[14,a[1]],[16,b[0]],[22,b[1]]],
-  [[2,a[0]],[8,a[1]],[16,b[1]],[20,b[0]]],
-  [[0,a[1]],[2,a[1]],[6,a[0]],[14,a[1]],[16,b[0]]],
-  [[4,a[0]],[6,a[1]],[10,a[0]],[18,b[0]],[24,b[1]]]
- ][idx%5];
- const events=notes.map(([at,n])=>({at,n:n.n,tab:strings[n.s]+n.f}));
- return {id,song,events};
-}
-// A backing chord is not an instruction to fret a shape. Name the player's
-// part independently of the accompaniment. Mixed passages explicitly name both.
-const partsByLesson={
- // technique, connection, performance
- accent:['line','line','mix'],pitch:['line','line','solo'],backbeat:['rhythm','rhythm','mix'],
- thirds:['line','line','solo'],carry:['rhythm','line','mix'],land:['line','mix','solo'],
- weight:['line','line','solo'],hook:['line','line','solo'],dance:['rhythm','rhythm','mix'],
- cut:['rhythm','rhythm','mix'],answer:['mix','mix','mix'],map:['rhythm','mix','mix'],
- inside:['rhythm','rhythm','rhythm'],suspend:['rhythm','rhythm','mix'],shells:['rhythm','rhythm','mix'],
- gravity:['line','line','solo'],turn:['line','mix','mix'],leaves:['mix','rhythm','mix'],
- dark:['line','rhythm','mix'],recall:['rhythm','mix','mix'],vamp:['rhythm','rhythm','mix'],
- hinge:['rhythm','rhythm','solo'],break:['line','line','mix'],drop:['rhythm','rhythm','mix'],
- upper:['rhythm','rhythm','mix'],sparse:['rhythm','rhythm','rhythm'],target:['line','line','solo'],
- touch:['line','line','mix'],develop:['line','line','solo'],lift:['line','solo','solo'],
- weave:['rhythm','rhythm','mix'],odd:['pulse','line','mix'],write:['rhythm','mix','mix'],
- borrow:['line','mix','solo'],chain:['rhythm','mix','mix'],sub:['pair','pair','mix'],
- outside:['line','solo','solo'],pivot:['rhythm','mix','mix'],duo:['mix','mix','mix'],
- respond:['line','mix','solo'],memory:['piece','mix','mix'],'set-one':['piece','mix','mix'],
- 'set-two':['mix','piece','solo'],'set-three':['mix','mix','mix']
-};
-const jobs={inversion:'Play the next inversion',listen:'Listen · don’t play',sing:'Sing it back',line:'Play the line · one note at a time',
- solo:'Solo · single notes, no strumming',rhythm:'Rhythm · play the chords',mix:'Chords + fills',
- pair:'Play two notes together',hook:'Play the hook',pulse:'Muted rhythm',piece:'Play the passage',
- recall:'Play from memory',write:'Arrange your part',edit:'Repair the transition',
- listenBack:'Record, then listen',test:'Perform from memory',transcribe:'Learn by ear',apply:'Use your looper',
- baseline:'Try it once',compose:'Write your verse',rest:'Rest · keep counting',root:'Play the roots',hit:'Hit the last chord'};
-function job(p,lap=0,bar=0){
- if(p.mode==='echo'&&lap%2===0)return 'listen';
- if(p.ear)return lap===1?'sing':'line';
- if(p.roles)return p.roles[Math.floor(lap/(p.tradeSize||1))%p.roles.length].toLowerCase();
- if(p.id==='release'){
-  if(p.jam===1||p.jam===2)return bar?(p.jam===1?'line':'solo'):'rhythm';
-  if(p.jam===4)return bar===3?'solo':'rhythm';
-  if(p.jam===5)return bar===3?'mix':'rhythm';
-  return ['line','mix','mix','rhythm','mix','mix','line','solo','rhythm','rhythm','solo','solo','mix','mix','solo','solo','mix','mix'][p.jam];
- }
- if(p.mode==='solo')return p.kind==='listen'?'listenBack':p.kind==='apply'?'piece':p.kind;
- if(p.kind==='test'){
-  if(p.id==='carry')return ['rhythm','solo','rhythm','hit'][lap%4];
-  return p.id==='backbeat'?'rhythm':'line';
- }
- if(p.kind==='apply'){
-  if(p.id==='accent')return bar?'rhythm':'line';
-  if(p.id==='carry')return lap%2?'solo':'rhythm';
-  return p.id==='backbeat'?'rhythm':'solo';
- }
- if(p.id==='carry'&&p.step===0)return lap%2?'rhythm':'line';
- if(p.kind==='band'){
-  if(p.id==='accent')return bar===0?'line':'rhythm';
-  if(p.id==='carry')return 'solo';
-  if(p.id==='cut')return bar===2?'rest':bar===3?'solo':'rhythm';
-  if(p.id==='touch')return lap%2===1||bar<4?'rhythm':'solo';
-  if(p.id==='dark')return lap%3===2?'pair':'solo';
-  if(p.id==='drop')return bar===0?'rhythm':'solo';
-  if(p.id==='dance'||p.id==='leaves'||p.id==='upper')return 'rhythm';
-  if(p.id==='turn')return bar===3?'rhythm':'solo';
-  if(p.id==='shells')return lap%2?'mix':'pair';
-  if(['chain','suspend','weave','write','set-three'].includes(p.id))return lap%2?'solo':'rhythm';
-  if(p.id==='recall')return lap%2?'rhythm':'solo';
- }
- if(p.kind==='join'){
-  if(p.id==='set-three')return lap===1?'solo':lap===3&&bar>0?'rest':lap===3?'hit':'rhythm';
-  if(p.id==='map'||p.id==='duo')return lap%2?'line':'rhythm';
-  if(p.id==='chain')return lap%2?'rhythm':'line';
-  if(p.id==='land')return lap%2?'line':'rhythm';
-  if(p.id==='borrow')return lap===1?'line':'rhythm';
-  if(p.id==='turn'||p.id==='pivot')return lap%2?'rhythm':'line';
-  if(p.id==='recall'||p.id==='memory'||p.id==='write')return lap%2?'solo':'rhythm';
-  if(p.id==='touch'&&lap===1)return 'rest';
-  if(p.id==='answer'&&bar===3)return lap%2?'rest':'line';
-  if(p.id==='answer')return 'rhythm';
-  if(p.id==='gravity'&&bar===3)return 'rest';
- }
- if(p.kind==='learn'){
-  if(p.id==='set-two'||p.id==='write')return lap%2?'line':'rhythm';
-  if(p.id==='answer')return bar===3?'line':'rhythm';
-  if(p.id==='map')return p.song.bars[bar]==='D'?'inversion':'rest';
-  if(p.id==='pitch'&&p.mode==='bass'&&lap%2)return 'rest';
-  if(p.id==='leaves')return lap===0?'root':'rhythm';
-  if(p.id==='recall'){if((lap===1&&[2,3].includes(bar))||(lap===2&&[4,5].includes(bar)))return 'rest';return lap===0?'root':'rhythm'}
-  if(p.id==='set-three')return ['listen','root','pair','pair'][lap%4];
- }
- return partsByLesson[p.id][p.kind==='band'?2:p.kind==='join'?1:0];
-}
-function playsGuitar(p,lap,call){
- if(p.mode==='trade')return job(p,lap)==='solo'||job(p,lap)==='listen';
- return p.mode==='band'||(call&&p.id==='dance'&&!p.ear);
-}
-// A short, new sequence every third lesson. Listen, accompany, then build
-// a solo over two passes. Same chart on restart so a repair is comparable.
-const sessionCharts=[
- 'G D C D','A E D E','C F Am G','D G A D','E A Am E',
- 'Am7 D7 Gmaj7 Em7','Bm7b5 E7 Am7 Am7','Dm7 G7 Em7 A7','Gmaj7 Am7 Bm7 Am7',
- 'Em7 A7 Dmaj7 B7','Am7 D9 Cmaj7 G7','G D Cm G','Cmaj7 Fm7 Em7 A7',
- 'Am7 Ab7 Gmaj7 E7','Gmaj7 E7 Am7 D7 Cmaj7 Cm G D7'
-];
-function sessionSong(idx,source){
- const bars=sessionCharts[Math.floor(idx/3)].split(' ');
- return {bars,grips:connect(bars),bpm:source.bpm,feel:source.feel,pattern:patterns.Charleston};
-}
-// One short record study per three lessons. Do not stream or send media.
-const records=[
- ['Grateful Dead · Althea','the rhythm of the first guitar answer to the vocal'],
- ['Phish · Waste','the top notes of the introductory guitar part'],
- ['Goose · Arcadia','the start of the main guitar riff'],
- ['Grateful Dead · China Cat Sunflower','the offbeats in the opening guitar pattern'],
- ['Julian Lage · Nocturne','the first short melody phrase and the gaps between notes'],
- ['Grateful Dead · Eyes of the World','the first short chord figure in the intro'],
- ['Cannonball Adderley · Autumn Leaves','the first four melody notes after the introduction'],
- ['Miles Davis · A Night in Tunisia','the first short phrase of the head'],
- ['Julian Lage · Ryland','the top voice of the opening guitar phrase'],
- ['Grateful Dead · Sugaree','the first guitar answer between sung lines'],
- ['Phish · Stash','the accents of the first recognizable riff'],
- ['Goose · Hungersite','the opening guitar hook'],
- ['Grateful Dead · Help on the Way','the rhythm of the first guitar figure'],
- ['Phish · The Lizards','a short answer from the closing guitar melody'],
- ['Miles Davis · A Night in Tunisia','the pickup into the return of the melody']
-];
-// A fixed-key study of the opening changes, then a 16-bar practice form.
-// The last bar of the opening splits on beat three. Position and audio use
-// the same half-bar switch. No master recording or melody is distributed.
-const sunnyAt=[2,3,5,9,16,22,30,39,42];
-const sunnyPrompts=[
- 'First listen for the fast change in bar 4. B7 is the tension. Em7 is home. Hear the pull from D♯ to E.',
- 'First play the four bars from memory, on 2 and 4. Check the shapes on pass two. Then solo: make a line that ends D♯ to E as the loop returns. No chord hits in the solo.',
- 'Sing the roots without looking. In your solo, aim for G on Em7, B on G9 and E on Cmaj7. Let D♯ over B7 pull up to E. Play the changes on the rhythm pass.',
- 'Learn the 16-bar study in four groups. Two opening phrases, then the same start with F9 instead of the split. Finish with F♯m7♭5, B7 and two bars of Em7. First comp on 2 and 4. Then solo.',
- 'Start with the chords, no guide. In the solo, use the same opening phrase three times. On the third, aim for A on F9 instead. Come home to E in the last four bars.',
- 'Play from memory. On the solo pass leave the first beat empty. Give the melody a different accent on each return and make the F9 surprise obvious.',
- 'Comp one chorus, then solo one. Play a three-note idea over the opening and bring it back in another octave when the harmony changes. Catch the final E.',
- 'Comp one chorus, then solo. Use just one chromatic approach before each landing. Hear the F9 coming before bar 12. Sing the last resolution.',
- 'Perform from memory: one chorus of chords and one of solo. End with a clear E. If the form slips, find the next four-bar landmark without restarting.'
-];
-function sunnySong(full){
- const a=['Em7','G9','Cmaj7','F#m7b5'];
- const bars=full?[...a,...a,...a.slice(0,3),'F9','F#m7b5','B7','Em7','Em7']:a;
- const frets={Em7:[5,7,5,7],G9:[3,4,3,5],Cmaj7:[5,5,5,7],'F#m7b5':[4,5,5,5],B7:[4,4,4,5],F9:[1,2,1,3]};
- const grip=t=>[-1,-1,...frets[t]];
- return {bars,grips:bars.map(grip),bpm:full?92:80,feel:0,pattern:patterns.Chops,
-  splits:Object.fromEntries((full?[3,7]:[3]).map(i=>[i,{t:'B7',f:grip('B7')}] ))};
+// The assigned course: four written lessons on one tune, then a recording.
+// The next block is written from that recording. Workshop studies stay optional.
+const grip4={Em7:[5,7,5,7],G9:[3,4,3,5],Cmaj7:[5,5,5,7],'F#m7b5':[4,5,5,5],B7:[4,4,4,5],F9:[1,2,1,3],E7:[6,7,5,7]};
+// Third and seventh only, on the G and B strings.
+const grip2={Em7:[7,8],G9:[4,6],Cmaj7:[4,5],'F#m7b5':[2,5],B7:[2,4],F9:[2,4]};
+// The third of each chord in one hand position: [string index, fret].
+const thirds={Em7:[4,8],G9:[5,7],Cmaj7:[4,5],'F#m7b5':[5,5],B7:[4,4],F9:[5,5]};
+const homeward={B7:[4,4],Em7:[4,5]};
+// A slash splits a bar on beat three. This is a study of the changes; no
+// melody, lyric or recording is included.
+const opening=['Em7','G9','Cmaj7','F#m7b5/B7'];
+const form=[...opening,...opening,'Em7','G9','Cmaj7','F9','F#m7b5','B7','Em7','Em7'];
+const roadHome=form.slice(-6);
+function tune(bars,bpm,{small=false,home=false,pattern='Chops'}={}){
+ const fret=t=>small?[-1,-1,-1,...grip2[t],-1]:[-1,-1,...grip4[t]],splits={};
+ const names=bars.map((b,i)=>{const [a,z]=b.split('/');if(z)splits[i]={t:z,f:fret(z)};return a});
+ // B and E, the fifth and root of Em, let the last top note settle on E.
+ const grips=names.map((t,i)=>small&&home&&i>=names.length-2?[-1,-1,-1,4,5,-1]:fret(t));
+ return {bars:names,grips,splits,bpm,feel:0,pattern:patterns[pattern]};
 }
 function partAt(s,bar,i){return i>=8&&s.splits?.[bar]||{t:s.bars[bar],f:s.grips[bar]}}
-function sunnyVisible(p,lap){
- if(p.kind!=='sunny')return p.visible;
- if(p.study===0||p.study===3)return true;
- return p.study<3?lap===1||lap===2:lap===1&&p.study!==sunnyAt.length-1;
+
+// Row events: [eighth, what, length in eighths, velocity]. D strums the current
+// chord, N strums the next one early, X mutes. B15>17 bends 15 up to 17.
+// Velocity above .2 is an accent, both on screen and in the example.
+const hit=(at,len=.9,v=.18)=>[at,'D',len,v],early=[7,'N',.9,.26],cut=at=>[at,'X',0,0];
+const quiet=(at,f,len=.95)=>[at,f,len,.13],loud=(at,f,len=4)=>[at,f,len,.26];
+function hitPart(s,bar,[at,f]){return f==='N'?partAt(s,(bar+1)%s.bars.length,0):partAt(s,bar,at*2)}
+function fretNote(f){
+ const s=strings.indexOf(f[0]),[from,to]=f.slice(1).split('>').map(Number);
+ return {s,fret:from,n:tuning[s]+from,to:to?tuning[s]+to:null};
 }
+const chop=[hit(2),cut(3),hit(6),cut(7)],longShort=[hit(0,2.9,.16),hit(3,.9,.26),cut(4)],push=[cut(0),hit(2),cut(3),early];
+const grooves={
+ chop:[chop,chop,chop,chop],
+ longShort:[longShort,longShort,longShort,[hit(0,3.9,.16),hit(4,2.9,.26),cut(7)]],
+ push:[push,push,push,[cut(0),hit(2),cut(3),hit(4),cut(5),early]],
+ home:[longShort,longShort,longShort,longShort,longShort,[]]
+};
+const lines={
+ minorMajor:[[loud(0,'B8'),cut(4)],[loud(0,'B9'),cut(4)]],
+ landings:[[loud(0,'B8'),cut(4)],[loud(0,'e7'),cut(4)],[loud(0,'B5'),cut(4)],[loud(0,'e5',3.9),loud(4,'B4',3),cut(7)]],
+ walk:[[loud(0,'B8'),cut(4),quiet(6,'e5'),quiet(7,'e6')],[loud(0,'e7'),cut(4),quiet(6,'B7'),quiet(7,'B6')],
+  [loud(0,'B5'),cut(4),quiet(6,'e3'),quiet(7,'e4')],[loud(0,'e5',3.9),loud(4,'B4',1.9),quiet(6,'B5'),quiet(7,'B7')]],
+ idea:[[quiet(1,'B5'),quiet(2,'B7'),loud(3,'B8',3),cut(6)],[quiet(1,'e3'),quiet(2,'e5'),loud(3,'e7',3),cut(6)],
+  [quiet(1,'B8'),quiet(2,'B7'),loud(3,'B5',3),cut(6)],[quiet(1,'e5'),quiet(2,'B5'),loud(4,'B4',3),cut(7)]],
+ highE:[[loud(0,'B17'),cut(4)],[loud(0,'B15>17',6),cut(6)]],
+ home:[[loud(0,'B5'),cut(4),quiet(6,'e3'),quiet(7,'e4')],[loud(0,'e5'),cut(4)],
+  [loud(0,'e5',1.9),quiet(2,'e8',1.9),cut(4),quiet(6,'e5'),quiet(7,'B5')],[loud(0,'B4'),cut(4)],[loud(0,'B5',6),cut(6)],[]]
+};
+const noteKey='Big number = fret. Letter = string (e is the thinnest). Orange line = play it louder. CUT = mute.';
+const hitKey='HIT = strum the chord named below it. Orange line = play it louder. CUT = mute.';
+const passes=(...groups)=>groups.flatMap(([label,n])=>Array(n).fill(label));
+const story=['Pass 1 · Quiet, lots of space','Pass 2 · Repeat your idea','Pass 3 · Climb to the high note','Pass 4 · Come down, end on E'];
+const checkIn=[
+ 'Loop the four opening bars on your pedal. Let the loop play alone for two passes.',
+ 'Solo over it for four passes: quiet, repeat, climb, home.',
+ 'Stop the pedal. Comp all 16 bars by yourself and finish on E.'
+];
+
+// mode: echo = hear a pass, play a pass. band = play along. trade = swap roles.
+// off = no band and no timer. comp = the band's guitarist is playing.
+// fix = also used in the short repair after a "Not yet".
+const guided=[
+{id:'groove',title:'Make four chords groove',
+ aim:'Comp the opening of Sunny three ways, catch the fast change every time, and record a first take.',
+ why:'Em7 is home. G9 and Cmaj7 move away from it. F♯m7♭5 and B7 pull you back: B7 contains D♯, one fret below E, and your ear wants it to resolve.',
+ ask:'When you listen back, does B7 arrive on beat 3 every time?',
+ after:'Before Lesson 2, listen to Bobby Hebb’s Sunny once. Catch the two quick chords that lead back home.',
+ steps:[
+ {title:'Hear the loop',text:'Guitar down. Count four beats in each bar. Bar 4 has two chords. Say “now” when B7 arrives on beat 3.',
+  song:tune(opening,80),mode:'band',comp:true,part:'listen',laps:3},
+ {title:'First two shapes',text:'Strum once on beat 1 and let it ring. Use beat 4 to move your hand.',
+  song:tune(['Em7','G9'],60),mode:'band',part:'rhythm',laps:6},
+ {title:'The fast change',text:'Cmaj7 to F♯m7♭5: keep the two middle strings and move the outer two. F♯m7♭5 to B7: keep the outer two and drop the middle two one fret.',
+  song:tune(['Cmaj7','F#m7b5/B7'],60),mode:'band',part:'rhythm',laps:8,fix:true},
+ {title:'All four bars',text:'Strum each new chord and let it ring. If you miss one, skip it and catch the next.',
+  song:tune(opening,72),mode:'band',part:'rhythm',laps:4},
+ {title:'Groove 1: chop',text:'Listen for four bars, then play four. Hit 2 and 4, then loosen your grip without leaving the strings. Make the silence as sharp as the chord.',
+  song:tune(opening,80),mode:'echo',part:'rhythm',laps:6,rows:grooves.chop,legend:hitKey,fix:true},
+ {title:'Groove 2: long, short',text:'Let beat 1 ring, then punch the & of 2. In bar 4 the punch is B7, on beat 3.',
+  song:tune(opening,80),mode:'echo',part:'rhythm',laps:6,rows:grooves.longShort,legend:hitKey},
+ {title:'Groove 3: the push',text:'Stay off beat 1. Play the next chord early, on the & of 4. That’s what makes it jump.',
+  song:tune(opening,80),mode:'echo',part:'rhythm',laps:6,rows:grooves.push,legend:hitKey},
+ {title:'Build the rhythm part',text:'Same chords, new groove every three passes. Follow the green label. On the last three passes, mix all three.',
+  song:tune(opening,80),mode:'band',part:'rhythm',laps:12,cues:passes(['Chop on 2 and 4',3],['Long, short',3],['Push the next chord',3],['Your mix',3])},
+ {title:'Solo with one promise',text:'The band takes the chords. Play anything you like. When B7 arrives, hit B string fret 4. Slide to fret 5 on the next beat 1. That’s D♯ going home to E.',
+  song:tune(opening,80,{pattern:'Push'}),mode:'band',comp:true,part:'solo',laps:10,aim:homeward},
+ {title:'Switch chairs',text:'Solo for four bars, then take over the chords for four.',
+  song:tune(opening,80,{pattern:'Push'}),mode:'trade',roles:['solo','rhythm'],laps:10,aim:homeward,
+  say:{solo:'Solo now. Keep your promise at B7: D♯, then E.',rhythm:'The guitar just dropped out. Take the chords and borrow the rhythm of your last phrase.'}},
+ {title:'Record your first take',text:'Use your pedal at about 80 bpm and record on your phone. One take. Keep it even if it’s rough. We’ll compare it with Lesson 4.',
+  list:['Loop the four bars. Let the loop play alone for two passes.','Solo over it for four passes.','Listen back once before you answer the question.'],
+  song:tune(opening,80),mode:'off',part:'record',seconds:330}
+ ]},
+{id:'aim',title:'Aim your solo',
+ aim:'Solo so clearly that someone could hear the chords even if the band stopped.',
+ why:'A chord’s third tells your ear if it’s major or minor. Land on the third as the chord changes and your line carries the harmony. What you play between landings is up to you.',
+ ask:'Did you land at least four of the five notes on time, two passes in a row?',
+ after:'Tomorrow, sing the five landings once without your guitar: G, B, E, A, D♯.',
+ steps:[
+ {title:'Rhythm, from memory',text:'Use the push: stay off beat 1 and play the next chord on the & of 4. The chart appears for passes 3 and 4, then goes away again.',
+  song:tune(opening,84),mode:'band',part:'rhythm',laps:6,hide:[0,1,4,5]},
+ {title:'One fret changes the chord',text:'B string fret 8 is G, the minor third of E. Fret 9 is G♯, the major third. Play both back and hear minor turn into major.',
+  song:tune(['Em7','E7'],84,{pattern:'Hold'}),mode:'echo',comp:true,part:'line',laps:6,rows:lines.minorMajor,legend:noteKey},
+ {title:'Find the five landings',text:'These are the thirds: G, B, E, A, D♯. Say each name as you play it. Land on the beat, then stop the note cleanly.',
+  song:tune(opening,84,{pattern:'Space'}),mode:'echo',comp:true,part:'line',laps:6,rows:lines.landings,legend:noteKey,fix:true},
+ {title:'Walk into each one',text:'Two quiet notes lead to one strong one. Make the landing clearly louder than the notes before it.',
+  song:tune(opening,84,{pattern:'Space'}),mode:'echo',comp:true,part:'line',laps:8,rows:lines.walk,legend:noteKey},
+ {title:'Anything, then a landing',text:'Play whatever you hear. On beat 1 of each bar, be on the note shown. In bar 4, catch D♯ on beat 3 too.',
+  song:tune(opening,84),mode:'band',comp:true,part:'solo',laps:12,aim:thirds,fix:true},
+ {title:'Stop on purpose',text:'Solo through bars 1 and 2. Land on E in bar 3 and mute it on beat 3. Stay silent until B7, then play D♯ and go home to E.',
+  song:tune(opening,84),mode:'band',comp:true,part:'solo',laps:6,aim:thirds},
+ {title:'Take a risk you can explain',text:'On beat 4, play a note you’re not sure about. Then land the next third on beat 1. Listen for how the landing makes the strange note sound intended.',
+  song:tune(opening,84,{pattern:'Push'}),mode:'band',comp:true,part:'solo',laps:8,aim:thirds},
+ {title:'Switch chairs',text:'Solo for four bars, then take over the chords for four.',
+  song:tune(opening,84,{pattern:'Push'}),mode:'trade',roles:['solo','rhythm'],laps:10,aim:thirds,
+  say:{solo:'Solo now. Take risks between the landings.',rhythm:'Take the chords. Leave holes where a soloist would want them.'}},
+ {title:'Take it around the neck',text:'Same five notes, new place. This is how the fretboard stops being one shape.',
+  list:['Loop the four bars on your pedal.','Find G, B, E, A and D♯ in a different part of the neck.','Solo there with the same landings. Find one phrase you like and play it three times.'],
+  song:tune(opening,84),mode:'off',part:'loop',seconds:360},
+ {title:'One take, no notes',text:'Solo for four passes with the landings hidden. Keep going through a miss.',
+  song:tune(opening,84),mode:'band',comp:true,part:'solo',laps:4,hide:true,fix:true}
+ ]},
+{id:'story',title:'Build a solo that goes somewhere',
+ aim:'Start with one small idea, develop it, reach a high note and bring it home.',
+ why:'A chord needs only two notes to make its point: the third and the seventh. In this tune most of them move two frets or less to reach the next chord. Small chords leave room for a melody.',
+ ask:'Can you sing your opening idea now, and did pass 3 sound like the peak?',
+ after:'Tomorrow, try to sing your opening idea before you pick up the guitar. If it’s gone, make the next one simpler.',
+ steps:[
+ {title:'Land them from memory',text:'Solo and hit the five landings. They appear for passes 3 and 4, then go away again.',
+  song:tune(opening,84),mode:'band',comp:true,part:'solo',laps:6,aim:thirds,hide:[0,1,4,5]},
+ {title:'Two-note chords',text:'Use only the G and B strings. Strum each change and let it ring. Listen to the top note: G, F, E, E, D♯.',
+  song:tune(opening,72,{small:true}),mode:'band',part:'rhythm',laps:5},
+ {title:'Make the small chords dance',text:'The push from Lesson 1, now with two notes. Touch the other strings so they stay quiet.',
+  song:tune(opening,84,{small:true}),mode:'echo',part:'rhythm',laps:6,rows:grooves.push,legend:hitKey},
+ {title:'Answer yourself',text:'Keep the two-note chords going. In bars 1 and 3, answer them with two or three single notes, then get back for the next chord.',
+  song:tune(opening,84,{small:true}),mode:'band',part:'mix',laps:8},
+ {title:'Learn one small idea',text:'Three bars share one rhythm. The landings are the notes from Lesson 2, now on the & of 2. Bar 4 turns it around.',
+  song:tune(opening,84,{pattern:'Space'}),mode:'echo',comp:true,part:'line',laps:8,rows:lines.idea,legend:noteKey,fix:true},
+ {title:'Make the idea yours',text:'First keep the rhythm and choose your own notes. Then keep your notes and start the idea half a beat later.',
+  song:tune(opening,84),mode:'band',comp:true,part:'solo',laps:8,aim:thirds,cues:passes(['Same rhythm, your notes',4],['Same notes, start later',4])},
+ {title:'One high note',text:'Play E at B string fret 17, then bend fret 15 up until it matches. Hold it steady before you add vibrato.',
+  song:tune(['Em7','Cmaj7'],84,{pattern:'Hold'}),mode:'echo',comp:true,part:'line',laps:8,rows:lines.highE,legend:'15↗ = bend fret 15 until it sounds like fret 17. Both are on the B string.'},
+ {title:'Four passes, one story',text:'Build a solo in four passes. Then do it twice more with a new opening idea.',
+  song:tune(opening,84,{pattern:'Push'}),mode:'band',comp:true,part:'solo',laps:12,cues:[...story,...story,...story],aim:thirds,fix:true},
+ {title:'Switch chairs',text:'Solo for four bars, then comp for four with two-note chords.',
+  song:tune(opening,84,{small:true,pattern:'Push'}),mode:'trade',roles:['solo','rhythm'],laps:10,aim:thirds,
+  say:{solo:'Solo now. Start from the idea you just used.',rhythm:'Two-note chords. Imagine someone soloing over you and stay out of the way.'}},
+ {title:'Make one worth keeping',text:'Work without the band. Listening back is half of this step.',
+  list:['Loop two-note chords on your pedal and leave space in them.','Record one four-pass solo on your phone: quiet, repeat, climb, home.','Listen back. Change one thing and record it again.'],
+  song:tune(opening,84,{small:true}),mode:'off',part:'loop',seconds:360},
+ {title:'One take, no notes',text:'Four passes: quiet, repeat, climb, home.',
+  song:tune(opening,84,{pattern:'Push'}),mode:'band',comp:true,part:'solo',laps:4,hide:true,fix:true}
+ ]},
+{id:'form',title:'Play the whole form',
+ aim:'Comp and solo through all 16 bars, then record your check-in.',
+ why:'The four bars you know come around twice. The third time, F9 replaces the fast change and the road home gets longer. F9 and B7 share two notes (E♭ and D♯ are the same pitch), so F9 already hints at the pull home.',
+ ask:'Did you get one full take from start to finish, mistakes included?',
+ after:'',
+ steps:[
+ {title:'Both chairs, from memory',text:'Comp for four bars, then solo for four. The chart appears for passes 3 and 4.',
+  song:tune(opening,88),mode:'trade',roles:['rhythm','solo'],laps:6,aim:thirds,hide:[0,1,4,5],
+  say:{rhythm:'You have the chords. Pick a groove and commit.',solo:'Solo now. Land the thirds.'}},
+ {title:'Hear the whole form',text:'Guitar down. Follow the bars. Say “now” when F9 arrives in bar 12, then notice how long it takes to get home.',
+  song:tune(form,88),mode:'band',comp:true,part:'listen',laps:1},
+ {title:'Learn the road home',text:'Two-note chords again. The top note goes E, E♭, E, D♯, E. Leave the last bar empty.',
+  song:tune(roadHome,88,{small:true,home:true}),mode:'echo',part:'rhythm',laps:4,rows:grooves.home,legend:hitKey,fix:true},
+ {title:'Solo the road home',text:'Land on A for F9, D♯ for B7 and E for home. Leave the last bar empty.',
+  song:tune(roadHome,88,{pattern:'Space'}),mode:'echo',comp:true,part:'line',laps:4,rows:lines.home,legend:noteKey,fix:true},
+ {title:'Comp the form',text:'Use full chords or your two-note chords. Play one groove for the first eight bars and a new one for the last eight.',
+  song:tune(form,88),mode:'band',part:'rhythm',laps:2},
+ {title:'Solo the form',text:'Play a small idea in bars 1–4 and bring it back in 5–8. Climb through F9, then let the last four bars come down to E.',
+  song:tune(form,88),mode:'band',comp:true,part:'solo',laps:2,aim:thirds},
+ {title:'Switch chairs on the form',text:'Comp all 16 bars, then solo all 16. The chart goes away the second time around.',
+  song:tune(form,88,{pattern:'Push'}),mode:'trade',roles:['rhythm','solo'],laps:4,aim:thirds,hide:[2,3],
+  say:{rhythm:'You have the chords for 16 bars. If you get lost, listen for home and rejoin at the next Em7.',solo:'Solo for 16 bars. Start with one small idea.'}},
+ {title:'Run the check-in once',text:'Don’t record yet. This is only to get comfortable with the order.',
+  list:checkIn,song:tune(form,80),mode:'off',part:'loop',seconds:210,hide:true},
+ {title:'Record your check-in',text:'Clean tone, about 80 bpm, phone recording. One take. If something goes wrong, keep playing.',
+  list:checkIn,song:tune(form,80),mode:'off',part:'record',seconds:330,hide:true}
+ ]}
+];
+const jobs={listen:'Listen · don’t play',rhythm:'Rhythm · play the chords',solo:'Solo · single notes',line:'Play the line · single notes',
+ mix:'Chords + short answers',loop:'On your looper',record:'Record on your phone'};
+const routeIds=guided.map(l=>l.id),lessonById=id=>guided.find(l=>l.id===id);
+const remainingId=done=>routeIds.find(id=>!done.includes(id));
+function job(p,lap=0){
+ if(p.mode==='echo'&&lap%2===0)return 'listen';
+ return p.roles?p.roles[lap%p.roles.length]:p.part;
+}
+function playsGuitar(p,lap){return p.mode==='trade'?job(p,lap)==='solo':!!p.comp}
+const chartHidden=(p,lap)=>p.hide===true||!!p.hide?.includes(lap);
 function practicePlan(id,retry=false){
- if(id==='release')return jamPlan(retry);
- const idx=routeIds.indexOf(id),lesson=guided[idx],early=idx<opening.length;
- const body=guideSong(id,3),list=[];
- function add(kind,song,mode,laps,title,text,options={}){
-  const secs=240/song.bpm*song.bars.length,intro=mode==='solo'?0:240/song.bpm;
-  const visible=!['solo','click'].includes(mode);
-  list.push({kind,id,step:3,song,mode,laps,secs,intro,duration:intro+secs*laps,title,text,visible,rows:[],...options});
- }
- // Silent tasks resume at short checkpoints, not at the start of a whole take.
- function off(kind,seconds,title,text,options={}){
-  add(kind,{...body,bars:[body.bars[0]],grips:[body.grips[0]],bpm:60,feel:0},'solo',Math.ceil(seconds/4),title,text,options);
- }
- function rounds(s,seconds,group=1){return group*Math.max(1,Math.round(seconds/(240/s.bpm*s.bars.length*group)))}
- const [band,project]=work[id];
- if(!retry){
-  const older=routeIds[idx<=3?idx-1:idx-3];
-  off('recall',76,'Bring it back cold',work[older][2],{source:older});
- }
- for(const step of (retry?[1,2]:[0,1,2])){
-  const song=guideSong(id,step),[title,text]=lesson[step+5];
-  let mode=early?['echo','bass','echo'][step]:['solo','band','bass'][step];
-  if(early&&id==='carry'&&step===0)mode='bass';
-  if(step===1&&['dance','land','respond'].includes(id))mode='echo';
-  if(step===2&&id==='respond')mode='echo';
-  if(step===2&&['hinge','set-one'].includes(id))mode='click';
-  if(step===2&&id==='set-two')mode='solo';
-  if(step===1&&['set-one','memory','odd'].includes(id))mode='click';
-  if(step===1&&['turn','target','gravity','dark','upper','map','touch','lift','weave','vamp','inside','drop','duo','sparse','backbeat','weight','develop','cut'].includes(id))mode='bass';
-  if(mode==='solo'){
-   off(step?'compose':'baseline',step?180:['memory','set-one','set-two','set-three','duo','recall','vamp'].includes(id)?100:60,title,text);continue;
-  }
-  const score=(early&&!(id==='carry'&&step!==2))||(id==='land'&&step===1);
-  const rows=score?song.bars.map((_,i)=>chartEvents(id,i,step)):[];
-  const group=mode==='echo'?2:1;
-  // Count actual phrases: not six minutes of an isolated move. Longer
-  // forms get whole choruses, including the rests needed to recover.
-  const exact={odd:[0,6,6],target:[0,6,8],lift:[0,6,8],develop:[0,5,5],
-   weight:[0,6,8],hook:[0,6,4],cut:[0,4,4],touch:[0,2,2],recall:[0,3,3],
-   leaves:[0,2,3],memory:[0,3,3],'set-one':[0,4,6],'set-three':[0,4,4],
-   'set-two':[0,3,0],write:[0,3,4],hinge:[0,4,4],thirds:[4,4,4],carry:[4,4,4],pitch:[4,6,4]};
-  let laps=exact[id]?.[step]||(step===2?rounds(song,65,group):mode==='echo'?6:Math.max(2,Math.min(6,rounds(song,45))));
-  if(step===2&&!exact[id]&&song.bars.length===2)laps=mode==='echo'&&id!=='respond'?6:8;
-  if(retry&&mode!=='click'&&song.bpm>72)song.bpm=Math.round(song.bpm*.88);
-  if(step<2&&song.bars.length<=4&&mode!=='echo'&&id!=='odd'){
-   while(laps>2&&(1+song.bars.length*laps)*240/song.bpm>60)laps--;
-  }
-  add(step===2?'join':'learn',song,mode,laps,title,text,{step,rows,visible:mode!=='click'&&!(id==='carry'&&step===0)});
- }
- if(!retry){
-  if(idx%3===1){
-   const [record,phrase]=records[Math.floor(idx/3)];
-   off('transcribe',id==='set-two'?124:180,'Take two beats from a record',
-    `Play ${record}. Copy two beats of ${phrase}. Sing them, find the notes, then play along. Match the attack and cutoff. Use the rhythm in your next solo. If the track isn’t handy, use the last phrase you played.`,{record});
-  }else{
-   const ear=byEar(id,body,idx);
-   add('ear',ear.song,'echo',6,'Catch it by ear',`Start on ${ear.events[0].tab}. Sing the first call back. Play the next two replies on guitar. The frets appear on the last call.`,{ear:ear.events,visible:false});
-  }
- }
- // Every topic must change how a player actually accompanies, writes or solos.
- add('band',body,'bass',rounds(body,retry?82:145),'Make it groove',band);
- if(!retry){
-  if(idx%3===2){
-   const fresh=sessionSong(idx,body);
-   add('swap',fresh,'trade',4,'Read a new chart',
-    'Four passes. Listen first. Next, play the chords on 2 and 4. Solo on pass three. On pass four, answer your solo with the same rhythm but a new ending. Stay in time through a miss.',
-    {roles:['Listen','Rhythm','Solo','Solo'],sight:true});
-  }else{
-   const swap=['accent','pitch','backbeat'].includes(id)?jamPlan(false)[14].song:body;
-   const n=swap.bars.length,tradeSize=Math.max(1,Math.ceil(4/n));
-   add('swap',swap,'trade',rounds(swap,150,tradeSize*2),'Switch chairs',
-    `Solo for ${n*tradeSize} bars, one note at a time. When the guitar drops out, play the chords. Use your last lick as a strumming rhythm. Turn that rhythm into your next solo.`,
-    {roles:['Solo','Rhythm'],tradeSize});
-  }
- }
- const [applyTitle,apply]=lesson[8];
- if(early)add('apply',body,'bass',rounds(body,retry?60:90,2),applyTitle,apply);
- else off('apply',retry?124:id.startsWith('set-')?320:216,applyTitle,apply+' Stop the pedal at the end.');
- if(!retry){
-  off('write',244,'Make it yours',project);
-  off('listen',88,'Keep one change','Play your version into the looper. Listen without playing. Sing the part you want to keep, then point to the first beat where the groove or the melody went missing.');
-  off('edit',112,'Fix that join','Play from one bar before that spot to one bar after it. Slow it down for two clean tries. Put it back in the song. If the first take was clean, change the register of the answer. Stop the pedal.');
- }
- const study=sunnyAt.indexOf(idx+1);
- if(!retry&&study>=0){
-  const full=study>=3,sunny=sunnySong(full);
-  const roles=study===0?['Listen','Rhythm','Rhythm','Solo','Solo','Rhythm']:
-   full?['Rhythm','Solo']:['Rhythm','Rhythm','Solo','Solo','Rhythm','Solo'];
-  add('sunny',sunny,'trade',roles.length,full?'Sunny · 16-bar study':'Sunny · four bars in E minor',
-    sunnyPrompts[study],{roles,study});
- }
- if(early){
-  const n={accent:4,pitch:10,backbeat:4,thirds:3,carry:4}[id];
-  add('test',body,'bass',n,lesson[9][0],lesson[9][1],{step:4,visible:false});
- }else{
-  const time={'set-three':300,'set-one':196,'set-two':148,memory:180,touch:136,chain:60,recall:124}[id]||96;
-  off('test',time,'One take, no chart','Play the test below from memory. Keep going through a miss; recover at the next change. Finish as soon as you have your take.',{step:4});
- }
- return list;
+ const {steps}=lessonById(id);
+ return steps.filter((s,i)=>!retry||s.fix||i===steps.length-1).map(s=>{
+  const off=s.mode==='off',secs=240/s.song.bpm*s.song.bars.length,intro=off?0:240/s.song.bpm,laps=off?1:s.laps;
+  return {rows:[],...s,id,laps,secs,intro,duration:off?s.seconds:intro+secs*laps};
+ });
+}
+// Saved progress. An unfinished lesson never counts as passed. Passed lessons
+// can be reopened without losing the pass.
+function readGuide(data){
+ const passed=routeIds.filter(id=>Array.isArray(data?.passed)&&data.passed.includes(id)),next=remainingId(passed);
+ const same=!!data?.id&&(data.id===next||passed.includes(data.id)),id=same?data.id:next;
+ const retry=same&&data.retry===true,list=id?practicePlan(id,retry):[];
+ const started=same&&data.started===true&&Number.isInteger(data.block)&&data.block>=0&&data.block<=list.length;
+ const block=started?data.block:0,laps=list[block]?.laps||0;
+ return {passed,id,retry,block,lap:started&&Number.isInteger(data.lap)&&data.lap>=0&&data.lap<laps?data.lap:0,started};
+}
+function openLesson(g,id){return {passed:g.passed,id:id||remainingId(g.passed),retry:false,block:0,lap:0,started:false}}
+function rewindLesson(g){return g.id?{...g,block:0,lap:0,started:false}:g}
+function markGuide(g,pass){
+ if(!g.id||!g.started||g.block!==practicePlan(g.id,g.retry).length)return g;
+ if(!pass)return {...rewindLesson(g),retry:true};
+ const passed=routeIds.filter(id=>g.passed.includes(id)||id===g.id);
+ return openLesson({passed});
 }
 </script>
 <script id="workshop">
@@ -1297,7 +894,7 @@ function lessonView(){
  ${song.source!==k?`<div class="callout small">You’re playing a different chart. ${btn('Restore this study','reset','','plain')}</div>`:''}
  <div class="line"><div class="row gap">${seg('mins',sessionMinutes,state.mins)}<span class="tiny">MIN</span></div>${btn('↓ Loop deck','jump','deck','mobile quiet')}<div id="timer" class="row timer"></div></div>
  <div class="steps">${['Cold start','Work the change','Make music','Play it blind'].map((s,i)=>`<details class="step" ${i===1?'open':''}>
- <summary><span class="num">${fmt(i+1)}</span>${s}</summary><p>${[cold,learn,work[id][1],test][i]}</p>
+ <summary><span class="num">${fmt(i+1)}</span>${s}</summary><p>${[cold,learn,workshopTask[id],test][i]}</p>
  ${i===1?'<p class="small">Once you can do it twice in time, use it in a phrase. No need to fill the timer.</p>':''}${i===3?btn('Hide the chart','blind','','bare'):''}</details>`).join('')}</div>
  <div class="check"><div class="eyebrow">The listening test</div><p>${test}</p></div>
  <details class="log" id="journal" ${lastSave?'open':''}><summary>${lastSave||'Log a take'} ${prior?`<small> · ${prior.pass?'passed':'practiced'} at ${prior.bpm} bpm</small>`:''}</summary>
@@ -1671,152 +1268,139 @@ document.addEventListener('keydown',e=>{
 let narrow=innerWidth<=500;
 window.addEventListener('resize',()=>{if(narrow!==(innerWidth<=500)){narrow=!narrow;if(el('deck')&&tabName==='Shapes')detail()}});
 
-// Delay the answer. After a short cue, try the same musical task unaided.
-// Requesting a cue early also borrows the next cold start for this memory.
-const coldClues={
- release:'D–C–G–D. Hook: B string 10 to 7, then G string 9, 9, 7. Cut on 3.',
- accent:'G string 9–7, D string 9–7. Give the first E the accent, then give it to A.',
- pitch:'F♯ is the third. High e fret 14. Start your slide on 12.',
- backbeat:'G–B–e: 7–7–5. Play 2 and 4, then delay just the first chord by half a beat.',
- thirds:'B string: frets 7, 12, 7, 2. F♯, B, F♯, C♯.',carry:'E–A–E–B7. The thirds on B are 9, 14, 9, 4.',
- leaves:'Am7–D7–Gmaj7–Cmaj7 | F♯m7♭5–B7–Em–Em. Hear G major, then E minor.',
- recall:'Restart on F♯m7♭5. B7 leads to Em. The next major arrival is G.',
- vamp:'E♭7 to Dm6. Count 3 + 3 + 2 eighths.',
- shells:'G and B strings: 5–6, 4–6, 4–5. C falls to B; F falls to E.',
- map:'G–B–e: 2–3–2, 7–7–5, 11–10–10. Bass notes A, D, F♯.',
- inside:'Top strings 6–5–5 to 7–7–5. Inside strings 7–6–5 to 7–7–7.',
- turn:'E7 contains G♯. Sing it up a half step to A.',
- drop:'From F–A–C–D lower C one octave to get C–F–A–D.',
- chain:'E7 leads to Am. G♯ rises to A.',sub:'D7 and A♭7 share F♯/G♭ and C.',
- odd:'Return to the downbeat after three bars. Count eight groups of three eighths.'
-};
-function retrievalPlan(g){
- if(!g.id)return [];
- const list=practicePlan(g.id,g.retry),p=list[0];
- if(p.kind==='recall'){
-  const from=g.reviewDue&&g.passed.includes(g.reviewDue)?g.reviewDue:p.source;
-  p.source=from;p.text=work[from][2];p.answer=coldClues[from]||guided[routeIds.indexOf(from)][6][1];
- }
- return list;
-}
-const guideKey='pocket-guided-v1';
-function readProgress(){let data;try{data=JSON.parse(localStorage.getItem(guideKey))}catch{}return readGuide(data,state.logs)}
-let student=readProgress(),plan=retrievalPlan(student),player=null,loadingGuide=false,finishedGuide='';
+// Guided player.
+const guideKey='pocket-block-1';
+function readProgress(){try{return readGuide(JSON.parse(localStorage.getItem(guideKey)))}catch{return readGuide(null)}}
+const planFor=g=>g.id?practicePlan(g.id,g.retry):[];
+let student=readProgress(),plan=planFor(student),player=null,loadingGuide=false,finishedGuide='';
 function storeGuide(){try{localStorage.setItem(guideKey,JSON.stringify(student))}catch{transient()}}
+function moveTo(next){student=next;plan=planFor(next);storeGuide();render();scrollTo(0,0)}
 function gpButton(text,act,cls='btn start'){return `<button type="button" class="${cls}" data-guide="${act}">${text}</button>`}
-function scoreRow(events,b,id){
+const pretty=t=>t.replace(/#/g,'♯').replace(/b(?=\d)/g,'♭').replace(/^([A-G])b/,'$1♭');
+function scoreRow(events,b,s){
  const counts='1 & 2 & 3 & 4 &'.split(' ').map(c=>`<span>${esc(c)}</span>`).join('');
+ const names=[s.bars[b],s.splits[b]?.t].filter(Boolean).map(pretty).join(' → ');
  let until=0;
- const frets=Array.from({length:8},(_,j)=>{
-  const hit=events.find(a=>a[0]===j),stop=hit?.[1]==='X';
-  const label=hit?(stop?'CUT':hit[1]):j<until?'—':'·';
-  if(hit)until=j+hit[2];
-  const cls=stop?'cut':!hit?'rest':id==='accent'&&hit[3]>.2?'loud':'';
-  return `<b data-gpos="${b*8+j}" class="${cls}">${esc(label)}</b>`;
+ const cells=Array.from({length:8},(_,j)=>{
+  const e=events.find(a=>a[0]===j);let label=j<until?'—':'·',cls=j<until?'':'rest';
+  if(e){
+   until=j+e[2];cls=e[1]==='X'?'cut':e[3]>.2?'loud':'';
+   if(e[1]==='X')label='CUT';
+   else if(e[1].length===1)label=`HIT<small>${pretty(hitPart(s,b,e).t)}</small>`;
+   else{const n=fretNote(e[1]);label=`${n.fret}${n.to?'↗':''}<small>${strings[n.s]}</small>`}
+  }
+  return `<b data-gpos="${b*8+j}" class="${cls}">${label}</b>`;
  }).join('');
- return `<div class="guideRow" aria-label="Bar ${b+1}">${counts}${frets}</div>`;
+ return `<div class="scoreBar"><div class="miniLabel">Bar ${b+1} · <b>${names}</b></div><div class="guideRow" aria-label="Bar ${b+1}, ${names}">${counts}${cells}</div></div>`;
 }
-function directions(p,role){
- if(p.kind==='sunny'&&p.study===0){
-  if(role==='rhythm')return 'Strum on 2 and 4. In bar 4 hit F♯m7♭5 on 2 and B7 on 4. Keep both hits short.';
-  if(role==='solo')return 'Improvise on the B string with frets 5, 8 and 10. Over B7 hit fret 4 on beat 4 and slide into 5 on the next 1. That’s D♯ resolving to E.';
- }
- if(p.mode==='trade'&&p.kind==='swap'){
-  if(p.sight&&role==='rhythm')return 'This pass is all chords. Play short hits on beats 2 and 4. Stay in time if a change slips.';
-  if(p.sight&&role==='solo')return 'Now solo. Sing a short phrase in your head, then play it. On the last pass, keep the rhythm and change the ending.';
-  if(!p.sight&&role==='rhythm')return 'Take the rhythm chair. Use the rhythm of your last lick for the chord hits. Leave gaps for a soloist.';
- }
- return p.text;
-}
-function chartFor(p,role,lap=0,bar=0){
- const s=p.song;
- if(!sunnyVisible(p,lap)||p.rows.length)return '';
- const grips=role==='rhythm',mixed=role==='mix';
- const targets=p.jam===7?['7 · F♯','5 · E','12 · B','7 · F♯']:null;
- const heading=grips?'You play · chord shapes':mixed?'Changes · follow the instruction above':'Harmony only · not a part to strum';
- const cells=s.bars.map((t,i)=>{
-  if(p.kind==='sunny'&&Math.floor(i/4)!==Math.floor(bar/4))return '';
-  const parts=s.splits?.[i]?[partAt(s,i,0),partAt(s,i,8)]:[partAt(s,i,0)];
-  return parts.map(({t,f},j)=>`<div data-gbar="${i}" data-half="${j}">${parts.length>1?`<span>Beats ${j?'3–4':'1–2'}</span>`:''}${esc(t)}${grips?`<small>${esc(tab(f))}</small>`:''}</div>`).join('');
+function directions(p,lap){return p.say?.[job(p,lap)]||p.text}
+function partLabel(p,lap){return p.cues?.[lap]||jobs[job(p,lap)]}
+function chartFor(p,lap){
+ if(p.rows.length)return '';
+ if(chartHidden(p,lap))return p.mode==='off'?'':'<p class="lessonNote">No chart on this pass.</p>';
+ const s=p.song,role=job(p,lap),comping=['rhythm','mix'].includes(role)||p.mode==='off',aim=role==='solo'&&p.aim;
+ const cells=s.bars.map((_,i)=>{
+  const parts=s.splits[i]?[partAt(s,i,0),partAt(s,i,8)]:[partAt(s,i,0)];
+  return `<div>${parts.map(({t,f},j)=>{
+   let detail='';
+   if(comping)detail=`<small>${tab(f).replace(/ /g,'')}</small>`;
+   // The last two bars of a longer form come home to the root.
+   const land=aim&&(s.bars.length>4&&i>=s.bars.length-2?homeward:aim)[t];
+   if(land){
+    const [string,fret]=land,c=chord(t),d=c.degree(tuning[string]+fret);
+    detail=`<small>${strings[string]} str ${fret}</small><small class="tone">${pretty(c.name(d))} · ${d==='1'?'root':pretty(d)}</small>`;
+   }
+   return `<div data-gbar="${i}" data-half="${j}">${pretty(t)}${detail}</div>`;
+  }).join('')}</div>`;
  }).join('');
- return `<div class="miniLabel">${heading}</div><div class="chordsNow ${grips?'':'harmony'}">${cells}</div>${targets?`<div class="miniLabel">You · B string on beat 1</div><div class="chordsNow harmony soloTargets">${targets.map((v,i)=>`<div data-target="${i}">${esc(v)}</div>`).join('')}</div>`:''}${grips?'<p class="micro">Frets: low E → high e. × = skip that string.</p>':''}`;
+ const label=comping?'Your chords':aim?'Your landings':'The chords';
+ const note=comping?'Frets run low E to high e. × = don’t play that string.':aim?'“B str 8” = B string, fret 8. The bottom line is the note and its place in the chord.':'';
+ return `<div class="miniLabel">${label}</div><div class="formGrid" style="--n:${s.bars.length===6?3:Math.min(4,s.bars.length)}">${cells}</div>${note?`<p class="micro">${note}</p>`:''}`;
 }
-function showPart(p,lap,bar,call){
- const role=job(p,lap,bar),box=el('yourJob');if(!box)return;
- if(role!==box.dataset.part||p.kind==='sunny'&&(bar%4===0)){
-  box.dataset.part=role;box.textContent=jobs[role];
-  el('assignment').textContent=directions(p,role);
-  el('partsChart').innerHTML=chartFor(p,role,lap,bar);
- }
- const accompaniment=p.mode==='solo'?'Band off':p.mode==='click'?'Click on 2 & 4':call?'Listen to the example':playsGuitar(p,lap,call)?'Band · guitar, bass + drums':'Band · bass + drums';
- if(el('bandLabel').textContent!==accompaniment)el('bandLabel').textContent=accompaniment;
+function bandLabel(p,lap){
+ return p.mode==='off'?'Band off':p.mode==='echo'&&lap%2===0?'Listen to the example':playsGuitar(p,lap)?'Band · guitar, bass + drums':'Band · bass + drums';
+}
+function showPart(p,lap){
+ const box=el('yourJob');if(!box)return;
+ const set=(id,v)=>{if(el(id).textContent!==v)el(id).textContent=v};
+ box.dataset.part=job(p,lap);
+ set('yourJob',partLabel(p,lap));set('assignment',directions(p,lap));set('bandLabel',bandLabel(p,lap));
+ const html=chartFor(p,lap);if(box.dataset.chart!==html){box.dataset.chart=html;el('partsChart').innerHTML=html}
 }
 function guideScore(p,live){
- const {id,song:s,rows,mode,visible}=p;
- const lap=student.lap<p.laps?student.lap:0,first=mode==='echo'?lap-lap%2:lap,role=job(p,first,0);
- const cues={release:'B10 = B string, fret 10. G9 = G string, fret 9. Hold through —. CUT = mute. Dots are rests.',accent:'String + fret. Give the underlined note the accent.',pitch:'e = thinnest string. The example plays the target pitches.',backbeat:'D = G, B, high e at 7, 7, 5. CUT = release pressure.',thirds:'B = second thinnest string. Each row is one bar.',carry:'B = second thinnest string. Each row is one bar.',land:'B = second thinnest string. Cm7 above, F9 below.'};
- const label=mode==='solo'?'Band off':mode==='click'?'Click on 2 & 4':mode==='echo'?'Listen to the example':playsGuitar(p,first,false)?'Band · guitar, bass + drums':'Band · bass + drums';
- const grid=rows.map((row,i)=>scoreRow(row,i,id)).join('');
- const legend=p.legend||(rows.length?cues[id]:'');
+ const lap=student.lap<p.laps?student.lap:0,first=p.mode==='echo'?lap-lap%2:lap,timed=live&&p.mode!=='off';
  return `<div class="scoreBox">
-  <div class="scoreTop"><span id="bandLabel" class="micro">${esc(label)}</span><span class="micro">${mode==='solo'?'':`${s.bpm} bpm · ${feels[s.feel]}`}</span></div>
-  <div class="scoreTop"><div><span class="miniLabel">Your part</span><strong data-part="${role}" id="yourJob" aria-live="polite">${esc(jobs[role])}</strong></div>${live&&mode!=='solo'?`<span class="fourCount" aria-hidden="true">${[1,2,3,4].map(n=>`<b>${n}</b>`).join('')}</span>`:''}</div>
-  ${live&&mode!=='solo'?`<div class="scoreTop"><span id="gsign" class="micro">Count in</span><span class="micro" id="repeats"></span></div>`:''}
-  ${p.ear?'<p id="earReveal" class="micro">Listen for the rhythm and the last note.</p>':''}
-  ${p.answer?'<p id="recallCue" class="lessonNote">Try it from memory first. A hint will appear, then disappear.</p>':''}
-  <div id="partsChart" class="partgrid">${chartFor(p,role,first,0)}</div>
-  ${grid}${legend?`<p class="micro">${legend}</p>`:''}</div>`;
+  <div class="scoreTop"><span id="bandLabel" class="micro">${bandLabel(p,first)}</span><span class="micro">${p.mode==='off'?'':p.song.bpm+' bpm'}</span></div>
+  <div class="scoreTop"><div><span class="miniLabel">Your part</span><strong data-part="${job(p,first)}" id="yourJob" aria-live="polite">${esc(partLabel(p,first))}</strong></div>${timed?`<span class="fourCount" aria-hidden="true">${[1,2,3,4].map(n=>`<b>${n}</b>`).join('')}</span>`:''}</div>
+  ${timed?'<div class="scoreTop"><span id="gsign" class="micro">Count in</span><span class="micro" id="repeats"></span></div>':''}
+  ${p.list?`<ol class="takePlan">${p.list.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+  <div id="partsChart" class="partgrid">${chartFor(p,first)}</div>
+  ${p.rows.map((row,i)=>scoreRow(row,i,p.song)).join('')}${p.legend?`<p class="micro">${p.legend}</p>`:''}</div>`;
 }
 function askRestartLesson(){
  const box=document.createElement('dialog');box.className='restartBox';
  box.setAttribute('aria-labelledby','restartTitle');box.setAttribute('aria-describedby','restartDetail');
  box.innerHTML=`<form method="dialog"><h2 id="restartTitle">Restart this lesson?</h2>
-  <p id="restartDetail">Go back to step 1. Completed lessons and notes stay saved.</p>
+  <p id="restartDetail">Go back to step 1. Completed lessons stay saved.</p>
   <div class="row"><button autofocus value="cancel" class="quiet">Cancel</button><button value="restart" class="btn">Restart lesson</button></div></form>`;
  document.body.append(box);
  box.addEventListener('close',()=>{
   box.remove();if(box.returnValue!=='restart')return;
-  ++serial;student=rewindLesson(student);finishedGuide='';plan=retrievalPlan(student);
-  storeGuide();render();scrollTo(0,0);document.querySelector('[data-guide=play]')?.focus();
+  ++serial;finishedGuide='';moveTo(rewindLesson(student));document.querySelector('[data-guide=play]')?.focus();
  },{once:true});
  box.showModal();
 }
+function blockMap(){
+ const next=remainingId(student.passed),all=!next;
+ const item=(id,mark,title,open,here)=>open&&!here?`<button type="button" data-guide="open" data-lesson="${id}"><span>${mark}</span>${esc(title)}</button>`
+  :`<div ${here?'aria-current="step"':''}><span>${mark}</span>${esc(title)}</div>`;
+ return `<div class="lessonMap" role="group" aria-label="This block">${guided.map((l,i)=>{
+  const done=student.passed.includes(l.id);return item(l.id,done?'✓':i+1,l.title,done||l.id===next,l.id===student.id);
+ }).join('')}${item('','→','Send your check-in',all,!student.id)}</div>`;
+}
+function checkInView(){
+ return `<section class="guided"><div class="eyebrow sun">Block 1 complete</div><h1>Send your check-in.</h1>
+  <p class="ask">Drop two recordings in our Guitar chat: your first take from Lesson 1 and the check-in you just made. Don’t wait for a perfect one.</p>
+  <div class="scoreBox"><div class="miniLabel">Add one line</div><p>Name one risk you meant and one that was luck.</p>
+   <div class="miniLabel">What I’ll listen for</div><p>Your time without a band, how your notes end, whether you land the changes, and whether your solo develops an idea.</p></div>
+  <p class="hint">Your next lessons get written from what I hear. Until then, replay any lesson below.</p>${blockMap()}</section>`;
+}
 function guideView(){
  el('nav').innerHTML=player?'':btn('Workshop ↗','nav','Practice');
- const {id,block,retry,started}=student,i=routeIds.indexOf(id),l=guided[i],p=plan[block];
- const title=l?.[1]||'Course complete';document.title=title+' · Pocket';
- const base=`<div class="eyebrow sun">Lesson ${fmt(i+1)} · ${esc(i<opening.length?'Time & touch':groups[Math.floor((i-opening.length)/3)])}</div>`;
- if(!l)return `<section class="guided"><div class="eyebrow sun">Course complete</div><h1>Play the set again.</h1><p class="ask">Next session, perform Autumn Leaves, your Dead tune and your original in a new order. Record one take without a restart. Listen for pulse, phrasing and the return from your solo.</p></section>`;
- if(finishedGuide)return `<section class="guided"><div class="eyebrow sun">Session complete</div><h1>That’s it for today.</h1><p class="ask">${retry?'Next time: a short repair session, then the same test.':'Next session: '+esc(title)+'.'}</p><p class="hint">${esc(retry?plan[0].text:l[2])}</p><p>Come back here in the same browser for your next session.</p>${gpButton('View next assignment','again','bare')}</section>`;
- if(!p)return `<section class="guided">${base}<h1>How did it sound?</h1><p class="ask">${esc(l[4])}</p><p>Judge your own playing. Pocket doesn’t listen to your guitar.</p><div class="actions">${gpButton('Yes','pass')}${gpButton('Not yet','retry','quiet start')}${gpButton('Restart lesson','restart-lesson','bare')}</div></section>`;
+ const {id,block,retry,started}=student,l=lessonById(id),p=plan[block];
+ document.title=(l?.title||'Check-in')+' · Pocket';
+ if(!l)return checkInView();
+ const base=`<div class="eyebrow sun">Sunny · Lesson ${routeIds.indexOf(id)+1} of ${guided.length}</div>`;
+ if(finishedGuide)return `<section class="guided"><div class="eyebrow sun">Session complete</div><h1>That’s it for today.</h1>
+  <p class="ask">${retry?'Next time: a short repair, then the same test.':esc(lessonById(finishedGuide).after)}</p>
+  <p class="hint">${retry?'Leave it alone until your next session. Sleep helps.':'Next session: '+esc(l.title)+'. It starts with today’s material from memory.'}</p>${gpButton('View next lesson','again','bare')}</section>`;
+ if(!p)return `<section class="guided">${base}<h1>How did it sound?</h1><p class="ask">${esc(l.ask)}</p><p>You’re the judge. Pocket can’t hear your guitar.</p><div class="actions">${gpButton('Yes','pass')}${gpButton('Not yet','retry','quiet start')}${gpButton('Restart lesson','restart-lesson','bare')}</div></section>`;
  if(!player&&!started){
-  const minutes=Math.round(plan.reduce((s,p)=>s+p.duration,0)/60);
-  const explanation=id==='release'?'A high click cues your turn. Play the hook back three times. Then take the rhythm part.':p.text;
-  return `<section class="guided">${base}<h1>${esc(title)}</h1>
-   <p class="ask">${esc(l[2])}</p>${guideScore(p,false)}
-   <p class="hint">${retry?'Short repair · ':''}${esc(explanation)}</p>
-   ${gpButton('Start '+(retry?'repair':'lesson')+' · ~'+minutes+' min','play')}
-   <p class="lessonNote">${esc(l[3])}</p></section>`;
+  const minutes=Math.round(plan.reduce((s,q)=>s+q.duration,0)/60);
+  return `<section class="guided">${base}<h1>${esc(l.title)}</h1><p class="ask">${esc(l.aim)}</p>
+   ${retry?'':`<p class="lessonNote">${esc(l.why)}</p>`}
+   <div class="actions">${gpButton(`Start ${retry?'repair':'lesson'} · about ${minutes} min`,'play')}</div>
+   <p class="micro">Electric guitar, standard tuning, clean tone. Have your looper ready.</p>${blockMap()}</section>`;
  }
- const round=p.mode==='echo'?2:1;
- const lap=student.lap<p.laps?student.lap-student.lap%round:0;
- return `<section class="guided live"><div class="line">${base}<span class="timeleft" id="gtime">${stamp(Math.ceil(p.duration-lap*p.secs))}</span></div>
+ const lap=student.lap<p.laps?student.lap-(p.mode==='echo'?student.lap%2:0):0,off=p.mode==='off',final=block+1===plan.length;
+ return `<section class="guided live"><div class="line">${base}<span class="timeleft" id="gtime">${off?'Your pace':stamp(Math.ceil(p.duration-lap*p.secs))}</span></div>
   <div class="guideTrack" aria-hidden="true">${plan.map((q,j)=>`<i><b ${j===block?'id="gfill"':''} style="width:${j<block?100:j===block?100*lap/p.laps:0}%"></b></i>`).join('')}</div>
-  <div class="eyebrow">${player?'Step':'Paused · Step'} ${block+1} of ${plan.length} · ${esc(title)}</div>
+  <div class="eyebrow">${player?'Step':'Paused · Step'} ${block+1} of ${plan.length}</div>
   <h1 aria-live="polite">${esc(p.title)}</h1>
-  <p class="ask" id="assignment">${esc(directions(p,job(p,lap,0)))}</p>${p.step===4?`<p class="check">${esc(l[4])}</p>`:''}
+  <p class="ask" id="assignment">${esc(directions(p,lap))}</p>
   ${guideScore(p,!!player)}
   <div class="actions">
-   ${player?gpButton(p.step===4?'Finish take':'Got it · Next →','next','btn pause'):gpButton('Resume lesson','play')}
-   ${player?gpButton('Pause','pause','quiet'):''}${player&&p.answer?gpButton('Need a hint','hint','bare'):gpButton('Restart step','repeat','bare')}
-   ${!player?gpButton('Restart lesson','restart-lesson','bare'):''}
+   ${player?gpButton(final?'Finish':off?'Done · Next →':'Got it · Next →','next','btn pause'):gpButton('Resume lesson','play')}
+   ${player&&!off?gpButton('Pause','pause','quiet'):''}${off?'':gpButton('Restart step','repeat','bare')}
+   ${!player||off?gpButton('Restart lesson','restart-lesson','bare'):''}
   </div>
-  <p class="micro">${block+1<plan.length?'Next automatically: '+esc(plan[block+1].title)+'.':'Next: judge your take.'} ${player?'':'Resume from the start of this round.'}</p></section>`;
+  <p class="micro">${final?'Next: judge your take.':(off?'Next: ':'Next automatically: ')+esc(plan[block+1].title)+'.'}</p></section>`;
 }
 
 // A scheduled frame becomes visible only when it reaches the output clock.
-function exampleNote(out,n,t,d,v){
- const a=ctx.createOscillator(),g=ctx.createGain();a.type='triangle';a.frequency.value=440*2**((n-69)/12);
+function exampleNote(out,n,t,d,v,to){
+ const a=ctx.createOscillator(),g=ctx.createGain(),hz=m=>440*2**((m-69)/12);a.type='triangle';
+ a.frequency.setValueAtTime(hz(n),t);if(to)a.frequency.exponentialRampToValueAtTime(hz(to),t+.3);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.007);
  g.gain.exponentialRampToValueAtTime(v*.47,t+d-.024);g.gain.linearRampToValueAtTime(0,t+d);
  a.connect(g);g.connect(out);a.start(t);a.stop(t+d+.003);
@@ -1824,45 +1408,38 @@ function exampleNote(out,n,t,d,v){
 function guidePulse(q,x){
  const {p,out}=q,{i,bar,lap,t,call}=x,s=p.song;
  if(lap<0){if(i%4===0)tone(out,i?805:1280,t,.085,.19);return}
- if(p.mode==='solo')return;
- const backing=playsGuitar(p,lap,call);
- const part=p.mode==='click'?'2 & 4':backing?'Groove':'No guitar';
- pulse(out,t,bar,i,lap,s,part,'Off');
- if(call&&p.id==='release'&&bar===s.bars.length-1&&i===14)tone(out,1150,t,.052,.073);
- if(!call)return;
- if(p.ear){
-  const hit=p.ear.find(e=>e.at===bar*16+i);
-  if(hit)exampleNote(out,hit.n,t,(hit===p.ear.at(-1)?1.5:.38)*60/s.bpm,.20);
-  return;
- }
- if(p.id==='respond'){
-  const phrase=line(s,bar,'Third'),j=phrase.findIndex(v=>v.step===i);
-  if(j>=0){const n=phrase[j].n;pluck(out,n+(j===1&&(lap%4===2)?12:0),t,j===0?.7:.27,.20)}
- }
- const hit=p.rows[bar]?.find(a=>a[0]*2===i);
- if(!hit||hit[1]==='X')return;
- const [,f,len,vol]=hit,d=len*30/s.bpm;
- if(f==='D')strum(out,s.grips[bar],t,d,vol*.63,.007);
- else exampleNote(out,tuning[strings.indexOf(f[0])]+Number(f.slice(1)),t,d,vol);
+ pulse(out,t,bar,i,lap,s,playsGuitar(p,lap)?'Groove':'No guitar','Off');
+ // A high click on beat 4 hands the next pass to the player.
+ if(call&&bar===s.bars.length-1&&i===12)tone(out,1150,t,.052,.09);
+ const e=call&&p.rows[bar].find(a=>a[0]*2===i);
+ if(!e||e[1]==='X')return;
+ const [,f,len,vol]=e,d=len*30/s.bpm;
+ if(f.length===1)strum(out,hitPart(s,bar,e).f,t,d,vol*.63,.007);
+ else{const n=fretNote(f);exampleNote(out,n.n,t,d,vol,n.to)}
 }
 function cuePaint(q,x){
- const {p}=q,{lap,i,bar,call}=x;
+ const {p}=q,{lap,i,bar}=x;
  if(lap>=0&&lap!==student.lap){student.lap=lap;storeGuide()}
- if(p.mode==='solo')return;
  const sign=el('gsign');if(!sign)return;
- const label=lap<0?'Count in':'Bar '+(bar+1)+' of '+p.song.bars.length;
  if(lap>=0&&i===0){
-  showPart(p,lap,bar,call);
-  if(p.ear&&lap===4&&bar===0)el('earReveal').textContent='Check: '+p.ear.map(e=>e.tab).join(' → ');
+  showPart(p,lap);
+  followBar(bar);
   if(bar===0)el('repeats').textContent=p.mode==='echo'?'Round '+(Math.floor(lap/2)+1)+' of '+p.laps/2:'Pass '+(lap+1)+' of '+p.laps;
  }
+ const label=lap<0?'Count in':'Bar '+(bar+1)+' of '+p.song.bars.length;
  if(sign.textContent!==label)sign.textContent=label;
- const pos=bar*8+Math.floor(i/2);
  const sel=(name,hot)=>document.querySelectorAll(name).forEach((n,j)=>n.classList.toggle('gnow',hot===j));
- sel('.fourCount b',Math.floor(i/4));sel('[data-gpos]',lap<0?-1:pos);
- sel('[data-target]',lap<0?-1:bar);
- const half=p.song.splits?.[bar]&&i>=8?1:0;
+ sel('.fourCount b',Math.floor(i/4));sel('[data-gpos]',lap<0?-1:bar*8+Math.floor(i/2));
+ const half=p.song.splits[bar]&&i>=8?1:0;
  document.querySelectorAll('[data-gbar]').forEach(n=>n.classList.toggle('gnow',lap>=0&&Number(n.dataset.gbar)===bar&&Number(n.dataset.half)===half));
+}
+// Keep the current bar above the button bar on short screens.
+function followBar(bar){
+ const n=document.querySelector(`[data-gpos="${bar*8}"],[data-gbar="${bar}"]`),r=n?.getBoundingClientRect();
+ if(!r)return;
+ const hiddenNow=r.top<0||r.bottom>innerHeight-85,behavior=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+ if(bar===0&&scrollY)scrollTo({top:0,behavior});
+ else if(bar&&hiddenNow)n.scrollIntoView({block:'center',behavior});
 }
 let screenHold=null;
 async function holdScreen(q){
@@ -1881,20 +1458,17 @@ function stopGuide(){
 function guideTick(){
  const q=player;if(!q)return;
  const now=ctx.currentTime,p=q.p,s=p.song,size=s.bars.length*16;
- // Don't give credit for a suspended/backgrounded tab or play catch-up bursts.
- if(now-q.next>.6||ctx.state!=='running'){pauseGuide();return}
+ // Pause for a suspended tab. After a brief stall keep the form and the beat:
+ // drop what was missed rather than stopping the player or bunching it up.
+ if(now-q.next>4||ctx.state!=='running'){pauseGuide();return}
  while(q.next<now+.13&&q.k<size*p.laps){
   const n=q.pre?-q.pre:q.k,i=mod16(n),lap=Math.floor(n/size),bar=Math.floor((n%size)/16);
   const x={t:q.next,lap,bar,i,call:p.mode==='echo'&&lap>=0&&lap%2===0};
-  guidePulse(q,x);q.queue.push(x);if(q.pre)q.pre--;else q.k++;q.next+=stepDuration(i,s);
+  if(q.next>now-.03)guidePulse(q,x);
+  q.queue.push(x);if(q.pre)q.pre--;else q.k++;q.next+=stepDuration(i,s);
  }
  while(q.queue.length&&q.queue[0].t<=now)cuePaint(q,q.queue.shift());
  const left=Math.max(0,q.end-now);
- if(p.answer){
-  const elapsed=p.duration-left,help=now<q.hintUntil||elapsed>=24&&elapsed<44;
-  const message=help?p.answer:elapsed<24?'Try it from memory first. A hint will appear, then disappear.':'Put the answer away. Play it again, starting in the middle.';
-  if(el('recallCue').textContent!==message)el('recallCue').textContent=message;
- }
  if(q.second!==Math.ceil(left)){
   q.second=Math.ceil(left);el('gtime').textContent=stamp(q.second);
   el('gfill').style.width=Math.max(0,100*(1-left/p.duration))+'%';
@@ -1912,13 +1486,17 @@ function beginBlock(transition=false){
  const p=plan[student.block];if(!p)return;
  if(student.lap>=p.laps)student.lap=0;
  if(p.mode==='echo')student.lap-=student.lap%2;
- const next=ctx.currentTime+(transition?.55:.08);
- if(transition){tone(bus,880,next-.50,.15,.11);tone(bus,660,next-.3,.17,.11)}
- player={p,next,out:output(),queue:[],k:student.lap*p.song.bars.length*16,end:next+p.duration-student.lap*p.secs};
- // A resumed band always gets a fresh count-in, even midway through a block.
- player.pre=p.intro?16:0;
- student.started=true;storeGuide();render();scrollTo(0,0);
- holdScreen(player);player.timer=setInterval(guideTick,25);guideTick();
+ student.started=true;storeGuide();
+ // Off steps belong to the player's own pedal and phone. No clock, no sound.
+ if(p.mode==='off')player={p,out:output(),queue:[]};
+ else{
+  const next=ctx.currentTime+(transition?.55:.08);
+  if(transition){tone(bus,880,next-.50,.15,.11);tone(bus,660,next-.3,.17,.11)}
+  // A resumed band always gets a fresh count-in, even midway through a block.
+  player={p,next,out:output(),queue:[],pre:16,k:student.lap*p.song.bars.length*16,end:next+p.duration-student.lap*p.secs};
+ }
+ render();scrollTo(0,0);holdScreen(player);
+ if(p.mode!=='off'){player.timer=setInterval(guideTick,25);guideTick()}
 }
 async function playGuide(restart=false){
  if(loadingGuide||!plan[student.block])return;
@@ -1930,28 +1508,27 @@ async function playGuide(restart=false){
  finally{loadingGuide=false}
 }
 function pauseGuide(){if(player){stopGuide();if(view==='Today')render()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGuide()});
-window.addEventListener('pagehide',pauseGuide);
-document.addEventListener('click',e=>{
+// Switching to a recorder app must not interrupt an off step.
+function leavePage(){if(player?.p.mode!=='off')pauseGuide()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePage()});
+window.addEventListener('pagehide',leavePage);
+document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-guide]');if(!b||view!=='Today')return;
  const action=b.dataset.guide;
- if(action==='play'||action==='repeat'){playGuide(action==='repeat');return}
- if(action==='restart-lesson'&&!player&&student.id&&student.started){askRestartLesson();return}
- if(action==='hint'&&player?.p.answer){
-  const {p}=player;student.reviewAgain=p.source;storeGuide();player.hintUntil=ctx.currentTime+14;
-  b.textContent='Queued for review';b.disabled=true;return;
+ if(action==='play'||action==='repeat')playGuide(action==='repeat');
+ else if(action==='restart-lesson'&&student.id&&student.started){stopGuide();render();askRestartLesson()}
+ else if(action==='next'){
+  // The phone may have suspended audio while its recorder was open.
+  const q=player;try{await wake()}catch{}
+  if(q&&player===q)nextGuide();
  }
- if(action==='next'){nextGuide();return}
- if(action==='pause'){pauseGuide();return}
- if(action==='again'){finishedGuide='';render();return}
- if(!['pass','retry'].includes(action))return;
- const pass=action==='pass',next=markGuide(student,pass);if(next===student)return;
- const old=student.id;
- if(course.some(l=>l[0]===old)){
-  state.logs.push({id:old,pass,date:new Date().toLocaleDateString(),note:'Guided lesson · self-check',bpm:plan.at(-1).song.bpm});save();
+ else if(action==='pause')pauseGuide();
+ else if(action==='again'){finishedGuide='';render();scrollTo(0,0)}
+ else if(action==='open'){finishedGuide='';moveTo(openLesson(student,b.dataset.lesson))}
+ else if(action==='pass'||action==='retry'){
+  const old=student.id,replay=student.passed.includes(old),next=markGuide(student,action==='pass');if(next===student)return;
+  finishedGuide=!next.id||replay&&action==='pass'?'':old;moveTo(next);
  }
- finishedGuide=old;student=next;storeGuide();plan=retrievalPlan(student);
- render();scrollTo(0,0);
 });
 if(cues().length)view='Replay';
 render();

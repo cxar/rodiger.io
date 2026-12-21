@@ -7,106 +7,92 @@ const scripts=[...file.matchAll(/<script id="(\w+)">([\s\S]*?)<\/script>/g)].map
 assert.equal(scripts.length,2);new Function(scripts.join('\n'));
 runInNewContext(scripts[0]+`
 assert.equal(groups.length*3,course.length);
-assert.equal(guided.length,45);
-assert.equal(new Set(routeIds).size,guided.length);
-assert.equal(Object.keys(assignments).length,course.length);
-const partial={id:'release',passed:[],started:true,block:4,lap:1};
-assert.equal(markGuide(partial,true),partial,'elapsed practice is not a pass');
-assert.equal(readGuide({id:'accent',block:99,passed:['made-up']},[]).id,'release');
-assert.deepEqual(readGuide(null,[{id:'land',pass:true},{id:'cut',pass:false}]).passed,['land']);
-assert.equal(Object.keys(work).length,routeIds.length);
-for(const retry of [false,true]){
- const saved={pace:2,id:'accent',passed:['release'],retry,reviewDue:'release',reviewAgain:'release',started:true,block:3,lap:2};
- const fresh=rewindLesson(saved);
- assert.deepEqual(fresh,{...saved,block:0,lap:0,started:false});
- assert.deepEqual(readGuide(fresh,[]),fresh);
- assert.equal(markGuide(fresh,true),fresh);
- assert.equal(saved.block,3);
- assert.deepEqual(rewindLesson({...saved,block:practicePlan(saved.id,retry).length}),fresh);
-}
-const legacy=readGuide({passed:[],id:'release',block:1,lap:21,started:true},[]);
-assert.equal(practicePlan('release')[legacy.block].title,'Answer a chord');assert.equal(legacy.lap,0);
-assert.equal(legacy.pace,2);assert.deepEqual(readGuide(legacy,[]),legacy);
-let learner=readGuide(null,[]),blocks=0;
-const sessionLengths=[],repairs=[],learnTime=[];
-for(const [id,name,setup,concept,question,...lessons] of guided){
- assert.equal(learner.id,id);assert(name&&setup&&concept&&question.endsWith('?'),id);
- assert.equal(lessons.length,5);assert(lessons.every(l=>l[0]&&l[1]&&!/in Jam|choose Trade|Press Play|in Lines|the deck|until the figure sounds mechanical/i.test(l[1])),id);
- const plans=[practicePlan(id),practicePlan(id,true)];
- for(const [retry,path] of plans.entries()){
-  const seconds=path.reduce((s,b)=>s+b.duration,0);
-  (retry?repairs:sessionLengths).push(seconds);
-  assert(seconds<=(retry?780:1800)&&seconds>=(retry?180:900),id+' '+seconds);
-  assert.equal(path.at(-1).visible,false);assert.equal(path.at(-1).step,4);
-  assert.equal(path.filter(p=>p.step===4).length,1);
-  assert.equal(new Set(path.map(p=>p.text)).size,path.length,id);
-  if(!retry){
-   assert(path.some(p=>p.mode==='trade'));assert(path.some(p=>p.mode==='solo'));
-   if(id!=='release'){
-    assert(routeIds.indexOf(path[0].source)<routeIds.indexOf(id));
-    for(const kind of ['recall',routeIds.indexOf(id)%3===1?'transcribe':'ear','band','swap','apply','write','listen','edit','test'])assert(path.some(p=>p.kind===kind),id+' '+kind);
-    assert(path.some(p=>p.text===work[id][0])&&path.some(p=>p.text===work[id][1]));
-   }
-  }
-  for(const [j,p] of path.entries()){
-   blocks++;const s=p.song;assert(p.laps>1&&Number.isInteger(p.laps)&&p.duration>0&&p.text&&p.title);
-   const partial={pace:2,id,passed:learner.passed,started:true,block:j,lap:1,retry:!!retry};
-   assert.deepEqual(readGuide(partial,[]),partial);assert.equal(markGuide(partial,true),partial);
-   if(p.mode==='echo')assert(p.laps%2===0&&(p.ear||p.rows.length||['dance','respond'].includes(id)));
-   if(p.mode==='trade')assert.equal(p.laps%(2*(p.tradeSize||1)),0);
-   if(p.kind==='learn'||p.jam===0||p.jam===1){
-    learnTime.push(p.duration);assert(p.duration<100,id+' '+p.duration);
-    if(s.bars.length<=4)assert(p.duration<=60,id+' '+p.duration);
-   }
-   if(p.ear){
-    assert([4,5].includes(p.ear.length));assert.equal(p.laps,6);
-    for(const e of p.ear){assert(chord(s.bars[Math.floor(e.at/16)]).degree(e.n));assert.equal(tuning[strings.indexOf(e.tab[0])]+Number(e.tab.slice(1)),e.n)}
-   }
-   assert.equal(s.grips.length,s.bars.length);
-   s.grips.forEach((g,i)=>{const c=chord(s.bars[i]);assert(midi(g).every(n=>c.degree(n)),id+' '+s.bars[i]+' '+tab(g))});
-   for(const row of p.rows)for(const [i,f,d] of row){
-    assert(i>=0&&i+d<=8);assert(['X','D'].includes(f)||/^[DGBe][0-9]{1,2}$/.test(f));
-   }
-  }
- }
- const again=markGuide({...learner,block:plans[0].length,started:true},false);
- assert(again.retry&&again.id===id&&!again.started&&again.block===0);
- learner=markGuide({...again,block:plans[1].length,started:true},true);
-}
-assert(!learner.id&&learner.passed.length===guided.length);
-const span=a=>[Math.round(Math.min(...a)),Math.round(Math.max(...a))];
-console.log({lessonSec:span(sessionLengths),repairSec:span(repairs),learnSec:span(learnTime)});
-const first=practicePlan('release');assert.equal(first[0].laps,6);assert(first[0].duration<40);
-assert.equal(first[1].rows[0][0][1],'D');assert(first[1].rows[1].length>2);
-assert.equal(first.at(-1).laps,4);assert.equal(first.at(-1).song.bars.join(),'D,C,G,D');
-const lesson1=practicePlan('release')[0];assert.equal(lesson1.song.bpm,84);
-assert.deepEqual(lesson1.rows.flatMap(r=>r.map(([i,f])=>[i,f])),[[0,'B10'],[2,'B7'],[4,'X'],[0,'G9'],[1,'G9'],[2,'G7'],[4,'X']]);
-assert.equal(lesson1.rows.flat().filter(x=>x[1]!=='X').map(x=>tuning[strings.indexOf(x[1][0])]+Number(x[1].slice(1))).join(),'69,66,64,64,62');
-const firstSolo=first.find(p=>p.jam===7);assert.equal(job(firstSolo),'solo');
-assert.equal(playsGuitar(firstSolo,0,false),true);
-assert.equal(job(first[2],0,0),'rhythm');assert.equal(job(first[2],0,1),'solo');
-const earlyMemory=readGuide({passed:['release'],id:'accent',started:true,block:0,pace:2},[]);
-const recallNext=markGuide({...earlyMemory,block:practicePlan('accent').length,reviewAgain:'release'},true);
-assert.equal(readGuide(recallNext,[]).reviewDue,'release');
-const sessions=routeIds.flatMap(id=>practicePlan(id));
-assert.equal(sessions.filter(p=>p.sight).length,sessionCharts.length);
-assert.equal(sessions.filter(p=>p.record).length,records.length);
-assert.equal(sessions.filter(p=>p.kind==='sunny').length,sunnyAt.length);
-for(const p of sessions){
- for(let lap=0;lap<p.laps;lap++)for(let b=0;b<p.song.bars.length;b++){
-  const role=job(p,lap,b);assert(jobs[role],p.id+' '+p.kind+' '+role);
-  if(p.mode==='trade')assert.equal(playsGuitar(p,lap,false),['solo','listen'].includes(role));
- }
- if(p.kind==='sunny'){
-  assert.equal(partAt(p.song,3,7).t,'F#m7b5');assert.equal(partAt(p.song,3,8).t,'B7');
-  for(const [k,v] of Object.entries(p.song.splits)){
-   assert(midi(v.f).every(n=>chord(v.t).degree(n)));assert.equal(partAt(p.song,Number(k),15).t,'B7');
-  }
-  if(p.study===sunnyAt.length-1)assert(!sunnyVisible(p,0)&&!sunnyVisible(p,1));
- }
-}
-console.log({guided:guided.length,blocks,sunnyVisits:sunnyAt.length,recordStudies:records.length,chartsToRead:sessionCharts.length});
+assert.deepEqual(Object.keys(workshopTask),course.map(l=>l[0]));assert(Object.values(workshopTask).every(Boolean));
 
+// Assigned lessons.
+assert.deepEqual(routeIds,['groove','aim','story','form']);
+assert.equal(form.length,16);assert.equal(roadHome.join(),'Cmaj7,F9,F#m7b5,B7,Em7,Em7');
+for(const [t,[s,f]] of Object.entries(thirds)){assert(['3','b3'].includes(chord(t).degree(tuning[s]+f)),t);assert(f>=4&&f<=8)}
+assert.equal(['Em7','G9','Cmaj7','F#m7b5','B7'].map(t=>chord(t).name(chord(t).degree(tuning[thirds[t][0]]+thirds[t][1]))).join(),'G,B,E,A,D#');
+for(const [t,f] of Object.entries(grip2)){const d=midi([-1,-1,-1,...f,-1]).map(n=>chord(t).degree(n));assert(d.some(x=>['3','b3'].includes(x))&&d.some(x=>['7','b7'].includes(x)),t)}
+assert.equal(['Em7','G9','Cmaj7','F#m7b5','B7'].map(t=>tuning[4]+grip2[t][1]).join(),'67,65,64,64,63');
+// "Most of them move two frets or less" is a claim in the lesson.
+const moves=['Em7','G9','Cmaj7','F#m7b5','B7'].map(t=>grip2[t]).flatMap((g,i,a)=>i?g.map((f,j)=>Math.abs(f-a[i-1][j])):[]);
+assert(moves.filter(m=>m<=2).length>moves.length*.8);
+assert.equal(['Cmaj7','F#m7b5','B7'].map(t=>grip4[t].join('')).join(),'5557,4555,4445');
+const minutes={};let stepCount=0;
+for(const l of guided){
+ assert(l.title&&l.aim&&l.why&&l.ask.endsWith('?'),l.id);
+ const full=practicePlan(l.id),repair=practicePlan(l.id,true);
+ minutes[l.id]=[full,repair].map(a=>Math.round(a.reduce((s,p)=>s+p.duration,0)/6)/10);
+ assert(minutes[l.id][0]>=17&&minutes[l.id][0]<=25,l.id+' '+minutes[l.id]);assert(minutes[l.id][1]<=10,l.id);
+ assert(repair.length>=3&&repair.length<full.length);assert.equal(repair.at(-1).title,full.at(-1).title);
+ assert.equal(new Set(full.map(p=>p.title)).size,full.length);
+ for(const kind of ['rhythm','solo'])assert(full.some(p=>p.part===kind||p.roles?.includes(kind)),l.id+' '+kind);
+ for(const p of full){
+  stepCount++;const s=p.song,n=s.bars.length;
+  assert(p.title&&p.text&&p.laps>0&&p.duration>0);
+  // No drill outlasts the patience of a person: long steps must be music.
+  if(p.mode==='echo')assert(p.laps%2===0&&p.rows.length===n&&p.legend&&p.duration<=96,p.title+' '+p.duration);
+  else assert.equal(p.rows.length,0);
+  if(p.cues)assert.equal(p.cues.length,p.laps,p.title);
+  if(p.roles)assert(p.laps%p.roles.length===0&&p.roles.every(r=>p.say[r]));
+  if(p.mode==='off')assert(p.seconds>0&&p.list.length===3);
+  for(let lap=0;lap<p.laps;lap++){
+   const role=job(p,lap);assert(jobs[role],p.title);
+   if(p.mode==='trade')assert.equal(playsGuitar(p,lap),role==='solo');
+   if(role==='solo'||role==='line')assert(playsGuitar(p,lap),p.title+' needs harmony under it');
+   if(role==='rhythm')assert(!playsGuitar(p,lap),p.title+' would double the player');
+  }
+  for(let b=0;b<n;b++)for(const i of [0,8]){const {t,f}=partAt(s,b,i);assert(midi(f).every(x=>chord(t).degree(x)),p.title+' '+t+' '+tab(f))}
+  p.rows.forEach((row,b)=>{
+   let end=0;
+   for(const e of row){
+    const [at,f,len,vol]=e;assert(at>=end-.001&&at+len<=8,p.title+' bar '+(b+1));end=at+len;
+    if(f==='X')continue;assert(vol>0);
+    if(f.length===1){assert(hitPart(s,b,e).f);continue}
+    const x=fretNote(f);assert(x.s>=3&&x.fret>=0&&x.fret<=17);
+    // Accented notes are the harmony. Quiet notes must lead somewhere by step.
+    const target=x.to??x.n;
+    if(vol>.2)assert(chord(partAt(s,b,at*2).t).degree(target),p.title+' '+f);
+   }
+  });
+  const flat=p.rows.flatMap((row,b)=>row.filter(e=>e[1].length>1).map(e=>({...fretNote(e[1]),vol:e[3]})));
+  flat.forEach((x,i)=>{if(x.vol<=.2)assert(Math.abs(flat[(i+1)%flat.length].n-x.n)<=5,p.title)});
+ }
+}
+for(const rows of [lines.landings,lines.walk])for(const [b,at] of [[0,0],[1,0],[2,0],[3,0],[3,4]]){
+ const [s,f]=thirds[partAt(tune(opening,80),b,at*2).t];assert.equal(rows[b].find(e=>e[0]===at)[1],strings[s]+f);
+}
+assert.equal(lines.idea.map(r=>r.find(e=>e[3]>.2)[1]).join(),'B8,e7,B5,B4');
+assert.equal(new Set(lines.idea.slice(0,3).map(r=>r.map(e=>e[0]).join())).size,1);
+assert.equal(fretNote('B15>17').to,fretNote('B17').n);assert.equal(mod(fretNote('B17').n),4);
+assert.equal(hitPart(tune(opening,80),3,early).t,'Em7');assert.equal(hitPart(tune(opening,80),2,early).t,'F#m7b5');
+assert.equal(partAt(tune(opening,80),3,7).t,'F#m7b5');assert.equal(partAt(tune(opening,80),3,8).t,'B7');
+assert.equal(tune(roadHome,88,{small:true,home:true}).grips.slice(0,5).map(g=>tuning[4]+g[4]).join(),'64,63,64,63,64');
+assert.equal(guided[0].steps.at(-1).part,'record');assert.equal(guided[3].steps.at(-1).list,checkIn);
+
+// Progress.
+let g=readGuide(null);assert.equal(g.id,'groove');
+for(const junk of [{passed:'x'},{id:'release',passed:['release'],block:4,started:true},{id:'form',passed:[],block:2,started:true},{id:'groove',passed:[],block:99,started:true}]){
+ const r=readGuide(junk);assert.equal(r.id,'groove');assert(!r.started&&r.block===0&&!r.passed.length);
+}
+for(const id of routeIds){
+ assert.equal(g.id,id);assert(!g.retry);
+ const n=practicePlan(id).length;
+ for(let block=0;block<n;block++){const mid={...g,block,lap:0,started:true};assert.deepEqual(readGuide(mid),mid);assert.equal(markGuide(mid,true),mid,'practice time is not a pass')}
+ const missed=markGuide({...g,block:n,started:true},false);
+ assert(missed.retry&&missed.id===id&&!missed.started&&missed.block===0);
+ const mid={...missed,block:1,lap:1,started:true};assert.deepEqual(rewindLesson(mid),missed);assert.equal(mid.block,1);
+ g=markGuide({...missed,block:practicePlan(id,true).length,started:true},true);
+ assert.deepEqual(readGuide(JSON.parse(JSON.stringify(g))),g);
+}
+assert(!g.id&&g.passed.length===4);
+const replay=openLesson(g,'aim');assert.equal(readGuide(replay).id,'aim');assert.equal(replay.passed.length,4);
+assert(!markGuide({...replay,block:practicePlan('aim').length,started:true},true).id);
+console.log({lessons:guided.length,steps:stepCount,'minutes [lesson, repair]':minutes});
+
+// Workshop.
 assert.equal(new Set(course.map(l=>l[0])).size,course.length);
 assert.equal(chartNames.length,Object.keys(charts).length);
 for(const l of course){assert.equal(l.length,8);assert(l.every(Boolean));assert(charts[l[1]])}
