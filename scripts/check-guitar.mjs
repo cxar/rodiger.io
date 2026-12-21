@@ -7,6 +7,41 @@ const scripts=[...file.matchAll(/<script id="(\w+)">([\s\S]*?)<\/script>/g)].map
 assert.equal(scripts.length,2);new Function(scripts.join('\n'));
 runInNewContext(scripts[0]+`
 assert.equal(groups.length*3,course.length);
+assert.equal(guided.length,45);
+assert.equal(new Set(routeIds).size,guided.length);
+assert.equal(Object.keys(assignments).length,course.length);
+const partial={id:'release',passed:[],started:true,block:4,lap:1};
+assert.equal(markGuide(partial,true),partial,'elapsed practice is not a pass');
+assert.equal(readGuide({id:'accent',block:99,passed:['made-up']},[]).id,'release');
+assert.deepEqual(readGuide(null,[{id:'land',pass:true},{id:'cut',pass:false}]).passed,['land']);
+let learner=readGuide(null,[]),blocks=0;
+for(const [id,name,setup,concept,question,...lessons] of guided){
+ assert.equal(learner.id,id);assert(name&&setup&&concept&&question.endsWith('?'),id);
+ assert.equal(lessons.length,5);assert(lessons.every(l=>l[0]&&l[1]&&!/in Jam|choose Trade|Press Play|in Lines|the deck/i.test(l[1])),id);
+ for(const retry of [false,true]){
+  const path=practicePlan(id,retry),seconds=path.reduce((s,b)=>s+b.duration,0);
+  assert(Math.abs(seconds-(retry?600:1800))<45,id+' '+seconds);
+  assert.equal(path.length,retry?3:5);assert.equal(path.at(-1).visible,false);
+  for(const p of path){
+   blocks++;const s=p.song;assert(p.laps>1&&p.duration>0&&p.text&&p.title);
+   if(p.mode==='echo')assert(p.laps%2===0&&(p.rows.length||['dance','respond'].includes(id)));
+   assert.equal(s.grips.length,s.bars.length);
+   s.grips.forEach((g,i)=>{const c=chord(s.bars[i]);assert(midi(g).every(n=>c.degree(n)),id+' '+s.bars[i]+' '+tab(g))});
+   for(const row of p.rows)for(const [i,f,d] of row){
+    assert(i>=0&&i+d<=8);assert(['X','D'].includes(f)||/^[DGBe][0-9]{1,2}$/.test(f));
+   }
+  }
+ }
+ const again=markGuide({...learner,block:5,started:true},false);
+ assert(again.retry&&again.id===id&&!again.started&&again.block===0);
+ learner=markGuide({...again,block:3,started:true},true);
+}
+assert(!learner.id&&learner.passed.length===guided.length);
+const lesson1=practicePlan('release')[0];assert.equal(lesson1.song.bpm,84);
+assert.deepEqual(lesson1.rows.flatMap(r=>r.map(([i,f])=>[i,f])),[[0,'B10'],[2,'B7'],[4,'X'],[0,'G9'],[1,'G9'],[2,'G7'],[4,'X']]);
+assert.equal(lesson1.rows.flat().filter(x=>x[1]!=='X').map(x=>tuning[strings.indexOf(x[1][0])]+Number(x[1].slice(1))).join(),'69,66,64,64,62');
+console.log({guided:guided.length,blocks});
+
 assert.equal(new Set(course.map(l=>l[0])).size,course.length);
 assert.equal(chartNames.length,Object.keys(charts).length);
 for(const l of course){assert.equal(l.length,8);assert(l.every(Boolean));assert(charts[l[1]])}
