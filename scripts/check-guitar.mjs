@@ -15,6 +15,15 @@ assert.equal(markGuide(partial,true),partial,'elapsed practice is not a pass');
 assert.equal(readGuide({id:'accent',block:99,passed:['made-up']},[]).id,'release');
 assert.deepEqual(readGuide(null,[{id:'land',pass:true},{id:'cut',pass:false}]).passed,['land']);
 assert.equal(Object.keys(work).length,routeIds.length);
+for(const retry of [false,true]){
+ const saved={pace:2,id:'accent',passed:['release'],retry,reviewDue:'release',reviewAgain:'release',started:true,block:3,lap:2};
+ const fresh=rewindLesson(saved);
+ assert.deepEqual(fresh,{...saved,block:0,lap:0,started:false});
+ assert.deepEqual(readGuide(fresh,[]),fresh);
+ assert.equal(markGuide(fresh,true),fresh);
+ assert.equal(saved.block,3);
+ assert.deepEqual(rewindLesson({...saved,block:practicePlan(saved.id,retry).length}),fresh);
+}
 const legacy=readGuide({passed:[],id:'release',block:1,lap:21,started:true},[]);
 assert.equal(practicePlan('release')[legacy.block].title,'Answer a chord');assert.equal(legacy.lap,0);
 assert.equal(legacy.pace,2);assert.deepEqual(readGuide(legacy,[]),legacy);

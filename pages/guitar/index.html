@@ -72,6 +72,8 @@ audio{display:block;width:100%;height:42px} .mic{border-color:var(--pink);color:
 @media(max-width:450px){.guided .scoreBox{gap:9px}.guided .partgrid{gap:5px}.guided .scoreTop>div{min-width:150px}.chordsNow.harmony{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}.chordsNow.harmony>div{font-size:14px}}
 .chordsNow.soloTargets,.chordsNow.harmony:has(+.miniLabel){grid-template-columns:repeat(4,minmax(0,1fr))}
 .chordsNow.soloTargets>div{font-size:clamp(11px,3.1vw,16px)}.chordsNow.soloTargets>div.gnow{background:var(--lime)}
+.restartBox{margin:auto;max-width:min(92vw,380px);padding:22px;border:1px solid var(--lin);border-radius:16px;background:var(--panel);color:var(--ink)}
+.restartBox::backdrop{background:#090b15c9}.restartBox form{display:grid;gap:18px}.restartBox .row{justify-content:flex-end;gap:8px}.restartBox button{min-height:44px}
 </style>
 </head>
 <body>
@@ -718,6 +720,10 @@ function readGuide(data,logs){
  return {pace:2,passed:done,id,retry,block,lap,started,
   ...(same&&done.includes(data.reviewDue)?{reviewDue:data.reviewDue}:{}),
   ...(same&&done.includes(data.reviewAgain)?{reviewAgain:data.reviewAgain}:{})};
+}
+// Keep the assigned lesson, any pending recall, and all completed work.
+function rewindLesson(g){
+ return g.id?{...g,block:0,lap:0,started:false}:g;
 }
 function markGuide(g,pass){
  if(!g.id||!g.started||g.block!==practicePlan(g.id,g.retry).length)return g;
@@ -1761,6 +1767,20 @@ function guideScore(p,live){
   <div id="partsChart" class="partgrid">${chartFor(p,role,first,0)}</div>
   ${grid}${legend?`<p class="micro">${legend}</p>`:''}</div>`;
 }
+function askRestartLesson(){
+ const box=document.createElement('dialog');box.className='restartBox';
+ box.setAttribute('aria-labelledby','restartTitle');box.setAttribute('aria-describedby','restartDetail');
+ box.innerHTML=`<form method="dialog"><h2 id="restartTitle">Restart this lesson?</h2>
+  <p id="restartDetail">Go back to step 1. Completed lessons and notes stay saved.</p>
+  <div class="row"><button autofocus value="cancel" class="quiet">Cancel</button><button value="restart" class="btn">Restart lesson</button></div></form>`;
+ document.body.append(box);
+ box.addEventListener('close',()=>{
+  box.remove();if(box.returnValue!=='restart')return;
+  ++serial;student=rewindLesson(student);finishedGuide='';plan=retrievalPlan(student);
+  storeGuide();render();scrollTo(0,0);document.querySelector('[data-guide=play]')?.focus();
+ },{once:true});
+ box.showModal();
+}
 function guideView(){
  el('nav').innerHTML=player?'':btn('Workshop ↗','nav','Practice');
  const {id,block,retry,started}=student,i=routeIds.indexOf(id),l=guided[i],p=plan[block];
@@ -1768,7 +1788,7 @@ function guideView(){
  const base=`<div class="eyebrow sun">Lesson ${fmt(i+1)} · ${esc(i<opening.length?'Time & touch':groups[Math.floor((i-opening.length)/3)])}</div>`;
  if(!l)return `<section class="guided"><div class="eyebrow sun">Course complete</div><h1>Play the set again.</h1><p class="ask">Next session, perform Autumn Leaves, your Dead tune and your original in a new order. Record one take without a restart. Listen for pulse, phrasing and the return from your solo.</p></section>`;
  if(finishedGuide)return `<section class="guided"><div class="eyebrow sun">Session complete</div><h1>That’s it for today.</h1><p class="ask">${retry?'Next time: a short repair session, then the same test.':'Next session: '+esc(title)+'.'}</p><p class="hint">${esc(retry?plan[0].text:l[2])}</p><p>Come back here in the same browser for your next session.</p>${gpButton('View next assignment','again','bare')}</section>`;
- if(!p)return `<section class="guided">${base}<h1>How did it sound?</h1><p class="ask">${esc(l[4])}</p><p>Judge your own playing. Pocket doesn’t listen to your guitar.</p><div class="actions">${gpButton('Yes','pass')}${gpButton('Not yet','retry','quiet start')}</div></section>`;
+ if(!p)return `<section class="guided">${base}<h1>How did it sound?</h1><p class="ask">${esc(l[4])}</p><p>Judge your own playing. Pocket doesn’t listen to your guitar.</p><div class="actions">${gpButton('Yes','pass')}${gpButton('Not yet','retry','quiet start')}${gpButton('Restart lesson','restart-lesson','bare')}</div></section>`;
  if(!player&&!started){
   const minutes=Math.round(plan.reduce((s,p)=>s+p.duration,0)/60);
   const explanation=id==='release'?'A high click cues your turn. Play the hook back three times. Then take the rhythm part.':p.text;
@@ -1789,6 +1809,7 @@ function guideView(){
   <div class="actions">
    ${player?gpButton(p.step===4?'Finish take':'Got it · Next →','next','btn pause'):gpButton('Resume lesson','play')}
    ${player?gpButton('Pause','pause','quiet'):''}${player&&p.answer?gpButton('Need a hint','hint','bare'):gpButton('Restart step','repeat','bare')}
+   ${!player?gpButton('Restart lesson','restart-lesson','bare'):''}
   </div>
   <p class="micro">${block+1<plan.length?'Next automatically: '+esc(plan[block+1].title)+'.':'Next: judge your take.'} ${player?'':'Resume from the start of this round.'}</p></section>`;
 }
@@ -1915,6 +1936,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-guide]');if(!b||view!=='Today')return;
  const action=b.dataset.guide;
  if(action==='play'||action==='repeat'){playGuide(action==='repeat');return}
+ if(action==='restart-lesson'&&!player&&student.id&&student.started){askRestartLesson();return}
  if(action==='hint'&&player?.p.answer){
   const {p}=player;student.reviewAgain=p.source;storeGuide();player.hintUntil=ctx.currentTime+14;
   b.textContent='Queued for review';b.disabled=true;return;
