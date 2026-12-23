@@ -200,7 +200,7 @@ figure.viz .cap-sub { display: block; font-weight: 400; font-size: 0.74rem; colo
 .chart-box { position: relative; height: 260px; margin-top: 0.4rem; }
 .chart-box.sm { height: 200px; }
 @media (max-width: 759px) { .chart-box { height: 220px; } .chart-box.sm { height: 200px; } }
-.chart-box canvas { display: block; }
+.chart-box canvas { display: block; touch-action: pan-y; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.74rem; color: var(--ink-2); margin-top: 0.35rem; }
 .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
 .swatch.band { width: 1.1em; height: 0.7em; opacity: 0.45; }
@@ -229,7 +229,8 @@ button.brow:hover { background: var(--raised); }
 .track.stack .seg-fill:last-child { border-radius: 0 4px 4px 0; }
 .track .solid { position: absolute; left: 0; top: 0; height: 10px; border-radius: 0 4px 4px 0; }
 @media (max-width: 759px) {
-  .brow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l v" "t t"; row-gap: 0.15rem; padding: 0.15rem 0.25rem; }
+  .bars { gap: 0.55rem; } /* a bar sits with its own label, not the next one */
+  .brow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l v" "t t"; row-gap: 0.1rem; padding: 0.05rem 0.25rem; }
   .brow .bl { grid-area: l; }
   .brow .bv { grid-area: v; }
   .brow .track { grid-area: t; }
@@ -349,7 +350,7 @@ details.fold > .body { padding: 0 0 1rem; }
 .brow .bp { text-align: right; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .brow .badge { flex: 0 0 auto; }
 .fill.mk { background: var(--neutral); }
-.brow.why { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 4.6rem minmax(0, 9.5rem); }
+.brow.why { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 4.6rem minmax(0, 15rem); }
 .brow .wt { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .brow.mix { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 6.5rem 4.4rem 4.6rem; min-height: 30px; }
 .brow .ld { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -398,8 +399,9 @@ details.fold > .body { padding: 0 0 1rem; }
   .brow .wt { grid-area: w; }
   .rank .opt { display: none; }
   .paxos .rank th, .paxos .rank td { padding-left: 0.2rem; padding-right: 0.2rem; }
-  .rank .tspark { width: 15%; min-width: 40px; }
-  .rank .rowb { max-width: 7.6rem; min-height: 40px; }
+  .paxos table.rank { font-size: 0.78rem; }
+  .rank .tspark { width: 13%; min-width: 34px; }
+  .rank .rowb { max-width: 6.6rem; min-height: 40px; }
   .rank .rowb .badge { display: none; }
   .tiles[data-tiles] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .xctl .seg button { min-height: 38px; }
@@ -407,7 +409,16 @@ details.fold > .body { padding: 0 0 1rem; }
 
 /* Tooltip (one element; pinned to the bottom gutter on narrow screens so it never widens the page) */
 .tip { position: fixed; z-index: 40; pointer-events: none; background: var(--surface-2); border: 1px solid var(--axis); border-radius: 0.4rem; padding: 0.4rem 0.6rem; font-size: 0.75rem; line-height: 1.4; color: var(--ink); max-width: min(320px, calc(100vw - 32px)); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); white-space: pre-line; }
-@media (max-width: 759px) { .tip { left: 16px !important; right: 16px; top: auto !important; bottom: 16px; max-width: none; } }
+@media (max-width: 759px) {
+  .tip { left: 16px !important; right: 16px; top: auto !important; bottom: 16px; max-width: none; }
+  .tip.at-top { top: calc(var(--bar-h) + 10px) !important; bottom: auto; }
+}
+.tip .th { display: block; margin-bottom: 0.2rem; }
+.tip .trs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1.1rem; }
+.tip .tr { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.tip .tn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.tip .tr b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip .tf { display: block; margin-top: 0.25rem; color: var(--ink-muted); }
 
 footer.pfoot { margin-top: 1.5rem; padding-top: 1rem; }
 .error-panel { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid var(--crit); border-radius: 0.6rem; background: var(--surface); }

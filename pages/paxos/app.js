@@ -40,7 +40,7 @@
   const SNAP_CACHE = 'paxos-health:s1';
   const SNAP_MAX_AGE_MS = 7 * 864e5;
   const SNAP_WAIT_MS = 150;
-  const TIMEOUT_MS = 25000;
+  const TIMEOUT_MS = 40000; // (a cold build with a second pass takes up to about 30 s)
   const REVALIDATE_RETRY_MS = 4000;
   const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
   const rangeById = (id) => RANGES.find((r) => r.id === id) || RANGES.find((r) => r.id === DEFAULT_RANGE);
@@ -492,6 +492,31 @@
     for (const n of TOKEN_NAMES) TOK[n] = cs.getPropertyValue('--' + n).trim() || '#888888';
     TOK.palette = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => TOK['c' + i]);
   }
+  // Charts are painted from the stylesheet's colours and font, so nothing is drawn before both sheets are in.
+  // Safari runs deferred scripts without waiting for them (Chrome waits), which painted every chart grey.
+  const sheets = () => [...document.querySelectorAll('link[rel="stylesheet"]')];
+  const styled = () => sheets().every((l) => l.sheet !== null) && getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() !== '';
+  function whenStyled(run) {
+    if (styled()) return void run();
+    let done = false;
+    const go = (force) => {
+      if (done || (!force && !styled())) return;
+      done = true;
+      run();
+      // Started without a sheet (blocked or very slow): repaint if it does arrive.
+      if (!styled()) for (const l of sheets()) l.addEventListener('load', () => styled() && restyle());
+    };
+    for (const l of sheets()) for (const ev of ['load', 'error']) l.addEventListener(ev, () => go(false));
+    root.addEventListener('load', () => go(true));
+    setTimeout(() => go(true), 10000);
+  }
+  let paint = 0; // part of the market sections' render key
+  function restyle() {
+    paint++;
+    readTokens();
+    chartDefaults();
+    render();
+  }
 
   const state = {
     payload: null, error: null, loading: false, receivedAt: 0, loadStart: 0, fromSnapshot: false, sameSnapshot: false, retryFor: null, retryPending: false,
@@ -714,6 +739,7 @@
   }
   function showTip(content, x, y) {
     const t = tip();
+    t.classList.remove('at-top');
     t.replaceChildren(...[content].flat());
     t.hidden = false;
     const w = t.offsetWidth || 240;
@@ -721,7 +747,34 @@
     t.style.left = Math.max(8, Math.min(x + 12, vw - w - 8)) + 'px';
     t.style.top = Math.max(8, y + 14) + 'px';
   }
-  const hideTip = () => tipEl && (tipEl.hidden = true);
+  // Hiding a chart's pinned reading also clears the chart's own selection: otherwise it believes the reading is
+  // still up, and touching the same point again shows nothing.
+  let pinned = null;
+  function hideTip() {
+    if (tipEl) tipEl.hidden = true;
+    const c = pinned;
+    pinned = null;
+    if (!c || !c.ctx) return; // (no ctx: destroyed)
+    c.setActiveElements([]);
+    c.tooltip.setActiveElements([], { x: 0, y: 0 });
+    c.draw();
+  }
+  // Narrow screens: a chart's reading goes to the edge of the screen the chart is not on. Drawn on the canvas,
+  // as on wide screens, it would cover the chart.
+  function pinTip({ chart, tooltip: t }) {
+    if (!t || !t.opacity) {
+      if (pinned === chart || !pinned) { pinned = null; if (tipEl) tipEl.hidden = true; }
+      return;
+    }
+    const rows = (t.dataPoints || []).map((pt, i) => {
+      const line = String(((t.body[i] || {}).lines || [])[0] || '').trim(), k = line.indexOf('  '), d = pt.dataset, c = d.type === 'line' || chart.config.type === 'line' ? d.borderColor : d.backgroundColor;
+      return h('span', { class: 'tr' }, h('span', { class: 'swatch', color: Array.isArray(c) ? c[pt.dataIndex] : c }), h('span', { class: 'tn' }, k > 0 ? line.slice(k + 2) : ''), h('b', null, k > 0 ? line.slice(0, k) : line));
+    });
+    showTip([h('b', { class: 'th' }, (t.title || []).join(' ')), h('span', { class: 'trs' }, rows), t.footer && t.footer.length ? h('span', { class: 'tf' }, t.footer.join(' ')) : null].filter(Boolean), 0, 0);
+    const r = chart.canvas.getBoundingClientRect();
+    tip().classList.toggle('at-top', r.top + r.height / 2 > (root.innerHeight || 800) / 2);
+    pinned = chart;
+  }
 
   // ===== SVG mini charts (sparklines, small multiples, evidence) =====
   // o: { n, series:[{ values, color, from? (index where the period starts; earlier drawn in --neutral), fill? }],
@@ -778,6 +831,8 @@
     if (o.stacked) {
       let base = new Array(n).fill(0);
       for (const s of o.series) {
+        // A series with next to nothing here would only paint its colour over the edge of the one below.
+        if (!s.values.some((v) => isNum(v) && v > 0.004 * hi)) continue;
         const top = base.map((b, i) => b + (isNum(s.values[i]) ? s.values[i] : 0));
         const pts = top.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(2)}`).concat(base.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(2)}`).reverse());
         svg.append(svgEl('polygon', { points: pts.join(' '), fill: s.color, 'fill-opacity': 0.18 }));
@@ -907,7 +962,12 @@
     const f = factories.get(canvas);
     if (!f || canvas._chart || !canvas.isConnected) return;
     try {
-      canvas._chart = new root.Chart(canvas, f());
+      const cfg = f();
+      if (narrow()) {
+        const pl = (cfg.options.plugins = cfg.options.plugins || {});
+        pl.tooltip = { ...pl.tooltip, enabled: false, external: pinTip };
+      }
+      canvas._chart = new root.Chart(canvas, cfg);
     } catch (e) {
       console.error('chart failed', e);
       const fig = canvas.closest('figure');
@@ -928,7 +988,7 @@
       }
     }
   }
-  function setupCharts() {
+  function chartDefaults() {
     if (!hasChart()) return;
     const C = root.Chart;
     C.defaults.font.family = getComputedStyle(document.body).fontFamily;
@@ -940,6 +1000,10 @@
     C.defaults.maintainAspectRatio = false;
     C.defaults.plugins.legend.display = false;
     Object.assign(C.defaults.plugins.tooltip, { backgroundColor: TOK['surface-2'], borderColor: TOK.axis, borderWidth: 1, titleColor: TOK.ink, bodyColor: TOK.ink, footerColor: TOK['ink-muted'], padding: 8, usePointStyle: true, boxWidth: 10, boxHeight: 10, boxPadding: 4 });
+  }
+  function setupCharts() {
+    if (!hasChart()) return;
+    chartDefaults();
     if ('IntersectionObserver' in root) {
       io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) {
@@ -1005,7 +1069,7 @@
         for (let j = m.data.length - 1; j >= 0; j--) if (isNum(ds.data[j])) {
           const top = m.data[j].y;
           const base = stacked ? (below === null ? chart.scales.y.getPixelForValue(0) : below) : top;
-          items.push({ y: stacked ? (top + base) / 2 : top, label: o.fmt ? `${ds.label} ${o.fmt(ds.data[j])}` : ds.label, color: ds.borderColor });
+          items.push({ y: stacked ? (top + base) / 2 : top, label: o.short ? (ds.label.length > 8 ? ds.label.slice(0, 7) + '…' : ds.label) : o.fmt ? `${ds.label} ${o.fmt(ds.data[j])}` : ds.label, color: ds.borderColor });
           if (stacked) below = top;
           break;
         }
@@ -1042,17 +1106,17 @@
       plugins: [bandPlugin, endLabels],
       options: {
         interaction: { mode: 'index', intersect: false },
-        layout: { padding: { right: endLabel && !narrow() ? endLabel.pad || (endLabel.fmt ? 116 : 56) : 4, top: 4 } },
+        layout: { padding: { right: endLabel && narrow() ? (endLabel.short ? 72 : 4) : endLabel ? endLabel.pad || (endLabel.fmt ? 116 : 56) : 4, top: 4 } },
         scales: {
           x: { type: 'category', grid: { display: false }, border: { color: TOK.axis }, ticks: { autoSkip: !plan, maxRotation: 0, maxTicksLimit: plan ? undefined : max, color: TOK['ink-muted'], callback(v, i) {
             if (plan && !plan.has(i)) return null;
             return fmtTick(this.getLabelForValue(v), spanDays);
           } } },
-          y: { stacked: !!stacked, grid: { color: (c) => (c.tick && c.tick.value === 0 ? TOK.axis : TOK.hair), drawTicks: false }, border: { display: false }, ticks: { color: TOK['ink-muted'], maxTicksLimit: 5, padding: 6, callback: (v) => yFmt(v) }, ...(yExtra || {}) },
+          y: { stacked: !!stacked, grid: { color: (c) => (c.tick && c.tick.value === 0 ? TOK.axis : TOK.hair), drawTicks: false }, border: { display: false }, ticks: { color: TOK['ink-muted'], maxTicksLimit: 5, padding: 6, callback: (v) => String(yFmt(v)).replace(/\.0+(?=[A-Z%]|$)/, '') }, ...(yExtra || {}) },
         },
         plugins: {
           band: { bands: band || [] },
-          endLabels: { enabled: !!endLabel && !narrow(), fmt: endLabel && endLabel.fmt, spread: !!(endLabel && endLabel.spread) },
+          endLabels: { enabled: !!endLabel && (!narrow() || !!endLabel.short), short: narrow(), fmt: endLabel && endLabel.fmt, spread: !!(endLabel && endLabel.spread) },
           tooltip: { itemSort: (a, b) => b.datasetIndex - a.datasetIndex, callbacks: {
             title: (it) => (it && it[0] ? (String(it[0].label).length > 10 ? `${fmtDate(String(it[0].label))} ${String(it[0].label).slice(11, 16)} UTC` : fmtDate(String(it[0].label))) : ''),
             label: (c) => ` ${isNum(c.parsed.y) ? fmt(c.parsed.y) : '—'}  ${c.dataset.label}`,
@@ -1155,7 +1219,7 @@
     const now = Date.now();
     if (!p) {
       if (state.error) return { dot: 'crit', text: 'Data unavailable' }; // the error panel carries the line and Retry
-      return { dot: null, text: 'Loading…', extra: state.loading && now - state.loadStart >= 3000 ? 'Building a fresh snapshot; this can take up to 15 seconds.' : null };
+      return { dot: null, text: 'Loading…', extra: state.loading && now - state.loadStart >= 3000 ? 'Building a fresh snapshot; this can take up to 30 seconds.' : null };
     }
     const today = new Date(now).toISOString().slice(0, 10);
     const gen = String(p.generatedAt || '');
@@ -1169,17 +1233,32 @@
     }
     const prices = discovered().filter((d) => d.status === 'active' && d.data && d.data.current && d.data.current.priceAsOf).map((d) => d.data.current.priceAsOf).sort().pop();
     const supplyTo = (p.totals.usd.supplyAsOf || p.dataAsOf || '').slice(0, 10);
-    let text = `Supply as of ${md(supplyTo)}${prices ? ` · prices ${fmtHM(prices)} UTC` : ''}`;
-    const now2 = sourcesNow();
-    const down = now2.filter((x) => x.status === 'error').length;
-    const late = now2.filter((x) => x.status === 'stale').length;
-    // A figure the build could not produce (a null section, an asset without a USD value) is missing even
-    // when its sources only answered in part (payload.status reasons of kind "section").
-    const missing = ((p.status && Array.isArray(p.status.reasons) && p.status.reasons) || []).filter((r) => r && r.kind === 'section').length;
-    if (down) text += ` · ${down} source${down === 1 ? '' : 's'} down`;
-    if (late) text += ` · ${late} source${late === 1 ? '' : 's'} late`;
-    if (missing) text += ` · ${missing} figure${missing === 1 ? '' : 's'} missing`;
-    return { dot: down || late || missing ? 'warn' : 'good', text };
+    const g = gapsModel(), day = `Supply as of ${md(supplyTo)}`;
+    if (g.missing.length) return { dot: 'warn', text: `${day} · some figures missing`, extra: g.text };
+    if (g.late.length) return { dot: 'warn', text: `${day} · some figures late`, extra: g.text };
+    return { dot: 'good', text: `${day}${prices ? ` · prices ${fmtHM(prices)} UTC` : ''}` };
+  }
+  // What a source feeds, in the page's words.
+  const FEEDS = { supply: 'supply', market: 'market totals', price: 'some prices and peg history', defi: 'DeFi pools', economics: 'issuer income', usage: 'addresses in use', onchain: 'holder counts', discovery: 'newly issued coins' };
+  const SECTION_WORDS = { insights: 'unusual-change checks', attribution: 'what moved', economics: 'issuer income', peers: 'peer coins', briefing: 'the summary' };
+  // What is not on the page right now and why, in one or two sentences: the figures, who did not answer, and
+  // when it is tried again. (The per-source detail is in "About the Paxos data".)
+  function gapsModel() {
+    const p = P(), m = market() && market().data();
+    const mine = sourcesNow(), theirs = ((m && m.sources) || []).map((s) => ({ s, status: s.status, ageNow: s.ageHours })), all = [...mine, ...theirs];
+    const off = (xs) => xs.some((x) => x.status === 'error' || x.status === 'stale');
+    const uniq = (xs) => [...new Set(xs.filter(Boolean))];
+    const bad = all.filter((x) => x.status === 'error'), old = all.filter((x) => x.status === 'stale');
+    const coins = ((p.totals.allUsd && p.totals.allUsd.missing) || []).map((k) => `${k}'s dollar value`);
+    const sections = ((p.status && Array.isArray(p.status.reasons) && p.status.reasons) || []).filter((r) => r && r.kind === 'section' && r.id !== 'totals.allUsd').map((r) => SECTION_WORDS[r.id] || 'one section');
+    const missing = uniq([...coins, ...sections, ...bad.map((x) => FEEDS[x.s.kind] || x.s.label)]), late = uniq(old.map((x) => FEEDS[x.s.kind] || x.s.label));
+    const names = (xs) => joinAnd(uniq(xs.map((x) => x.s.label))), out = [];
+    if (missing.length) {
+      const wait = Math.max(1, Math.round(((p.cache && p.cache.sMaxAge) || 300) / 60));
+      out.push(`Missing${off(theirs) ? '' : ' from the Paxos section'}: ${joinAnd(missing)}.`, bad.length ? `${names(bad)} did not answer at ${fmtHM(p.generatedAt)} UTC.` : '', `Next try within ${wait} minutes.${m && !off(theirs) ? ' The market figures are complete.' : ''}`);
+    }
+    if (late.length) out.push(`Out of date: ${joinAnd(late)} (${names(old)}).`);
+    return { missing, late, text: out.filter(Boolean).join(' ') };
   }
   function renderChip() {
     const m = chipModel();
@@ -1395,9 +1474,9 @@
     const title = same ? `${fmtPortion(w.share / w.net)} of ${lead.key}'s ${w.net < 0 ? 'decline is lost' : 'growth is won'} share` : `${lead.key} ${w.share < 0 ? 'lost' : 'won'} share as the market ${w.market < 0 ? 'fell' : 'grew'}`;
     put(el, figure({
       key: 'why', late: ['supply', 'market'], title,
-      sub: `Change over ${periodWords()}: with the market (${fmtPct(w.marketPct)}), and from share`,
+      sub: `${periodWords()}; the market moved ${fmtPct(w.marketPct)}`,
       body: () => h('div', { class: 'bars', 'data-graphic': 'bars' }, rows.map(({ key, color, w: x }) => h('div', { class: 'brow why', 'data-tip': `${key}: share ${fmtShare(x.s0)} → ${fmtShare(x.s1)}` },
-        h('span', { class: 'bl' }, swatch(color), h('span', null, key)), bar(x), h('span', { class: 'bv' }, s(x.net)), h('span', { class: 'wt' }, sr('with the market, from share: '), `${s(x.market)} · ${s(x.share)}`)))),
+        h('span', { class: 'bl' }, swatch(color), h('span', null, key)), bar(x), h('span', { class: 'bv' }, s(x.net)), h('span', { class: 'wt' }, nw(`market ${s(x.market)}`), ' · ', nw(`share ${s(x.share)}`))))),
       legend: [{ label: 'Market', color: TOK.neutral }, { label: 'Share won', color: TOK['div-pos'] }, { label: 'Share lost', color: TOK['div-neg'] }],
       table: () => table({ head: ['Coin', 'Change', 'With the market', 'Share won or lost', 'Share then', 'Share now'], rows: rows.map(({ key, w: x }) => ({ cells: [key, s(x.net), s(x.market), s(x.share), fmtShare(x.s0), fmtShare(x.s1)] })) }),
     }));
@@ -3141,7 +3220,7 @@
     state, TOK, h, put, swatch, sr, nw, mini, hoverGroup, figure, table, lineConfig, lineDs, alpha, showTip, hideTip, destroyCharts, narrow, setState, scrollToEl, render,
     rangeById, spanOf, fmtUsd, fmtPct, fmtShare, fmtPortion, fmtPP, fmtMD, fmtDate, fmtMonthYear, fmtCount, pegWords, plural, joinAnd,
     issuerColor: (llamaId) => { const d = P() ? discovered().find((x) => String(x.llamaId) === String(llamaId)) : null; return d && d.status === 'active' ? colorOf(d.key) : null; },
-    colorSig: () => (P() ? P().generatedAt : ''),
+    colorSig: () => `${P() ? P().generatedAt : ''}|${paint}`,
     onMarket() {
       syncUrl();
       render();
@@ -3198,7 +3277,7 @@
       if (e.pointerType !== 'touch') return;
       const t = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
       if (t) tipOn(e);
-      else hideTip();
+      else if (!(e.target && e.target.tagName === 'CANVAS' && e.target._chart)) hideTip(); // (a chart handles its own touches)
     });
     root.addEventListener('scroll', hideTip, { passive: true });
     $('f-asset').addEventListener('scroll', () => fadeEnd($('f-asset')), { passive: true });
@@ -3419,6 +3498,6 @@
   helpers.load = load;
   helpers.renderHeader = renderChrome;
   helpers.flushCharts = () => document.querySelectorAll('canvas').forEach(createChart);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => whenStyled(boot));
+  else whenStyled(boot);
 })(typeof window !== 'undefined' ? window : globalThis);

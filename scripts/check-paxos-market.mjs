@@ -207,8 +207,67 @@ let renders = 0;
   const b = await open({ paxos: null });
   ok(/\$/.test($(b, 'market').textContent) && !$(b, 'explore').hidden && b.doc.querySelector('.error-panel') && $(b, 'overview').hidden, 'Paxos down: the market half still renders');
   for (const search of ['?by=nope&view=nope&pick=%3Cscript%3E', '?by=fx&view=share&range=all&ex=1&pick=EUR', '?asset=PYUSD&range=30d&lens=market']) clean(await open({ search }), search);
-  clean(await open({ width: 375 }), 'phone width');
+  const young = JSON.parse(JSON.stringify(P));
+  for (const c of young.currencies) for (const k of ['daily', 'weekly']) if (c[k]) c[k].values = c[k].values.map((v, i, a) => (i < a.length / 2 ? 0 : v));
+  const ng = await open({ market: young, search: '?by=fx&view=growth&range=all' });
+  clean(ng, 'growth without a starting point');
+  ok(ng.doc.querySelector('[data-nogrowth]') && !ng.doc.querySelector('#explore canvas'), 'growth from nothing says so instead of drawing an empty chart');
+  // Phone: a chart's reading is pinned to the edge of the screen, never drawn over the chart.
+  const ph = await open({ width: 375 });
+  clean(ph, 'phone width');
+  const cv = ph.doc.querySelector('#explore canvas'), tt = cv._chart.config.options.plugins.tooltip;
+  ok(tt.enabled === false && typeof tt.external === 'function', 'phone: no tooltip on the canvas');
+  const fake = { canvas: cv, config: { type: 'bar' } };
+  tt.external({ chart: fake, tooltip: { opacity: 1, title: ['Week to Oct 1'], body: [{ lines: [' +$1.2B  AAA'] }], dataPoints: [{ dataIndex: 0, dataset: { backgroundColor: '#112233' } }] } });
+  const tipEl = ph.doc.querySelector('.tip');
+  ok(!tipEl.hidden && /AAA/.test(tipEl.textContent) && /\+\$1\.2B/.test(tipEl.textContent), `phone: the reading is in the page (${tipEl.textContent})`);
+  tt.external({ chart: { canvas: cv }, tooltip: { opacity: 0 } });
+  ok(!tipEl.hidden, 'another chart going quiet does not hide it');
+  tt.external({ chart: fake, tooltip: { opacity: 0 } });
+  ok(tipEl.hidden, 'and goes away with the touch');
+  ok(/tagName === 'CANVAS' && e\.target\._chart\)\) hideTip\(\)/.test(APP), 'touching a chart is not a tap elsewhere (which dismisses the reading)');
+  // Safari runs deferred scripts before the stylesheets are in: nothing may be painted until they are.
+  {
+    const late = {}, pre = `document.querySelectorAll('link[rel="stylesheet"]').forEach((l) => { l.sheet = null; });\n`;
+    const pg2 = await createPage({ html: HTML, app: pre + PAGE + '\n' + APP, css: late, nowMs: Date.parse(BASE.generatedAt) + 60e3, fetch: async (u) => new Response(JSON.stringify(String(u) === '/api/stablecoins' ? P : BASE)) });
+    ok(!pg2.doc.querySelector('canvas') && !pg2.doc.querySelector('[data-market-hero]'), 'without stylesheets nothing is drawn yet');
+    Object.assign(late, css);
+    for (const l of pg2.doc.querySelectorAll('link[rel="stylesheet"]')) l.sheet = {};
+    for (const l of pg2.doc.querySelectorAll('link[rel="stylesheet"]')) l.dispatchEvent({ type: 'load', target: l });
+    await pg2.settle();
+    await pg2.settle();
+    const tt2 = pg2.win.Chart.defaults.plugins.tooltip, cols = pg2.doc.querySelectorAll('canvas').filter((c) => c._chart).flatMap((c) => c._chart.config.data.datasets.map((d) => String(d.backgroundColor)));
+    ok(tt2.backgroundColor === css['--surface-2'] && cols.length && !cols.includes('#888888'), `once they are in, charts use their colours (${tt2.backgroundColor}, ${cols.slice(0, 3)})`);
+  }
   clean(await open({ market: PART }), 'partial market payload');
+}
+
+// ---------- 3b. a second pass before an incomplete snapshot ----------
+{
+  let second = false;
+  const base = createFixtureFetch(fixture);
+  const outage = async (u, i) => (!second && /\/\/(coins|yields)\.llama\.fi/.test(String(u)) ? new Response('busy', { status: 503 }) : base(u, i));
+  outage.noThrottle = true;
+  const opts = { fetch: outage, now: NOW, clock: () => NOW * 1000 + 5000, memoize: false, retryPauseMs: 0 };
+  const healed = await buildPaxosHealth({ ...opts, cache: createCache(), log: (m) => { if (/second pass/.test(m)) second = true; } });
+  ok(second && healed.payload.status.level === 'ok' && !healed.payload.totals.allUsd.missing.length, `prices and pools down for the first pass only: a complete payload (${healed.payload.status.level}, ${JSON.stringify(healed.payload.status.reasons)})`);
+  second = false;
+  let passes = 0;
+  const still = await buildPaxosHealth({ ...opts, cache: createCache(), log: (m) => { if (/second pass/.test(m)) passes++; } });
+  ok(passes === 1 && still.payload.status.level === 'degraded' && still.payload.totals.usd.current > 0, 'down for both: one retry, then an honest degraded payload');
+  // A rate-limited source next to a fixable one: the second pass must not turn its error into "not used".
+  second = false;
+  const limited = async (u, i) => (/api\.coingecko\.com/.test(String(u)) ? new Response('{}', { status: 429 }) : outage(u, i));
+  limited.noThrottle = true;
+  const lim = await buildPaxosHealth({ ...opts, fetch: limited, cache: createCache(), log: (m) => { if (/second pass/.test(m)) second = true; } });
+  const st = Object.fromEntries(lim.payload.sources.map((x) => [x.id, x.status]));
+  ok(second && st.coingecko === 'error' && st['llama-coins'] !== 'error' && lim.payload.status.level === 'degraded', `a rate limit stays an error after the second pass (${JSON.stringify(st)})`);
+  let n = 0;
+  const flaky = makeFetch((u) => /stablecoin=1$/.test(u) && n++ < 1);
+  R.feeLabelNames = () => ['Issued One'];
+  const { payload: q } = await MK.marketPayload({ fetch: flaky, cache: createCache(), now: NOW, clock: () => NOW * 1000 + 5000, memoize: false, retryPauseMs: 0 });
+  R.feeLabelNames = labelNames;
+  ok(q.status.level === 'ok' && q.coins.find((c) => c.symbol === 'AAA').daily && q.sources.every((x) => !x.failed), `a coin history that failed once is there after the second pass (${q.sources.map((x) => x.failed)})`);
 }
 
 // ---------- 4. static ----------

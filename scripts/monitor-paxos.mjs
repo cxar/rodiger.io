@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Synthetic monitor and CDN warmer for /api/paxos (FINAL-SPEC H8; .github/workflows/paxos-monitor.yml runs
+// Synthetic monitor and CDN warmer for /api/paxos and /api/stablecoins (FINAL-SPEC H8; .github/workflows/paxos-monitor.yml runs
 // it after each production deployment, once a day and on demand). No dependencies, no secrets.
 //   node scripts/monitor-paxos.mjs [baseUrl]          (default https://www.rodiger.io)
 // Env:
@@ -143,6 +143,24 @@ if (!failures.length) {
     ['build', st ? `${(Number(st[1]) / 1000).toFixed(1)} s` : 'n/a'],
     ['payload', `${Math.round(bytes / 1024)} KB, ${r.headers['content-encoding'] || 'identity'}; fetched in ${r.ms} ms`],
   );
+}
+// The market half of the page (/api/stablecoins): its own feed, so its own look. A core source in error, a
+// stale copy or an unreadable body fails; anything else missing warns.
+{
+  const url = `${BASE}/api/stablecoins`;
+  let r = await get(url), p = r.error ? null : parse(r);
+  if (p && r.status === 200 && ageOf(p) > budgetOf(p)) { await sleep(RETRY_MS); const r2 = await get(url), p2 = r2.error ? null : parse(r2); if (r2.status === 200 && p2) { r = r2; p = p2; } }
+  if (r.error || r.status !== 200) fail(`GET ${url}: ${r.error || `HTTP ${r.status}`}`);
+  else if (!p || p.schemaVersion !== 1 || !p.usd || !(p.usd.supplyUsd > 0) || !Array.isArray(p.coins) || !p.coins.length) fail(`GET ${url}: not a market payload`);
+  else {
+    if (!(ageOf(p) <= budgetOf(p))) fail(`market payload is ${Math.round(ageOf(p) / 60)} min old: revalidation keeps failing`);
+    const day = (Date.now() - Date.parse(`${p.asOf}T00:00:00Z`)) / 864e5;
+    if (!(day < 3)) fail(`market supply is as of ${p.asOf}`);
+    for (const s of p.sources || []) if (s.status === 'error' || s.status === 'stale') (s.kind === 'supply' || s.kind === 'market' ? fail : warn)(`market source ${s.label} is ${s.status}${s.message ? `: ${s.message}` : ''}`);
+    const undrawn = p.coins.filter((c) => !c.daily).map((c) => c.label);
+    if (undrawn.length) warn(`market coins without a history: ${undrawn.join(', ')}`);
+    rows.push(['market', `${(p.status && p.status.level) || 'n/a'}; $${(p.usd.supplyUsd / 1e9).toFixed(1)}B as of ${p.asOf}; ${p.coins.length} coins, ${p.chains.length} chains; ${Math.round(ageOf(p) / 60)} min old`]);
+  }
 }
 if (STATE_FILE) {
   try {

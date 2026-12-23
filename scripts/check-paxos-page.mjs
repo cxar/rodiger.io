@@ -438,7 +438,7 @@ await section('freshness and states (§3.1, §3.3, §3.13)', async () => {
   const sl = await open({ fetch: slow.f, noLoad: true });
   sl.advance(3100);
   await sl.settle();
-  ok(chipText(sl) === 'Loading…' && /Building a fresh snapshot; this can take up to 15 seconds\./.test(($(sl, 'chip-extra') || { textContent: '' }).textContent), 'a load over 3 s explains the wait');
+  ok(chipText(sl) === 'Loading…' && /Building a fresh snapshot; this can take up to 30 seconds\./.test(($(sl, 'chip-extra') || { textContent: '' }).textContent), 'a load over 3 s explains the wait');
   ok(/Loading the latest snapshot…/.test(verdictText(sl)), 'the verdict says it is loading');
   slow.resolve(new Response(JSON.stringify(BASE), { status: 200 }));
   await sl.load();
@@ -446,12 +446,14 @@ await section('freshness and states (§3.1, §3.3, §3.13)', async () => {
   const quiet = reapply((() => { const p = clone(BASE); p.insights.feed = []; return p; })());
   const supplySrc = quiet.sources.find((s) => s.kind === 'supply');
   const late = await open({ payload: quiet, nowMs: GEN_MS + ((supplySrc.staleAfterHours || 2) - (supplySrc.ageHours || 0) + 1) * 3600e3 });
-  ok(/· \d+ sources? late$/.test(chipText(late)) || /^Snapshot /.test(chipText(late)), `a late source shows in the chip (${chipText(late)})`);
+  ok((/· some figures late$/.test(chipText(late)) && /^Out of date: /.test(textOf($(late, 'chip-extra')))) || /^Snapshot /.test(chipText(late)), `a late source shows in the chip (${chipText(late)})`);
   ok(/^Nothing (unusual|major) in available data · supply data .+ old$/.test(verdictText(late)) && !/^Nothing unusual ·/.test(verdictText(late)), `a late supply source overrides the clear verdict (${verdictText(late)})`);
   const down1 = clone(BASE);
   down1.sources.find((s) => s.kind === 'price').status = 'error';
   const dn = await open({ payload: down1 });
-  ok(/ · 1 source down$/.test(chipText(dn)), `a source in error: "· 1 source down" (${chipText(dn)})`);
+  // In plain words: what is missing, who did not answer, when it is tried again. Never a count of "sources".
+  const dx = textOf($(dn, 'chip-extra'));
+  ok(/ · some figures missing$/.test(chipText(dn)) && /^Missing( from the Paxos section)?: .+\. .+ did not answer at \d\d:\d\d UTC\. Next try within \d+ minutes?\./.test(dx) && !/sources?\b/i.test(chipText(dn) + dx), `a source in error is explained (${chipText(dn)} | ${dx})`);
   // insights.errors: the verdict never says "Nothing unusual".
   const part = reapply((() => { const p = clone(BASE); p.insights.feed = []; p.insights.errors = [{ detector: 'chain.move', error: 'boom' }]; return p; })());
   const pp = await open({ payload: part });
@@ -616,7 +618,7 @@ await section('review: one peg story, scope, degraded data, controls', async () 
     const pg = await open({ payload: p });
     const card = pg.doc.querySelector(`[data-card="${gold.key}"]`);
     ok(card && /No supply figure in this snapshot/.test(textOf(card)) && !/—/.test(textOf(card)), `${gold.key} card: "No supply figure in this snapshot" (${card && textOf(card)})`);
-    ok(new RegExp(`with gold and legacy \\(${gold.key} missing\\)`).test(textOf($(pg, 'hero'))) && / · 1 figure missing$/.test(chipText(pg)), `hero names the missing coin; chip "${chipText(pg)}"`);
+    ok(new RegExp(`with gold and legacy \\(${gold.key} missing\\)`).test(textOf($(pg, 'hero'))) && / · some figures missing$/.test(chipText(pg)) && textOf($(pg, 'chip-extra')).includes(`${gold.key}'s dollar value`), `hero names the missing coin; chip "${chipText(pg)}"`);
     await setScope(pg, { lens: 'usage' });
     const u = $(pg, 'panel');
     ok(!u.querySelectorAll('.uh').some((x) => textOf(x) === 'Traded daily') && /Trading volume not in this snapshot\./.test(textOf(u)), 'no trading volume: the column is dropped and a note says so');

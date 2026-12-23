@@ -421,6 +421,17 @@ names a coin, lens or finding opens at the Paxos section.
 
 ## Caching and failure behaviour
 
+**Second pass.** When a source does not answer, or its requests run out of build time, the build pauses 0.8 s and
+collects once more before publishing (`collect()` in index.js; the same in market.js). What did answer comes from
+the cache, so the second pass is spent on what is missing. Explorers and RPC nodes do not trigger it. A build can
+take about 30 s this way; the page waits up to 40 s.
+
+**What the page says.** The chip reads "some figures missing" or "some figures late", and the line under it names
+the figures, who did not answer and when it is tried again (`gapsModel()` in app.js). It never counts sources.
+
+**Colours.** Charts are painted from paxos.css tokens, and Safari runs deferred scripts before stylesheets are in.
+`whenStyled()` holds the page back until both sheets are, and repaints if one arrives later.
+
 - CDN: `Cache-Control: public, s-maxage=1800, stale-while-revalidate=86400, stale-if-error=86400` on
   success. If a core source (stablecoin supply or market totals) is in `error`, or an active asset has no
   USD value (the all-assets total is then incomplete), `s-maxage` drops to 300 s so the page recovers
@@ -537,6 +548,9 @@ model about 20 ms, engine about 340 ms (detectors about 210 ms, novelty about 12
   `vercel dev` also works.
 
 ## Monitoring
+
+The monitor reads both APIs. For `/api/stablecoins` it fails on an unreadable or old payload, supply more than three
+days behind or a core source in error, and warns on other gaps.
 
 `.github/workflows/paxos-monitor.yml` runs `node scripts/monitor-paxos.mjs https://www.rodiger.io` (no
 dependencies, no secrets) after every successful **Production** deployment (Vercel posts

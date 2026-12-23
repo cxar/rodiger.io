@@ -384,7 +384,9 @@ function checkChart(chart, problems, defaults) {
   const chartLegend = own !== undefined ? own !== false : dflt !== false;
   const box = chart.canvas && chart.canvas.closest ? chart.canvas.closest('figure') || chart.canvas.closest('[data-graphic]') : null;
   const named = sets.filter((d) => d && d.label);
-  if (named.length >= 2 && !chartLegend && !(box && box.querySelector('[data-legend], .legend'))) bad(`${named.length} series without a legend`);
+  // (or every series named at its own end: endLabels with `spread`, which never drops a colliding label)
+  const el = cfg.options && cfg.options.plugins && cfg.options.plugins.endLabels, direct = !!(el && el.enabled && el.spread);
+  if (named.length >= 2 && !chartLegend && !direct && !(box && box.querySelector('[data-legend], .legend'))) bad(`${named.length} series without a legend`);
   for (const ds of sets) {
     if (ds.yAxisID && yAxes.length && ds.yAxisID !== yAxes[0][0]) bad(`dataset "${ds.label}" on a second axis`);
     if (!Array.isArray(ds.data)) { bad(`dataset "${ds.label}" data is not an array`); continue; }

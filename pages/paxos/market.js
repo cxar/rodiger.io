@@ -263,7 +263,7 @@
     const list = (sel ? [sel] : shown).map((x) => ({ label: x.label, color: x.color || U.TOK.neutral }));
     if (!sel) {
       rows.push(g.map((_, i) => { const v = Math.max(0, tot[i] - raw.reduce((s, q) => s + (q[i] || 0), 0)); return share ? (tot[i] > 0 ? (100 * v) / tot[i] : null) : v; }));
-      list.push({ label: 'All others', color: U.TOK.neutral });
+      list.push({ label: 'Others', color: U.TOK.neutral });
     }
     const fmt = share ? (v) => `${Number(v.toFixed(v < 1 ? 2 : 1))}%` : (v) => usd(v);
     const span = (g[g.length - 1] - g[0]) / DAY;
@@ -273,12 +273,12 @@
       title: sel ? `${sel.label}: ${share ? `share of ${what}` : 'supply'}` : share ? `Share of ${what}, by ${nm}` : `${cap(what)}: ${usd(tot[tot.length - 1])}, by ${nm}`,
       sub: `${spanWords()}${isNum(r.days) && r.days < spanDays() ? ` · last ${r.label} shaded` : ''}`,
       config: () => {
-        const c = U.lineConfig({ labels, datasets, yFmt: fmt, spanDays: span, stacked: !sel, endLabel: sel ? false : { fmt, spread: true, pad: 142 }, yExtra: share && !sel ? { min: 0, max: 100 } : { beginAtZero: true }, band: bandOf(g, r) });
+        const c = U.lineConfig({ labels, datasets, yFmt: fmt, spanDays: span, stacked: !sel, endLabel: sel ? false : { fmt, spread: true, short: true, pad: 142 }, yExtra: share && !sel ? { min: 0, max: 100 } : { beginAtZero: true }, band: bandOf(g, r) });
         if (share) delete c.options.plugins.tooltip.callbacks.footer;
         else c.options.scales.y.ticks.callback = (v) => axis(v);
         return c;
       },
-      legend: list, table: () => seriesTable(labels, list, rows, fmt, !sel && !share),
+      table: () => seriesTable(labels, list, rows, fmt, !sel && !share),
     });
   }
   function seriesTable(labels, list, rows, fmt, total) {
@@ -292,25 +292,28 @@
     const want = sel && !shown.includes(sel) ? [sel, ...shown] : shown;
     // A series needs a level at the start; one that began at a few hundred thousand dollars has no rate worth drawing.
     const ok = want.filter((x) => (at(x, t0) || 0) >= 1e7), out = want.filter((x) => !ok.includes(x));
+    if (!ok.length) return U.h('figure', { class: 'viz' }, U.h('figcaption', null, `Growth in supply by ${nm} ${over()}`), U.h('p', { class: 'note-line', 'data-nogrowth': '' }, `No ${nm} had $10M of supply on ${U.fmtDate(labels[0])}, so there is nothing to measure growth from. Choose a shorter period.`));
     const rows = ok.map((x) => { const b = at(x, t0); return g.map((t) => { const v = at(x, t); return isNum(v) ? 100 * (v / b - 1) : null; }); });
     const list = ok.map((x) => ({ label: x.label, color: sel ? (x === sel ? x.color || U.TOK.ink : U.TOK.neutral) : x.color }));
     const mk = g.map((t) => at(m.usd, t)), mkRow = mk.map((v) => 100 * (v / mk[0] - 1));
-    if (U.state.by !== 'fx') { rows.push(mkRow); list.push({ label: 'Whole market', color: U.TOK.ink, dash: true }); }
-    const fmt = (v) => U.fmtPct(v, { signed: true });
+    if (U.state.by !== 'fx') { rows.push(mkRow); list.push({ label: 'Market', color: U.TOK.ink, dash: true }); }
+    const fmt = (v) => (v === 0 ? '0%' : U.fmtPct(v, { signed: true }));
     return U.figure({
       key, late: [], size: 'lg', title: `Growth in supply by ${nm} ${over()}`,
-      sub: [`Percent change from ${U.fmtDate(labels[0])}`, out.length ? `. Not drawn (under $10M then): ${out.map((x) => x.label).join(', ')}` : null],
-      config: () => U.lineConfig({ labels, yFmt: fmt, spanDays: (g[g.length - 1] - g[0]) / DAY, endLabel: { fmt, spread: true, pad: 142 },
+      sub: [`Percent change from ${U.fmtDate(labels[0])}${U.state.by === 'fx' ? '' : '; dashed: the whole market'}`, out.length ? `. Not drawn (under $10M then): ${out.map((x) => x.label).join(', ')}` : null],
+      config: () => U.lineConfig({ labels, yFmt: fmt, spanDays: (g[g.length - 1] - g[0]) / DAY, endLabel: { fmt, spread: true, short: true, pad: 142 },
         datasets: list.map((x, i) => U.lineDs(x.label, rows[i], x.color, { borderWidth: x.dash || (sel && list[i].label === sel.label) ? 2.5 : 1.75, borderDash: x.dash ? [5, 4] : undefined })) }),
-      legend: list, table: () => seriesTable(labels, list, rows, fmt, false),
+      table: () => seriesTable(labels, list, rows, fmt, false),
     });
   }
   function netFigure(ctx, { sel, shown, base, what, nm, key }) {
     const m = S.data, b = bucketsOf(m, spanDays()), kind = b.length ? b[0].kind : 'week';
     const diff = (f) => b.map((x) => { const a = f(x.from) || 0, z = f(x.to) || 0; return z - a; });
-    const list = (sel ? [sel] : shown).map((x) => ({ label: x.label, color: x.color || U.TOK.neutral, v: diff((t) => at(x, t)) }));
+    // The coins (chains, currencies) with the largest flows of the span are drawn: five on a phone.
+    const size = (x) => x.v.reduce((a, v) => a + Math.abs(v), 0), own = (sel ? [sel] : shown).map((x) => ({ label: x.label, color: x.color || U.TOK.neutral, v: diff((t) => at(x, t)) }));
+    const keep = new Set(own.slice().sort((a, b2) => size(b2) - size(a)).slice(0, U.narrow() ? 5 : SHOWN)), list = own.filter((x) => keep.has(x));
     const net = sel ? list[0].v : diff(base);
-    if (!sel) list.push({ label: 'All others', color: U.TOK.neutral, v: net.map((n, i) => n - list.reduce((s, x) => s + x.v[i], 0)) });
+    if (!sel) list.push({ label: 'Others', color: U.TOK.neutral, v: net.map((n, i) => n - list.reduce((s, x) => s + x.v[i], 0)) });
     // The running month or quarter says how far it goes.
     const open = (x) => x.kind !== 'week' && x.to === tOf(m.asOf) && new Date((x.to + DAY) * 1000).getUTCDate() !== 1;
     const name = (x) => `${bucketName(x)}${open(x) ? ` (to ${md(m.asOf)})` : ''}`;
@@ -319,11 +322,11 @@
     const fmt = (v) => usd(v, { signed: true }), down = net.filter((x) => x < 0).length;
     const up = b.length - down, title = `${sel ? sel.label : cap(what)}: supply ${down > up ? 'fell' : 'rose'} in ${Math.max(down, up)} of the last ${b.length} ${kind}s`;
     return U.figure({
-      key, late: [], size: 'lg', title, sub: `Net new supply per ${kind}${sel ? '' : `, by ${nm}; the line is the total`}`,
+      key, late: [], size: 'lg', title, sub: `Net new supply per ${kind}${sel ? '' : `, by ${nm}; the white dot is the total`}`,
       config: () => ({
         type: 'bar',
         data: { labels: b.map(tick), datasets: [
-          ...(sel ? [] : [{ type: 'line', label: 'Total', data: net, borderColor: U.TOK.ink, backgroundColor: U.TOK.ink, borderWidth: 2, pointRadius: b.length > 40 ? 0 : 2.5, pointStyle: 'line', stack: 'net', order: 0 }]),
+          ...(sel ? [] : [{ type: 'line', label: 'Total', data: net, showLine: false, borderColor: U.TOK.ink, backgroundColor: U.TOK.ink, pointBackgroundColor: '#ffffff', pointBorderColor: U.TOK.page, pointBorderWidth: 1.5, pointRadius: b.length > 20 ? 3.5 : 5, pointHoverRadius: 6, pointStyle: 'circle', stack: 'net', order: 0 }]),
           ...list.map((x) => ({ label: x.label, data: x.v, backgroundColor: sel ? x.v.map((v) => (v < 0 ? U.TOK['div-neg'] : U.TOK['div-pos'])) : U.alpha(x.color, 0.85), stack: 'bars', order: 1, maxBarThickness: 44, pointStyle: 'rect' })),
         ] },
         options: {
@@ -386,14 +389,14 @@
       return U.h('tr', { class: on ? 'on' : null }, U.h('th', { scope: 'row', class: 'l' }, U.h('button', { type: 'button', class: 'rowb', 'data-pick': on ? '' : x.key, 'data-row': x.key, 'aria-pressed': String(on), 'data-tip': x.name && x.name !== x.label ? x.name : null }, x.color ? U.swatch(x.color) : U.h('span', { class: 'swatch none' }), U.h('span', null, x.label), x.raw.issuer ? U.h('span', { class: 'badge' }, 'Paxos') : null)),
         U.h('td', { class: 'tspark' }, spark), U.h('td', null, usd(x.supplyUsd)),
         U.h('td', { class: 'd-' + tone(x.ch && x.ch.abs) }, x.ch ? usd(x.ch.abs, { signed: true }) : '—', stp ? U.h('span', { class: 'stepmark', 'data-tip': stepNote(stp), tabindex: '0', 'aria-label': stepNote(stp) }, '*') : null),
-        U.h('td', { class: 'd-' + tone(x.ch && x.ch.abs) }, pctNode(x.ch)), U.h('td', { class: 'opt' }, U.fmtShare(x.sh.s1)),
+        isNum(r.days) ? U.h('td', { class: 'd-' + tone(x.ch && x.ch.abs) }, pctNode(x.ch)) : null, U.h('td', { class: 'opt' }, U.fmtShare(x.sh.s1)),
         U.h('td', { class: 'opt' }, isNum(x.sh.pp) ? (Math.abs(x.sh.pp) < 0.005 ? '0.00' : `${x.sh.pp > 0 ? '+' : '−'}${Math.abs(x.sh.pp).toFixed(2)}`) : '—'),
         by === 'coins' ? U.h('td', { class: 'opt' + (isNum(off) && Math.abs(off) >= 0.005 ? ' s-warn' : ''), 'data-tip': isNum(off) ? U.pegWords(off) : null }, isNum(x.raw.price) ? `$${x.raw.price.toFixed(3)}` : '—') : null,
         last ? U.h('td', { class: 'opt l' }, tail(x)) : null);
     });
     const starred = shown.some((x) => stepIn(m, x, r, x.ch));
     return [U.h('div', { class: 'tw' }, U.h('table', { class: 'rank' }, U.h('caption', { class: 'sr-only' }, `${cap(ctx.what)}, by ${ctx.noun}, ${over()}`),
-      U.h('thead', null, U.h('tr', null, U.h('th', { scope: 'col', class: 'l' }, cap(ctx.noun)), U.h('th', { scope: 'col', class: 'tspark' }, spanWords()), th('supply', 'Supply'), th('abs', isNum(r.days) ? `Change ${r.label}` : 'Change, all time'), th('pct', '%'), U.h('th', { scope: 'col', class: 'opt' }, 'Share'), th('pp', 'Share, pp', 'opt', 'Change in share, percentage points'), by === 'coins' ? th('price', 'Price', 'opt', 'Sorted by distance from $1') : null, last ? U.h('th', { scope: 'col', class: 'opt l' }, last) : null)),
+      U.h('thead', null, U.h('tr', null, U.h('th', { scope: 'col', class: 'l' }, cap(ctx.noun)), U.h('th', { scope: 'col', class: 'tspark' }, U.narrow() ? 'Trend' : spanWords()), th('supply', 'Supply'), th('abs', U.narrow() ? 'Change' : isNum(r.days) ? `Change ${r.label}` : 'Change, all time'), isNum(r.days) ? th('pct', '%') : null, U.h('th', { scope: 'col', class: 'opt' }, 'Share'), th('pp', 'Share, pp', 'opt', 'Change in share, percentage points'), by === 'coins' ? th('price', 'Price', 'opt', 'Sorted by distance from $1') : null, last ? U.h('th', { scope: 'col', class: 'opt l' }, last) : null)),
       U.h('tbody', null, body))),
     U.h('div', { class: 'rank-foot' }, rows.length > ROWS ? U.h('button', { type: 'button', class: 'linkbtn', 'data-allrows': '', 'aria-expanded': String(S.all) }, S.all ? `Show the first ${ROWS}` : `Show all ${rows.length}`) : null, starred ? U.h('span', { class: 'note-line' }, '* mostly one day’s move') : null)];
   }
