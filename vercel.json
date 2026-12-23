@@ -21,6 +21,10 @@
     { "source": "/", "has": [{ "type": "host", "value": "paxos.rodiger.io" }], "destination": "/paxos", "permanent": false },
     { "source": "/usdg", "destination": "/paxos", "permanent": true }
   ],
+  "rewrites": [
+    { "source": "/family", "destination": "https://rodiger-family.vercel.app/family" },
+    { "source": "/family/:path*", "destination": "https://rodiger-family.vercel.app/family/:path*" }
+  ],
   "headers": [
     {
       "source": "/paxos",
