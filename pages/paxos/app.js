@@ -13,7 +13,10 @@
     { id: '1y', label: '1y', days: 365, win: 'd365', frame: 'd365', text: '1 year', words: '12 months' },
     { id: 'all', label: 'All', days: null, win: 'all', frame: 'd365', text: 'full history', words: 'the full history' },
   ];
-  const DEFAULT_RANGE = '7d';
+  const DEFAULT_RANGE = '90d';
+  // The market explorer's state (pages/paxos/market.js), kept in the same URL.
+  const MARKET_BY = ['coins', 'chains', 'fx'];
+  const MARKET_VIEW = ['net', 'supply', 'share', 'growth'];
   const LENSES = [
     { id: 'supply', label: 'Supply' },
     { id: 'chains', label: 'Chains' },
@@ -312,7 +315,7 @@
   const plural = (n, w, ws) => `${fmtCount(n)} ${n === 1 ? w : ws || w + 's'}`;
   const joinAnd = (xs) => (xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
 
-  // ----- URL state: ?asset=&range=&lens=&legacy=1&focus=  #f=<insight id>; defaults omitted -----
+  // ----- URL state: ?asset=&range=&lens=&legacy=1&focus=&by=&view=&ex=1&pick=  #f=<insight id>; defaults omitted -----
   function parseQuery(search, hash) {
     const q = new URLSearchParams(search || '');
     const asset = (q.get('asset') || 'all').slice(0, 64) || 'all';
@@ -326,7 +329,8 @@
     } catch {
       fid = null;
     }
-    return { asset, range: rangeById(q.get('range')).id, lens, legacy: q.get('legacy') === '1', focus, fid };
+    const one = (k, xs) => (xs.includes(q.get(k)) ? q.get(k) : xs[0]);
+    return { asset, range: rangeById(q.get('range')).id, lens, legacy: q.get('legacy') === '1', focus, fid, by: one('by', MARKET_BY), view: one('view', MARKET_VIEW), ex: q.get('ex') === '1', pick: (q.get('pick') || '').slice(0, 64) || null };
   }
   function canonicalAsset(asset, keys) {
     if (!asset || asset.toLowerCase() === 'all') return 'all';
@@ -340,6 +344,10 @@
     if (s.lens && s.lens !== 'supply') q.set('lens', s.lens);
     if (s.legacy) q.set('legacy', '1');
     if (s.focus) q.set('focus', s.focus);
+    if (s.by && s.by !== MARKET_BY[0]) q.set('by', s.by);
+    if (s.view && s.view !== MARKET_VIEW[0]) q.set('view', s.view);
+    if (s.ex) q.set('ex', '1');
+    if (s.pick) q.set('pick', s.pick);
     const str = q.toString();
     return str ? '?' + str : '';
   }
@@ -421,6 +429,13 @@
     if (!n) return null;
     return { avg: (sSig < 0 ? -1 : 1) * (sAbs / n), absAvg: sAbs / n, wide, n };
   }
+  // Why a supply moved: the part it would have moved at a constant share of the market, and the rest (share
+  // won or lost). Exact: market + share = the change.
+  function whyModel(prev, curr, m0, m1) {
+    if (![prev, curr, m0, m1].every(isNum) || !(prev > 0) || !(m0 > 0) || !(m1 > 0)) return null;
+    const market = prev * (m1 / m0 - 1);
+    return { net: curr - prev, market, share: curr - prev - market, s0: prev / m0, s1: curr / m1, marketPct: (m1 / m0 - 1) * 100 };
+  }
   // Point change of a share series over (from, end]: last minus value at the period start, x100.
   function shareChange(c, from, end) {
     const last = end ? compactAt(c, end) : compactLast(c) && compactLast(c).value;
@@ -460,7 +475,7 @@
     compactEnd, compactAt, compactLast, compactFirst, sliceCompact, changeFromCompact, changeFor, pctFrom, normalizeChanges, peakOf, alignCompacts, sumCompacts, bucketChanges, quantile,
     coverageStart, downsampleIdx, snapshotAge, sourceAgeNow, sourceStatusNow, canonicalAsset, isDataQuality, insightMatches, roleOf, titleOf, fallbackTitle, parseWindow,
     fmtUsd, fmtPct, fmtShare, fmtPortion, fmtPP, fmtPeg, pegWords, fmtOz, fmtCount, fmtMD, fmtDate, fmtHM, fmtAge, fmtTick, tickPlan,
-    parseQuery, buildQuery, movesModel, pegStats, shareChange, ratioChange, goldPriceChange, fallbackVerdict, verdictText,
+    parseQuery, buildQuery, movesModel, whyModel, pegStats, shareChange, ratioChange, goldPriceChange, fallbackVerdict, verdictText,
   };
   root.PaxosDashboard = helpers;
   if (typeof document === 'undefined' || !root.document) return;
@@ -480,7 +495,7 @@
 
   const state = {
     payload: null, error: null, loading: false, receivedAt: 0, loadStart: 0, fromSnapshot: false, sameSnapshot: false, retryFor: null, retryPending: false,
-    asset: 'all', range: DEFAULT_RANGE, lens: 'supply', legacy: false, focus: null, fid: null,
+    asset: 'all', range: DEFAULT_RANGE, lens: 'supply', legacy: false, focus: null, fid: null, by: 'coins', view: 'net', ex: false, pick: null,
     open: new Set(), more: new Set(), tables: new Set(), expanded: new Set(), autoOpened: new Set(), ftab: 'unusual', seenBefore: null, notice: null, fidMissing: false,
   };
   helpers.state = state;
@@ -1001,8 +1016,13 @@
       ctx.textBaseline = 'middle';
       let last = -Infinity;
       const x = chart.chartArea.right + 6;
+      if (o.spread) {
+        // Every label is kept: pushed down past its neighbour, then back up from the chart's bottom edge.
+        for (let i = 0; i < items.length; i++) items[i].y = Math.max(items[i].y, i ? items[i - 1].y + 13 : chart.chartArea.top + 2);
+        for (let i = items.length - 1, lim = chart.chartArea.bottom - 2; i >= 0 && items[i].y > lim; i--, lim -= 13) items[i].y = lim;
+      }
       for (const it of items) {
-        if (it.y - last < 13) continue;
+        if (it.y - last < 12.9) continue;
         ctx.fillStyle = it.color;
         ctx.fillRect(x, it.y - 1, 8, 2);
         ctx.fillStyle = TOK['ink-2'];
@@ -1022,7 +1042,7 @@
       plugins: [bandPlugin, endLabels],
       options: {
         interaction: { mode: 'index', intersect: false },
-        layout: { padding: { right: endLabel && !narrow() ? (endLabel.fmt ? 116 : 56) : 4, top: 4 } },
+        layout: { padding: { right: endLabel && !narrow() ? endLabel.pad || (endLabel.fmt ? 116 : 56) : 4, top: 4 } },
         scales: {
           x: { type: 'category', grid: { display: false }, border: { color: TOK.axis }, ticks: { autoSkip: !plan, maxRotation: 0, maxTicksLimit: plan ? undefined : max, color: TOK['ink-muted'], callback(v, i) {
             if (plan && !plan.has(i)) return null;
@@ -1032,7 +1052,7 @@
         },
         plugins: {
           band: { bands: band || [] },
-          endLabels: { enabled: !!endLabel && !narrow(), fmt: endLabel && endLabel.fmt },
+          endLabels: { enabled: !!endLabel && !narrow(), fmt: endLabel && endLabel.fmt, spread: !!(endLabel && endLabel.spread) },
           tooltip: { itemSort: (a, b) => b.datasetIndex - a.datasetIndex, callbacks: {
             title: (it) => (it && it[0] ? (String(it[0].label).length > 10 ? `${fmtDate(String(it[0].label))} ${String(it[0].label).slice(11, 16)} UTC` : fmtDate(String(it[0].label))) : ''),
             label: (c) => ` ${isNum(c.parsed.y) ? fmt(c.parsed.y) : '—'}  ${c.dataset.label}`,
@@ -1059,8 +1079,9 @@
   // ----- figure: title, chart (lazy canvas or HTML/SVG body), legend, Table toggle (table built on open) -----
   // Source kinds each lens depends on (a late or down source puts a ◷ after the figure titles).
   const LENS_SOURCES = { supply: ['supply'], chains: ['supply'], peg: ['price'], market: ['market'], usage: ['defi', 'usage', 'onchain'], income: ['economics'] };
-  function figure({ key, title, sub, label, config, body, legend, table, size }) {
-    const late = lateMark(LENS_SOURCES[state.lens] || []);
+  // `late`: the source kinds behind this figure (default: the open lens's).
+  function figure({ key, title, sub, label, config, body, legend, table, size, late: kinds }) {
+    const late = lateMark(kinds || LENS_SOURCES[state.lens] || []);
     const fig = h('figure', { class: 'viz' }, h('figcaption', null, title, late ? [' ', late] : null, sub ? h('span', { class: 'cap-sub' }, sub) : null));
     const tkey = 'tv:' + key;
     const holder = h('div', { class: 'tw-holder' });
@@ -1183,15 +1204,13 @@
     }
   }
 
-  // 2. Scope bar (§3.2) and the mobile compact bar
+  // 2. Period control (sticky bar) and the coin scope (§3.2)
   function renderScope() {
     const p = P();
-    const scope = $('scope');
-    scope.setAttribute('aria-disabled', String(!p));
-    if (!p) {
-      if (!$('f-range').childNodes.length) $('f-range').replaceChildren(...RANGES.map((r) => h('button', { type: 'button', 'data-range': r.id, 'aria-pressed': String(state.range === r.id), disabled: true }, r.label, sr(` (${r.text})`))));
-      return;
-    }
+    // The period drives the market sections too, so it works before (and without) this payload.
+    $('f-range').replaceChildren(...RANGES.map((r) => h('button', { type: 'button', 'data-range': r.id, 'aria-pressed': String(state.range === r.id) }, r.label, sr(` (${r.text})`))));
+    $('scope').setAttribute('aria-disabled', String(!p));
+    if (!p) return;
     const btns = [h('button', { type: 'button', 'data-asset': 'all', 'aria-pressed': String(state.asset === 'all') }, 'All')];
     const active = bySupply(discovered().filter((d) => d.status === 'active' && d.data));
     for (const d of active) btns.push(h('button', { type: 'button', 'data-asset': d.key, 'aria-pressed': String(state.asset === d.key), 'data-tip': d.name || null }, swatch(colorOf(d.key)), d.key));
@@ -1200,7 +1219,6 @@
     if (leg.length) btns.push(h('button', { type: 'button', class: 'legacy-toggle', 'data-action': 'legacy', 'data-legacy': '', 'aria-pressed': String(state.legacy), 'data-tip': `${joinAnd(leg.map((d) => d.key))}: no longer listed as issued by ${issuer()}; shown for the supply still out.` }, state.legacy ? 'Hide legacy' : `+${leg.length} legacy`));
     const row = $('f-asset');
     row.replaceChildren(...btns);
-    $('f-range').replaceChildren(...RANGES.map((r) => h('button', { type: 'button', 'data-range': r.id, 'aria-pressed': String(state.range === r.id) }, r.label, sr(` (${r.text})`))));
     // Narrow screens scroll the asset row sideways: the pressed asset is scrolled into it (never under the
     // edge fade), and the fade shows only while more buttons lie to the right.
     const pressed = btns.find((b) => b.getAttribute('aria-pressed') === 'true' && b.dataset.asset !== 'all');
@@ -1212,17 +1230,6 @@
     fadeEnd(row);
   }
   const fadeEnd = (row) => row.classList.toggle('at-end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
-  let compactShown = false;
-  function renderCompact(v) {
-    const el = $('compact');
-    const show = compactShown && narrow() && !!P();
-    el.hidden = !show;
-    if (!show) return;
-    put(el,
-      h('button', { type: 'button', 'data-action': 'to-scope' }, `${state.asset === 'all' ? 'All' : state.asset} · ${rng().label} ▾`),
-      h('button', { type: 'button', class: 'cv', 'data-action': 'to-brief' }, v && v.icon ? h('span', { class: 'ico ' + v.icon[1], 'aria-hidden': 'true' }, v.icon[0]) : null, ' ', v ? v.text : ''),
-    );
-  }
 
   // 3. Verdict (§3.3)
   let lastVerdict = null;
@@ -1352,6 +1359,62 @@
     if (ath.date >= end) return 'Record high today';
     if (!isNum(ddPct)) return null;
     return `${Math.abs(ddPct).toFixed(1)}% below ${md(ath.date)} peak${oz ? ` (${fmtOz(ath.value)})` : ''}`;
+  }
+
+  // 4b. Market or share: how much of the period's change the whole market explains
+  function renderWhy() {
+    const el = $('why'), p = P(), pr = period(), mk = p.market && p.market.usdTotal, end = endIso();
+    const t = p.totals.usd;
+    const one = (key, series, color) => {
+      const w = pr.from && mk ? whyModel(compactAt(series, pr.from), compactAt(series, end), compactAt(mk, pr.from), compactAt(mk, end)) : null;
+      return w && { key, color, w };
+    };
+    const coins = scopeAssets().filter((d) => isUsd(d) && d.data.series && d.data.series.supplyUsd && supplyUsdOf(d) >= 5e7);
+    const rows = [...(state.asset === 'all' && coins.length > 1 ? [one(aggKey(), t.supplyUsd, TOK.ink)] : []), ...coins.map((d) => one(d.key, d.data.series.supplyUsd, colorOf(d.key)))].filter(Boolean);
+    el.hidden = !rows.length;
+    if (!rows.length) return void el.replaceChildren();
+    const lead = rows[0], w = lead.w;
+    const hi = Math.max(0, ...rows.map(({ w: x }) => Math.max(0, x.market) + Math.max(0, x.share))), lo = Math.max(0, ...rows.map(({ w: x }) => -(Math.min(0, x.market) + Math.min(0, x.share))));
+    const span = hi + lo || 1, zero = (100 * lo) / span; // the zero line sits where the data needs it
+    const bar = (x) => {
+      const tr = h('span', { class: 'track' }), ax = h('span', { class: 'axis0' });
+      ax.style.left = zero + '%';
+      const add = (v, from, cls) => {
+        const s = h('span', { class: 'fill ' + cls }), wd = (100 * Math.abs(v)) / span, a = zero + (100 * from) / span;
+        s.style.width = wd + '%';
+        s.style.left = (v < 0 ? a - wd : a) + '%';
+        tr.append(s);
+      };
+      add(x.market, 0, 'mk');
+      add(x.share, Math.sign(x.market) === Math.sign(x.share) ? x.market : 0, x.share < 0 ? 'neg' : 'pos');
+      tr.append(ax);
+      return tr;
+    };
+    const s = (v) => fmtUsd(v, { signed: true });
+    const same = Math.sign(w.net) === Math.sign(w.share) && Math.abs(w.share) <= Math.abs(w.net);
+    const title = same ? `${fmtPortion(w.share / w.net)} of ${lead.key}'s ${w.net < 0 ? 'decline is lost' : 'growth is won'} share` : `${lead.key} ${w.share < 0 ? 'lost' : 'won'} share as the market ${w.market < 0 ? 'fell' : 'grew'}`;
+    put(el, figure({
+      key: 'why', late: ['supply', 'market'], title,
+      sub: `Change over ${periodWords()}: with the market (${fmtPct(w.marketPct)}), and from share`,
+      body: () => h('div', { class: 'bars', 'data-graphic': 'bars' }, rows.map(({ key, color, w: x }) => h('div', { class: 'brow why', 'data-tip': `${key}: share ${fmtShare(x.s0)} → ${fmtShare(x.s1)}` },
+        h('span', { class: 'bl' }, swatch(color), h('span', null, key)), bar(x), h('span', { class: 'bv' }, s(x.net)), h('span', { class: 'wt' }, sr('with the market, from share: '), `${s(x.market)} · ${s(x.share)}`)))),
+      legend: [{ label: 'Market', color: TOK.neutral }, { label: 'Share won', color: TOK['div-pos'] }, { label: 'Share lost', color: TOK['div-neg'] }],
+      table: () => table({ head: ['Coin', 'Change', 'With the market', 'Share won or lost', 'Share then', 'Share now'], rows: rows.map(({ key, w: x }) => ({ cells: [key, s(x.net), s(x.market), s(x.share), fmtShare(x.s0), fmtShare(x.s1)] })) }),
+    }));
+  }
+  // One market total for the whole page: the market payload repairs gaps in DefiLlama's history that its raw
+  // total (this payload's denominator) still has. Shares are re-derived; without that payload nothing changes.
+  function applyMarket() {
+    const p = P(), m = market() && market().data();
+    if (!p || !m || !p.market || !p.market.usdTotal || p._marketFrom === m.generatedAt) return;
+    p._marketFrom = m.generatedAt;
+    const raw = p._rawTotal || (p._rawTotal = p.market.usdTotal), d = m.usd.daily, i0 = daysBetween(d.start, raw.start);
+    const mk = (p.market.usdTotal = { start: raw.start, values: raw.values.map((v, i) => (isNum(d.values[i + i0]) ? d.values[i + i0] * m.seriesUnit : v)) });
+    const over = (c, iso) => { const a = compactAt(c, iso), b = compactAt(mk, iso); return isNum(a) && b > 0 ? a / b : null; };
+    const t = p.totals.usd, end = compactEnd(t.supplyUsd);
+    if (t.marketShare) t.marketShare = { start: t.marketShare.start, values: t.marketShare.values.map((v, i) => (isNum(v) ? over(t.supplyUsd, addDays(t.marketShare.start, i)) : null)) };
+    if (isNum(t.shareCurrent)) t.shareCurrent = over(t.supplyUsd, end) || t.shareCurrent;
+    for (const a of Object.values(p.assets)) if (a && a.current && isNum(a.current.marketShare) && a.series && a.series.supplyUsd) a.current.marketShare = over(a.series.supplyUsd, compactEnd(a.series.supplyUsd)) || a.current.marketShare;
   }
 
   // 5. Briefing (§3.5) and the finding line + evidence panel (§3.9)
@@ -2726,8 +2789,8 @@
     document.body.classList.toggle('is-refreshing', state.loading && !!state.payload && !state.fromSnapshot);
     $('content').setAttribute('aria-busy', String(state.loading));
   }
-  const FOCUS_ATTRS = ['data-asset', 'data-range', 'data-action', 'data-more', 'data-lens', 'data-f', 'data-ftab', 'data-exp', 'data-tv', 'id'];
-  const FOCUS_SCOPE = 'section, #scope, header, .chip-extra, details, .verdict, #compact';
+  const FOCUS_ATTRS = ['data-asset', 'data-range', 'data-action', 'data-more', 'data-lens', 'data-f', 'data-ftab', 'data-exp', 'data-tv', 'data-by', 'data-view', 'data-ex', 'data-row', 'data-sort', 'data-mix', 'data-allrows', 'id'];
+  const FOCUS_SCOPE = 'section, #scope, #bar, header, .chip-extra, details, .verdict';
   const scopeIdOf = (el) => {
     const sec = el.closest(FOCUS_SCOPE);
     return sec ? sec.id || sec.className || sec.tagName : null;
@@ -2774,6 +2837,7 @@
     scope: renderScope,
     verdict: renderVerdict,
     hero: renderHero,
+    why: renderWhy,
     brief: renderBrief,
     cards: renderCards,
     lenses: () => {
@@ -2784,7 +2848,7 @@
     about: renderAbout,
   };
   helpers.components = components;
-  const COMPONENT_EL = { verdict: 'verdict', hero: 'hero', brief: 'brief', cards: 'cards', lenses: 'panel' };
+  const COMPONENT_EL = { verdict: 'verdict', hero: 'hero', why: 'why', brief: 'brief', cards: 'cards', lenses: 'panel' };
   // Regions that keep their frame when their component throws: the fallback line is added (header, scope keep
   // their last good controls) or fills the disclosure body, and is removed by the next good render.
   const COMPONENT_SLOT = { header: ['.head', false], scope: ['#scope', false], allFindings: ['#all-findings [data-body]', true], about: ['#about [data-body]', true] };
@@ -2804,16 +2868,18 @@
   let errorPanel = null;
   function renderAll() {
     renderChrome();
+    if (market()) market().render();
+    applyMarket();
     const p = state.payload;
     if (!p) {
       renderScope();
       renderVerdict();
       const failed = !!state.error;
-      for (const id of ['overview', 'cards-sec', 'lens-sec', 'all-findings', 'about', 'verdict']) $(id).hidden = failed;
+      for (const id of ['scope', 'overview', 'why', 'cards-sec', 'lens-sec', 'all-findings', 'about', 'verdict']) $(id).hidden = failed;
       if (failed) {
         if (!errorPanel) {
           errorPanel = h('div', { class: 'error-panel', role: 'alert' });
-          $('content').prepend(errorPanel);
+          $('paxos').append(errorPanel);
         }
         errorPanel.hidden = false;
         errorPanel.replaceChildren(h('h2', null, 'Data unavailable'), h('p', null, state.error && state.error.invalid ? 'The data service sent a snapshot this page cannot read.' : 'The data service did not respond.'), h('p', null, h('button', { type: 'button', class: 'btn', 'data-action': 'reload' }, 'Retry'), ' · ', h('a', { href: API }, 'Raw data (JSON)')));
@@ -2821,7 +2887,7 @@
       return;
     }
     if (errorPanel) errorPanel.hidden = true;
-    for (const id of ['overview', 'cards-sec', 'lens-sec', 'all-findings', 'about', 'verdict']) $(id).hidden = false;
+    for (const id of ['scope', 'overview', 'why', 'cards-sec', 'lens-sec', 'all-findings', 'about', 'verdict']) $(id).hidden = false;
     const notice = $('notice');
     notice.hidden = !state.notice;
     notice.textContent = state.notice || '';
@@ -2844,7 +2910,6 @@
         }
       }
     }
-    renderCompact(lastVerdict);
     rememberSeen();
   }
 
@@ -3022,6 +3087,7 @@
         inflight = null;
         if (fresh || !state.payload) render();
         else renderChrome();
+        deepLink();
       }
     })();
     return inflight;
@@ -3069,10 +3135,36 @@
     if (then) then();
   }
 
+  // The market sections (market.js, loaded before this file; absent in the checks that test this file alone).
+  const market = () => root.PaxosMarket || null;
+  const ui = {
+    state, TOK, h, put, swatch, sr, nw, mini, hoverGroup, figure, table, lineConfig, lineDs, alpha, showTip, hideTip, destroyCharts, narrow, setState, scrollToEl, render,
+    rangeById, spanOf, fmtUsd, fmtPct, fmtShare, fmtPortion, fmtPP, fmtMD, fmtDate, fmtMonthYear, fmtCount, pegWords, plural, joinAnd,
+    issuerColor: (llamaId) => { const d = P() ? discovered().find((x) => String(x.llamaId) === String(llamaId)) : null; return d && d.status === 'active' ? colorOf(d.key) : null; },
+    colorSig: () => (P() ? P().generatedAt : ''),
+    onMarket() {
+      syncUrl();
+      render();
+      deepLink();
+    },
+  };
+  // A link to a coin, a lens or a finding opens at the Paxos section, once both halves of the page have a height.
+  let deep = false;
+  function deepLink() {
+    const m = market();
+    if (!deep || !P() || (m && !m.data() && !m.state.error)) return;
+    deep = false;
+    if ((root.scrollY || 0) < 80) setTimeout(() => $(state.fid || state.focus || state.lens !== 'supply' ? 'lens-sec' : 'paxos').scrollIntoView({ block: 'start', behavior: 'auto' }), 0); // (smooth scrolling stalls in a tab opened in the background)
+  }
   function boot() {
     readTokens();
     setupCharts();
     Object.assign(state, parseQuery(root.location.search, root.location.hash));
+    deep = state.asset !== 'all' || state.lens !== 'supply' || !!state.focus || !!state.fid;
+    if (market()) {
+      market().init(ui);
+      market().load();
+    }
     snapshotP = readSnapshot();
     load();
     snapshotP.then((snap) => {
@@ -3115,23 +3207,27 @@
       if (state.payload) onPayload();
       render();
     });
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && expired() && load());
-    root.addEventListener('online', () => (expired() || state.error ? load() : renderChip()));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (expired()) load();
+      if (market() && market().expired()) market().load();
+    });
+    root.addEventListener('online', () => {
+      if (expired() || state.error) load();
+      else renderChip();
+      if (market() && market().expired()) market().load();
+    });
     root.addEventListener('offline', () => renderChip());
     setInterval(() => {
-      if (document.visibilityState !== 'visible' || !state.payload) return;
+      if (document.visibilityState !== 'visible') return;
+      if (market() && market().data() && market().expired()) market().load();
+      if (!state.payload) return;
       if (expired()) load();
       else {
         renderChrome();
         updateLiveAges();
       }
     }, 60000);
-    if ('IntersectionObserver' in root) {
-      new IntersectionObserver((entries) => {
-        for (const e of entries) compactShown = !e.isIntersecting && e.boundingClientRect.top < 0;
-        renderCompact(lastVerdict);
-      }).observe($('scope'));
-    }
     let rt = null;
     let lastW = root.innerWidth;
     root.addEventListener('resize', () => {
@@ -3139,18 +3235,30 @@
       clearTimeout(rt);
       rt = setTimeout(() => {
         lastW = root.innerWidth;
-        if (state.payload) render();
+        render();
       }, 250);
     });
   }
   function onClick(e) {
-    const t = e.target.closest ? e.target.closest('button, a[data-lens]') : null;
+    const t = e.target.closest ? e.target.closest('button, a[data-lens], a[data-jump]') : null;
     if (!t || t.disabled) return;
     const svg = e.target.closest && e.target.closest('svg');
     if (svg && svg._suppressClick) return void e.preventDefault();
     const ds = t.dataset;
     if (t.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return;
     if (ds.action === 'reload') return void load();
+    if (ds.range) return void (ds.range !== state.range && setState({ range: ds.range }));
+    if (ds.jump) {
+      e.preventDefault();
+      const sec = $(ds.jump), head = sec && sec.querySelector('h2');
+      scrollToEl(sec);
+      if (head) {
+        head.setAttribute('tabindex', '-1');
+        head.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (market() && market().onClick(t)) return;
     if (!state.payload) return;
     if (ds.action === 'chip') return void openDetails('about', () => {
       scrollToEl($('about-sources') || $('about'));
@@ -3164,13 +3272,6 @@
     }
     if (ds.action === 'clear-focus') return void setState({ focus: null, fid: null });
     if (ds.action === 'notes') return void openDetails('about', () => scrollToEl($('about')));
-    if (ds.action === 'to-scope') {
-      scrollToEl(document.body);
-      const b = [...$('f-asset').querySelectorAll('button')].find((x) => x.dataset.asset === state.asset);
-      if (b) b.focus({ preventScroll: true });
-      return;
-    }
-    if (ds.action === 'to-brief') return void scrollToEl($('overview'));
     if (ds.action === 'verdict-more') {
       // Unusual: the first finding opens (its evidence panel) and comes into view with focus.
       const first = document.querySelector('#brief-list li[data-kind="finding"] button[data-exp]');
@@ -3216,13 +3317,12 @@
       const fromCard = !!t.closest('#cards');
       if (ds.asset !== state.asset) setState({ asset: ds.asset, focus: null, fid: null });
       if (fromCard) {
-        scrollToEl(document.body);
+        scrollToEl($('paxos'));
         const b = [...$('f-asset').querySelectorAll('button')].find((x) => x.dataset.asset === state.asset);
         if (b) b.focus({ preventScroll: true });
       }
       return;
     }
-    if (ds.range) return void (ds.range !== state.range && setState({ range: ds.range }));
     if (ds.exp) {
       if (state.expanded.has(ds.exp)) state.expanded.delete(ds.exp);
       else state.expanded.add(ds.exp);

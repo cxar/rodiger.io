@@ -3,7 +3,7 @@
 // §6.4 and §7. The page runs under the DOM shim (scripts/fixtures/paxos/dom-shim.mjs) against payloads
 // built from the recorded fixture:
 //   1. the default view (All, 7d, Supply): word budget (§3.17 rule, ≤180; ≤110 without tickers, chains and
-//      months), one sentence per paragraph or list item, no banned words, ≤8 graphics, no table, ≤2,500
+//      months; now ≤125), one sentence per paragraph or list item, no banned words, ≤8 graphics, no table, ≤2,500
 //      elements, the verdict and briefing as the payload says, every briefing link target, hero = Net =
 //      moves rows, In + Out = Net, card peg = Peg table Average = the daily-price mean (§3.6)
 //   2. every asset × period × lens: no console error, no failed component, no NaN/undefined/n/a, ≤350
@@ -62,7 +62,11 @@ const NAMES = new Set([...KEYS, ...(BASE.pegPeers || []).map((x) => x.symbol), .
   ...Object.values(BASE.assets).flatMap((a) => a.chains.map((c) => c.chain)).flatMap((c) => c.split(/\s+/))]);
 const strictWords = (s) => String(s).split(/\s+/).filter((x) => { const m = /[A-Za-z0-9]/.exec(x); if (!m || !/[A-Za-z]/.test(m[0])) return false; return !NAMES.has(x.replace(/^[(+]+/, '').replace(/[),.:;›]+$/, '')); }).length;
 
-async function open({ payload = BASE, search = '', hash = '', width = 1280, nowMs = GEN_MS + 60e3, ...rest } = {}) {
+// The scenarios below are written for the 7-day period: it is asked for unless a scenario names its own
+// (`bare`: the URL as given, for the page's own default). market.js is not loaded: these checks cover the
+// Paxos section on its own (check-paxos-market.mjs covers the market sections and the two together).
+async function open({ payload = BASE, search = '', hash = '', width = 1280, nowMs = GEN_MS + 60e3, bare = false, ...rest } = {}) {
+  if (!bare && !/[?&]range=/.test(search)) search = `${search || '?'}${search && search !== '?' ? '&' : ''}range=7d`;
   const pg = await createPage({ html: HTML, app: APP, css: cssVars, payloadText: JSON.stringify(payload), search, hash, width, nowMs, ...rest });
   if (!rest.noLoad) await pg.load();
   return pg;
@@ -180,11 +184,14 @@ await section('default view', async () => {
   const a = audit(pg, 'default view (All, 7d, Supply)', { budget: 180, defaultView: true });
   ok(!a.problems.length, report(a) || 'default view renders cleanly');
   DEFAULT = a;
-  ok(a.strict <= 110, `default view: ${a.strict} words without tickers, chain names and months (acceptance 2: ≤110)`);
+  // (acceptance 2 was ≤110 before the section links and the market-or-share panel, which use 13 words)
+  ok(a.strict <= 125, `default view: ${a.strict} words without tickers, chain names and months (≤125)`);
   ok(a.graphics >= 1 && a.graphics <= 8, `default view: ${a.graphics} graphics (≤8)`);
   ok(a.tables === 0, `default view: ${a.tables} <table> elements before any Table toggle (H13: 0)`);
   ok(a.nodes <= 2500, `default view: ${a.nodes} elements (≤2,500)`);
-  ok(pg.win.location.search === '' && !pg.win.location.hash, `defaults are omitted from the URL (${pg.win.location.search}${pg.win.location.hash})`);
+  ok(pg.win.location.search === '?range=7d' && !pg.win.location.hash, `defaults are omitted from the URL (${pg.win.location.search}${pg.win.location.hash})`);
+  const bare = await open({ bare: true });
+  ok(bare.P.state.range === '90d' && bare.win.location.search === '' && btn(bare, 'data-range', '90d').getAttribute('aria-pressed') === 'true', `without a query the period is 90 days and the URL stays clean (${bare.win.location.search})`);
   ok(verdictText(pg).includes(BASE.briefing.verdict.text), `verdict shows "${BASE.briefing.verdict.text}" (${verdictText(pg)})`);
   const vb = pg.doc.querySelector('.verdict button[aria-controls="brief-list"]');
   ok(BASE.briefing.verdict.level !== 'unusual' || (vb && vb.getAttribute('aria-label') === 'Show the findings' && !vb.closest('[aria-live]')), 'the verdict has a separate "Show the findings" button outside its live text');
@@ -209,7 +216,7 @@ await section('default view', async () => {
   }
   // Card peg = Peg table Average = the period's mean distance from $1 on the daily price (§3.6), per period.
   for (const [range, w, n] of RANGES.filter((r) => r[2])) {
-    const pp = await open({ search: range === '7d' ? '' : `?range=${range}` });
+    const pp = await open({ search: `?range=${range}` });
     const cards = {};
     for (const k of ACTIVE.filter((x) => BASE.assets[x].unit === 'USD')) {
       const el = pp.doc.querySelector(`[data-card="${k}"] [data-peg]`);
@@ -255,7 +262,7 @@ await section('matrix', async () => {
       }
       await setScope(pg, { lens });
       const q = qs(pg);
-      if ((q.get('asset') || 'all') !== asset || (q.get('range') || '7d') !== range || (q.get('lens') || 'supply') !== lens) fails.push(`URL ${pg.win.location.search} != asset ${asset} range ${range} lens ${lens}`);
+      if ((q.get('asset') || 'all') !== asset || (q.get('range') || '90d') !== range || (q.get('lens') || 'supply') !== lens) fails.push(`URL ${pg.win.location.search} != asset ${asset} range ${range} lens ${lens}`);
       RENDERS++;
       const a = audit(pg, `asset=${asset} range=${range} lens=${lens}`);
       const out = [...a.problems];
@@ -314,7 +321,7 @@ await section('a11y', async () => {
   }
 });
 await section('component isolation (H9)', async () => {
-  const REGION = { header: '.head', scope: '#scope', verdict: '#verdict', hero: '#hero', brief: '#brief', cards: '#cards', lenses: '#panel', allFindings: '#all-findings', about: '#about' };
+  const REGION = { header: '.head', scope: '#scope', verdict: '#verdict', hero: '#hero', why: '#why', brief: '#brief', cards: '#cards', lenses: '#panel', allFindings: '#all-findings', about: '#about' };
   const pg = await open();
   const P = pg.P;
   ok(P.components && JSON.stringify(Object.keys(P.components).sort()) === JSON.stringify(Object.keys(REGION).sort()), `components are ${Object.keys(REGION).join(', ')} (${P.components && Object.keys(P.components)})`);
@@ -530,7 +537,7 @@ await section('narrow screen (375 px)', async () => {
   const pg = await open({ width: 375 });
   const a = audit(pg, 'narrow default view', { budget: 180, defaultView: true });
   ok(!a.problems.length, report(a) || 'narrow');
-  ok($(pg, 'compact'), 'the compact bar exists');
+  ok($(pg, 'bar') && $(pg, 'f-range').closest('#bar'), 'the period control is in the sticky bar at every width');
   for (const [range] of RANGES) { await setScope(pg, { range }); const b = audit(pg, `narrow ${range}`); ok(!b.problems.length, report(b) || 'narrow range'); }
 });
 
@@ -735,7 +742,7 @@ await section('kept guarantees', async () => {
 await section('static', async () => {
   ok(!/<style\b/i.test(HTML) && !/\sstyle\s*=/i.test(HTML), 'index.html has no <style> and no style attribute');
   ok(/<link rel="preload" href="\/api\/paxos" as="fetch" crossorigin="anonymous"/.test(HTML) && HTML.indexOf('rel="preload"') < HTML.indexOf('<script'), 'the API preload precedes the scripts');
-  ok(/<title>Paxos Health · rodiger\.io<\/title>/.test(HTML) && /<noscript><p>This dashboard needs JavaScript to load its data\.<\/p><\/noscript>/.test(HTML), 'document title and noscript copy (§3.15)');
+  ok(/<title>Stablecoins and Paxos · rodiger\.io<\/title>/.test(HTML) && /<noscript><p>This dashboard needs JavaScript to load its data\.<\/p><\/noscript>/.test(HTML), 'document title and noscript copy (§3.15)');
   // Palette (validated tokens unchanged): diverging pair distinct from every categorical slot, equal
   // lightness arms, context gray ≥3:1 on the card, text tokens ≥4.5:1.
   const s2l = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Offline, deterministic checks for the Paxos health dashboard (run by scripts/build-vercel.sh):
-//   1. the data-layer, engine, briefing and page checks (check-paxos-{sources,engine,briefing,page}.mjs),
+//   1. the data-layer, engine, briefing, page and market checks (check-paxos-{sources,engine,briefing,page,market}.mjs),
 //      started at once as child processes and awaited at the end (they share nothing but the fixture)
 //   2. end to end on the recorded upstream fixture: buildPaxosHealth -> payload validated against the
 //      contract (scripts/fixtures/paxos/contract-v2.mjs: schemaVersion 1 plus the v2 additions; the
@@ -44,7 +44,7 @@ const near = (a, b, tol) => Number.isFinite(a) && Number.isFinite(b) && Math.abs
 // The timeout is a hang guard, not a performance gate.
 const children = new Set();
 process.on('exit', () => { for (const c of children) c.kill('SIGKILL'); });
-const SUBCHECKS = ['./check-paxos-sources.mjs', './check-paxos-engine.mjs', './check-paxos-briefing.mjs', './check-paxos-page.mjs'];
+const SUBCHECKS = ['./check-paxos-sources.mjs', './check-paxos-engine.mjs', './check-paxos-briefing.mjs', './check-paxos-page.mjs', './check-paxos-market.mjs'];
 const subResults = SUBCHECKS.map((script) => new Promise((resolve) => {
   const t0 = performance.now();
   const child = spawn(process.execPath, [here(script)], { stdio: ['ignore', 'pipe', 'pipe'], env: process.env });
@@ -550,7 +550,7 @@ const html = read('../pages/paxos/index.html');
 const app = read('../pages/paxos/app.js');
 const tags = (re) => [...html.matchAll(re)].map((m) => ({ at: m.index, attrs: Object.fromEntries([...m[1].matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((a) => [a[1].toLowerCase(), a[2] ?? ''])) }));
 const scriptTags = tags(/<script\b([^>]*)>/g), linkTags = tags(/<link\b([^>]*)\/?>/g);
-ok(scriptTags.length === 2 && scriptTags.every((s) => 'defer' in s.attrs && /^\/paxos\//.test(s.attrs.src || '')), `index.html loads exactly two same-origin deferred scripts (${scriptTags.map((s) => s.attrs.src)})`);
+ok(scriptTags.length === 3 && scriptTags.every((s) => 'defer' in s.attrs && /^\/paxos\//.test(s.attrs.src || '')), `index.html loads exactly three same-origin deferred scripts (${scriptTags.map((s) => s.attrs.src)})`);
 const chartTag = scriptTags.find((s) => s.attrs.src === '/paxos/vendor/chart.umd.min.js'), appTag = scriptTags.find((s) => s.attrs.src === '/paxos/app.js');
 ok(chartTag && appTag && chartTag.at < appTag.at, 'the vendored Chart.js loads before app.js');
 // H14: Chart.js 4.5.1 vendored; its sha256 is the SRI the CDN copy was pinned to.
@@ -598,7 +598,7 @@ ok((vercel.redirects || []).some((r) => r.source === '/usdg' && r.destination ==
 // same-origin, no 'unsafe-inline', no external origin.
 const headersFor = (path) => Object.fromEntries((vercel.headers || []).filter((r) => new RegExp('^' + r.source.split('(.*)').map(esc).join('.*') + '$').test(path)).flatMap((r) => r.headers.map((x) => [x.key.toLowerCase(), x.value])));
 const parseCsp = (s) => Object.fromEntries(String(s || '').split(';').map((d) => d.trim().split(/\s+/)).filter((d) => d[0]).map(([k, ...vals]) => [k.toLowerCase(), vals]));
-for (const path of ['/paxos', '/paxos/app.js', '/paxos/vendor/chart.umd.min.js', '/paxos/paxos.css']) {
+for (const path of ['/paxos', '/paxos/app.js', '/paxos/market.js', '/paxos/vendor/chart.umd.min.js', '/paxos/paxos.css']) {
   const hs = headersFor(path), csp = parseCsp(hs['content-security-policy']);
   ok(hs['x-content-type-options'] === 'nosniff' && hs['x-frame-options'] === 'DENY' && /^(strict-origin-when-cross-origin|no-referrer|same-origin)$/.test(hs['referrer-policy'] || ''), `${path}: nosniff, X-Frame-Options and Referrer-Policy`);
   const want = { 'default-src': ["'none'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'img-src': ["'self'"], 'connect-src': ["'self'"], 'base-uri': ["'none'"], 'form-action': ["'none'"], 'frame-ancestors': ["'none'"], 'upgrade-insecure-requests': [] };
@@ -621,7 +621,7 @@ ok(buildSh.indexOf('node scripts/check-paxos-dashboard.mjs') >= 0 && buildSh.ind
 {
   const guardEnd = buildSh.indexOf('\nfi\n', buildSh.indexOf('VERCEL_GIT_PREVIOUS_SHA'));
   const guard = buildSh.slice(0, guardEnd + 4).replace(/^\s*node scripts\/check-paxos-dashboard\.mjs\s*$/m, '  echo RUN-CHECK');
-  const covered = ['lib/paxos', 'api/paxos.js', 'pages/paxos', "'scripts/check-paxos-*.mjs'", 'scripts/fixtures/paxos', 'scripts/dev-paxos.mjs', 'scripts/monitor-paxos.mjs', '.github/workflows/paxos-monitor.yml', 'scripts/build-vercel.sh', 'vercel.json'];
+  const covered = ['lib/paxos', 'api/paxos.js', 'api/stablecoins.js', 'pages/paxos', "'scripts/check-paxos-*.mjs'", 'scripts/fixtures/paxos', 'scripts/dev-paxos.mjs', 'scripts/monitor-paxos.mjs', '.github/workflows/paxos-monitor.yml', 'scripts/build-vercel.sh', 'vercel.json'];
   // Vercel exposes VERCEL_GIT_PREVIOUS_SHA only when an Ignored Build Step is set; "exit 1" always builds.
   ok(vercel.ignoreCommand === 'exit 1', `vercel.json sets ignoreCommand "exit 1" so the build sees VERCEL_GIT_PREVIOUS_SHA (${vercel.ignoreCommand})`);
   ok(guardEnd > 0 && /RUN-CHECK/.test(guard) && covered.every((p) => guard.includes(p)), `the skip guard diffs every path the checks cover (${covered.filter((p) => !guard.includes(p))})`);

@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>Paxos Health · rodiger.io</title>
-    <meta name="description" content="Paxos-issued stablecoins and tokenized gold at a glance: supply, where it moved, peg and usage, with unusual changes flagged." />
+    <title>Stablecoins and Paxos · rodiger.io</title>
+    <meta name="description" content="Where dollar stablecoins are growing and shrinking, by coin, chain and currency, and how Paxos-issued coins are doing against the market." />
+    <link rel="preload" href="/api/stablecoins" as="fetch" crossorigin="anonymous" />
     <link rel="preload" href="/api/paxos" as="fetch" crossorigin="anonymous" />
     <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.png" />
@@ -14,25 +15,33 @@
     <link rel="stylesheet" href="/static/css/style.css" />
     <link rel="stylesheet" href="/paxos/paxos.css" />
     <script defer src="/paxos/vendor/chart.umd.min.js" integrity="sha256-SERKgtTty1vsDxll+qzd4Y2cF9swY9BCq62i9wXJ9Uo="></script>
+    <script defer src="/paxos/market.js"></script>
     <script defer src="/paxos/app.js"></script>
   </head>
   <body class="paxos">
     <div class="container">
       <nav class="top"><a href="/" class="back" aria-label="Back to home">&larr; back</a></nav>
       <header class="head">
-        <h1>Paxos Health</h1>
+        <h1>Stablecoins</h1>
         <button type="button" class="chip" id="chip" data-action="chip"><span>Loading…</span></button>
         <span class="sr-only" id="chip-live" role="status" aria-live="polite"></span>
       </header>
       <div class="chip-extra" id="chip-extra" hidden></div>
 
-      <div class="scope" id="scope">
-        <div class="seg assets" id="f-asset" role="group" aria-label="Asset"></div>
+      <div class="bar" id="bar">
+        <nav class="jump" aria-label="Sections"><a href="#market" data-jump="market">Market</a><a href="#explore" data-jump="explore">Explore</a><a href="#mix" data-jump="mix">Chains</a><a href="#money" data-jump="money">Income</a><a href="#paxos" data-jump="paxos">Paxos</a></nav>
         <div class="seg period" id="f-range" role="group" aria-label="Period"></div>
       </div>
-      <div class="compact" id="compact" hidden></div>
 
       <main id="content">
+        <section class="msec" id="market" aria-label="Market"></section>
+        <section class="msec" id="explore" aria-label="Explore the trend" hidden></section>
+        <section class="msec" id="mix" aria-label="What each chain runs on" hidden></section>
+        <section class="msec" id="money" aria-label="Income and activity" hidden></section>
+
+        <section class="msec" id="paxos" aria-labelledby="h-paxos">
+        <h2 id="h-paxos">Paxos in this market</h2>
+        <div class="scope" id="scope"><div class="seg assets" id="f-asset" role="group" aria-label="Asset"></div></div>
         <p class="notice" id="notice" hidden></p>
         <div class="verdict" id="verdict"><span class="ico" aria-hidden="true"></span><span class="vtext" role="status" aria-live="polite">Loading the latest snapshot…</span></div>
 
@@ -41,6 +50,8 @@
           <div class="hero" id="hero"><div class="h-label">&nbsp;</div><div class="h-fig empty">—</div><div class="h-delta">&nbsp;</div></div>
           <div class="brief" id="brief"></div>
         </section>
+
+        <div class="why" id="why" hidden></div>
 
         <section id="cards-sec" aria-labelledby="h-cards">
           <h2 class="sr-only" id="h-cards">Coins</h2>
@@ -54,9 +65,10 @@
         </section>
 
         <details class="fold" id="all-findings" data-k="findings"><summary>All findings</summary><div class="body" data-body></div></details>
-        <details class="fold about" id="about" data-k="about"><summary>About this data</summary><div class="body" data-body></div></details>
+        <details class="fold about" id="about" data-k="about"><summary>About the Paxos data</summary><div class="body" data-body></div></details>
+        </section>
       </main>
-      <footer class="pfoot"><a href="/">rodiger.io</a> · <a href="/api/paxos">Raw data (JSON)</a></footer>
+      <footer class="pfoot"><a href="/">rodiger.io</a> · Raw data: <a href="/api/stablecoins">market</a>, <a href="/api/paxos">Paxos</a></footer>
     </div>
     <noscript><p>This dashboard needs JavaScript to load its data.</p></noscript>
   </body>

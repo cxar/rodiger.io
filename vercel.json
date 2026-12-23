@@ -14,7 +14,8 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "functions": {
-    "api/paxos.js": { "maxDuration": 60 }
+    "api/paxos.js": { "maxDuration": 60 },
+    "api/stablecoins.js": { "maxDuration": 60 }
   },
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "paxos.rodiger.io" }], "destination": "/paxos", "permanent": false },
@@ -47,6 +48,14 @@
     },
     {
       "source": "/api/paxos",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    },
+    {
+      "source": "/api/stablecoins",
       "headers": [
         { "key": "Content-Security-Policy", "value": "default-src 'none'; frame-ancestors 'none'" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },

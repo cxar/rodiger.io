@@ -1,6 +1,14 @@
-# Paxos Health dashboard
+# Stablecoins and Paxos (`/paxos`)
 
-`/paxos` (`paxos.rodiger.io/` redirects there) is a health dashboard for every Paxos-issued asset. Assets,
+The page has two halves with one period control. The first shows the US dollar stablecoin market: the
+total, which coins moved it, an explorer by coin, chain and currency, what each chain runs on, issuer
+income and activity (`/api/stablecoins`, see **Market payload**). The second, "Paxos in this market", is the
+health dashboard the rest of this document describes (`/api/paxos`). Each half has its own API, cache and
+failure state, and renders without the other.
+
+## Paxos health
+
+`/paxos` (`paxos.rodiger.io/` redirects there) carries a health dashboard for every Paxos-issued asset. Assets,
 chains, contract addresses, peer sets, reference assets, thresholds and windows are discovered or
 derived from public data on each build; nothing about specific assets is hard-coded. An insight
 engine reports findings that are statistically unusual for the asset's own history or its peers; a
@@ -27,6 +35,9 @@ GET /api/paxos  (api/paxos.js, Vercel function, maxDuration 60 s)
                           status, cache policy; briefing.js applyBriefing() after the insights
 pages/paxos/index.html + app.js + paxos.css + vendor/chart.umd.min.js
                           static page; one fetch of /api/paxos (preloaded), everything derived from it
+GET /api/stablecoins  (api/stablecoins.js, Vercel function, maxDuration 60 s)
+  lib/paxos/market.js     collectMarket() + buildMarket(): the market payload (shares sources.js, cache.js)
+pages/paxos/market.js     the market sections; loaded before app.js, which hands it the DOM and chart helpers
 scripts/monitor-paxos.mjs + .github/workflows/paxos-monitor.yml
                           production monitor and CDN warmer (see Monitoring)
 ```
@@ -371,6 +382,43 @@ of the v2 additions on the recorded fixture (deep-merge it onto a v1 payload: `m
 could not be built (`payload.<section>`); such a section is `null` and the rest of the payload is
 unaffected.
 
+## Market payload
+
+`GET /api/stablecoins`, schemaVersion 1, about 290 KB (100 KB compressed), keyless sources only: DefiLlama's
+stablecoin list, histories and issuer fee model, and Coin Metrics community data. About 65 requests, 1 to 4 s
+cold. Series are `{ daily: {start, values}, weekly: {start, step: 7, values} }` in millions of USD
+(`seriesUnit`): 400 days daily, the whole history weekly.
+
+| field | content |
+|---|---|
+| `usd` | total supply, change per window, peak, number of coins, the share the tracked ones cover |
+| `coins[]` | the 30 largest coins now or a month ago plus every live issuer coin: supply, change, price, backing, largest one-day step, main chains |
+| `rest` | everything else; coins + `rest` = `usd` on every day |
+| `chains[]` | the 24 largest chains plus any where the issuer's coins hold $5M: supply, change, `holders` (the coins on it) |
+| `currencies[]` | stablecoins in other currencies, with the coins behind each |
+| `issuers[]`, `activity[]` | 30-day issuer income (DefiLlama's model); active addresses per coin and chain |
+| `notes[]` | gaps in the upstream history that were carried |
+
+Rules that keep a data artefact from reading as a trend:
+
+- **Changes are token flows**: native supply at today's price (currencies: at today's exchange rate).
+- **Gaps are carried**: when DefiLlama's history of a coin stops and resumes, its totals drop and jump with it.
+  The last value is carried in the coin, the total and, for gaps over 0.1% of the market, the chain totals.
+  Totals can therefore differ from DefiLlama's own (Dec 22, 2026: 90-day change -$23.7B here, -$22.4B raw).
+- **Steps are named**: a one-day move of at least 25% is reported as `step`. When it is 40% or more of a
+  period's change, the page marks it. The data cannot say whether it was an issue, a redemption or a
+  change in what is counted.
+
+The page uses this total as the denominator of the Paxos shares too (`applyMarket()` in app.js), so both
+halves quote one market. The insight engine still tests against DefiLlama's raw total.
+
+"Market or share" splits a coin's change exactly: `market` is its starting supply times the market's growth,
+`share` is the rest.
+
+URL state: `?by=` (coins, chains, fx), `view=` (net, supply, share, growth), `ex=1` (without the two largest)
+and `pick=` (one coin, chain or currency), next to the Paxos parameters. Defaults are omitted. A link that
+names a coin, lens or finding opens at the Paxos section.
+
 ## Caching and failure behaviour
 
 - CDN: `Cache-Control: public, s-maxage=1800, stale-while-revalidate=86400, stale-if-error=86400` on
@@ -514,7 +562,7 @@ is newer than the deployment, which also warms the new deployment's CDN cache.
 ## Page behaviour
 
 The page renders one scope (`All` or one asset, legacy coins behind `+n legacy`) and one period (`7d`,
-`30d`, `90d`, `1y`, `All`; default 7d) everywhere: verdict, hero, briefing, cards and the six lenses
+`30d`, `90d`, `1y`, `All`; default 90d) everywhere: verdict, hero, briefing, cards and the six lenses
 (`Supply`, `Chains`, `Peg`, `Market`, `Usage`, `Income (est.)`). The URL holds the state
 (`?asset=&range=&lens=&legacy=1&focus=#f=<insight id>`, defaults omitted, `lens=defi` and `lens=revenue`
 still work); nothing is remembered in the browser, so a shared link renders the same for everyone.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local preview of /paxos without the Rust/Google build: serves pages/ and static/ the way dist/ lays
-// them out and mounts api/paxos.js (live upstreams) at /api/paxos with Vercel-style res helpers.
+// them out and mounts api/paxos.js and api/stablecoins.js (live upstreams) with Vercel-style res helpers.
 // The redirects and headers in vercel.json are applied as Vercel would (host-conditioned redirects,
 // the CSP and other security headers), so a routing or CSP problem shows up locally too. Only the
 // paxos routes are served: "/" is the Google Doc site root in production, so here it is 404 unless the
@@ -11,8 +11,8 @@
 // Usage: node scripts/dev-paxos.mjs [port]   then open http://127.0.0.1:<port>/paxos
 // Page work without the live build: PAXOS_DEV_PAYLOAD=<file.json> serves that payload at /api/paxos
 // (re-read on every request, so a regenerated file shows on reload), PAXOS_DEV_PAYLOAD=error:<status>
-// answers with that HTTP status, PAXOS_DEV_DELAY_MS=<ms> delays every API answer (slow cold builds), and
-// PAXOS_DEV_RESTAMP=1 sets the served payload's generatedAt to now.
+// answers with that HTTP status, PAXOS_DEV_DELAY_MS=<ms> delays every API answer (slow cold builds),
+// PAXOS_DEV_MARKET is PAXOS_DEV_PAYLOAD for /api/stablecoins, and PAXOS_DEV_RESTAMP=1 sets the served payload's generatedAt to now.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const handler = require(path.join(ROOT, 'api/paxos.js'));
+const HANDLERS = { '/api/paxos': require(path.join(ROOT, 'api/paxos.js')), '/api/stablecoins': require(path.join(ROOT, 'api/stablecoins.js')) };
 const PORT = Number(process.argv[2] || process.env.PORT || 8790);
 const HOST = process.env.HOST || '127.0.0.1';
 const DEV_PAYLOAD = process.env.PAXOS_DEV_PAYLOAD || '';
@@ -54,17 +54,18 @@ http.createServer(async (req, res) => {
     res.writeHead(redirect.permanent ? 308 : 307, { location: redirect.destination });
     return res.end();
   }
-  if (pathname === '/api/paxos' && DEV_DELAY_MS > 0) await new Promise((r) => setTimeout(r, DEV_DELAY_MS));
-  if (pathname === '/api/paxos' && DEV_PAYLOAD) {
-    const m = /^error:(\d{3})$/.exec(DEV_PAYLOAD);
+  if (HANDLERS[pathname] && DEV_DELAY_MS > 0) await new Promise((r) => setTimeout(r, DEV_DELAY_MS));
+  const devPayload = { '/api/paxos': DEV_PAYLOAD, '/api/stablecoins': process.env.PAXOS_DEV_MARKET || '' }[pathname];
+  if (devPayload) {
+    const m = /^error:(\d{3})$/.exec(devPayload);
     if (m) {
       res.writeHead(+m[1], { 'content-type': 'text/plain' });
       return res.end('dev: simulated failure');
     }
-    return fs.readFile(path.resolve(DEV_PAYLOAD), (err, buf) => {
+    return fs.readFile(path.resolve(devPayload), (err, buf) => {
       if (err) {
         res.writeHead(500, { 'content-type': 'text/plain' });
-        return res.end('dev: cannot read PAXOS_DEV_PAYLOAD');
+        return res.end('dev: cannot read the payload file');
       }
       let body = buf;
       if (process.env.PAXOS_DEV_RESTAMP === '1') { // pretend the file was just built (current-snapshot states)
@@ -76,7 +77,7 @@ http.createServer(async (req, res) => {
       res.end(body);
     });
   }
-  if (pathname === '/api/paxos') {
+  if (HANDLERS[pathname]) {
     // Like Vercel's CDN: s-maxage, stale-while-revalidate and stale-if-error are for the CDN and are stripped from what
     // the browser gets (otherwise the browser's own cache would serve stale copies under SWR). The
     // CDN policy stays visible in x-dev-cdn-cache-control.
@@ -89,7 +90,7 @@ http.createServer(async (req, res) => {
     res.status = (c) => { res.statusCode = c; return res; };
     res.json = (b) => { res.setHeader('content-type', 'application/json; charset=utf-8'); res.end(JSON.stringify(b)); return res; };
     const t0 = Date.now();
-    await handler(req, res);
+    await HANDLERS[pathname](req, res);
     console.log(`${req.method} ${req.url} -> ${res.statusCode} in ${Date.now() - t0} ms (${res.getHeader('server-timing') || ''})`);
     return;
   }
@@ -97,5 +98,5 @@ http.createServer(async (req, res) => {
   if (pathname.startsWith('/paxos/')) return serveFile(res, path.join(ROOT, 'pages'), pathname.slice(1));
   if (pathname.startsWith('/static/')) return serveFile(res, path.join(ROOT, 'static'), pathname.slice('/static/'.length));
   res.writeHead(404);
-  res.end('not found (this preview serves /paxos, /paxos/*, /static/* and /api/paxos)');
+  res.end('not found (this preview serves /paxos, /paxos/*, /static/*, /api/paxos and /api/stablecoins)');
 }).listen(PORT, HOST, () => console.log(`Paxos dashboard: http://${HOST.includes(':') ? `[${HOST}]` : HOST}:${PORT}/paxos`));
